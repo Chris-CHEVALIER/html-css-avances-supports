@@ -50,7 +50,7 @@
     <a href="#etape-4"><span class="n">Étape 4</span><br>Le responsive</a>
     <a href="#etape-5"><span class="n">Étape 5</span><br>La comparaison visuelle</a>
     <a href="#etape-6"><span class="n">Étape 6</span><br>L'accessibilité</a>
-    <a href="#bonus"><span class="n">Bonus</span><br>Pour aller plus loin</a>
+    <a href="#bonus"><span class="n">Défis</span><br>Pour aller plus loin</a>
     <a href="#validation"><span class="n">Checklist</span><br>Vérifier votre travail</a>
   </nav>
 
@@ -283,9 +283,35 @@
   <!-- ================================================================== -->
   <section class="defi" id="bonus">
     <h2><span class="num">+</span> Pour aller plus loin</h2>
+    <p>Ces défis sont facultatifs. Faites-les une fois la checklist validée, sans casser le test de comparaison visuelle : s'il échoue, c'est que votre défi a changé l'apparence de la page.</p>
+    <h3>Défi 1 · Des cartes alignées avec subgrid <span class="etiquette ambre">Avancé</span></h3>
+    <p>
+      Allongez la description de l'un des cafés : les titres, les descriptions et les prix des cartes voisines ne sont plus alignés.
+      Faites de chaque carte une grille qui reprend les rangées de la liste avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_grid_layout/Subgrid" target="_blank"><code>grid-template-rows: subgrid</code></a> et <code>grid-row: span …</code>.
+      Chaque partie s'aligne alors avec la même partie des cartes voisines.
+    </p>
+    <h3>Défi 2 · Un formulaire qui réagit sans JavaScript <span class="etiquette ambre">Avancé</span></h3>
+    <p>
+      Avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:user-invalid" target="_blank"><code>:user-invalid</code></a>, signalez une adresse incorrecte seulement après la saisie, par une bordure et un message.
+      Avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:has" target="_blank"><code>:has()</code></a>, mettez en avant le bloc de la newsletter tant que l'un de ses champs a le focus, et grisez le bouton tant que le formulaire est invalide.
+      Le message d'erreur doit aussi être lu par le lecteur d'écran (<code>aria-describedby</code>).
+    </p>
+    <h3>Défi 3 · Une fenêtre de réservation <span class="etiquette">Expert</span></h3>
+    <p>
+      Remplacez le lien « Voir ce café » de la carte du mois par un bouton de même apparence. Il ouvre une fenêtre modale avec l'élément <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog" target="_blank"><code>&lt;dialog&gt;</code></a> et <code>showModal()</code> : le nom du café, son prix et un formulaire de réservation.
+      Le fond s'assombrit avec <code>::backdrop</code>. L'ouverture s'anime avec <code>@starting-style</code>, sauf si <code>prefers-reduced-motion</code> le demande.
+      Vérifiez au clavier : le focus entre dans la fenêtre, Échap la ferme, le focus revient sur le bouton.
+    </p>
+    <h3>Défi 4 · Des tests de plus <span class="etiquette">Expert</span></h3>
+    <p>
+      Ajoutez deux tests dans <code>tests/maquette.spec.js</code>.
+      Le premier vérifie qu'à 320 px de large la page ne défile pas horizontalement : <code>document.documentElement.scrollWidth</code> ne dépasse pas la largeur de la fenêtre.
+      Le second vérifie au clavier qu'en appuyant sur Tab depuis le haut de la page, on atteint le champ de la newsletter puis son bouton, chacun avec un focus visible.
+    </p>
+    <h3>Défi 5 · Pour finir</h3>
     <ul>
-      <li>Convertissez les photos en <a href="https://developer.mozilla.org/fr/docs/Web/Media/Formats/Image_types#avif_image" target="_blank">AVIF</a> et servez-les avec <code>&lt;picture&gt;</code>, <code>srcset</code> et <code>sizes</code>. Ajoutez <code>loading="lazy"</code> aux photos sous la ligne de flottaison seulement.</li>
-      <li>Lancez un audit <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a> dans les DevTools : visez 100 en accessibilité et en bonnes pratiques.</li>
+      <li>Convertissez les photos en <a href="https://developer.mozilla.org/fr/docs/Web/Media/Formats/Image_types#avif_image" target="_blank">AVIF</a> et servez-les avec <code>&lt;picture&gt;</code>, <code>srcset</code> et <code>sizes</code>. Ajoutez <code>loading="lazy"</code> aux photos sous la ligne de flottaison seulement, et <code>fetchpriority="high"</code> à la photo du bandeau.</li>
+      <li>Lancez un audit <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a> dans les DevTools : visez 95 en performance et 100 en accessibilité et en bonnes pratiques, avec un CLS de 0.</li>
       <li>Proposez un thème sombre avec <code>prefers-color-scheme</code>, en ne modifiant que vos tokens.</li>
       <li>Remplacez vos requêtes <code>@media</code> par l'imbrication native : écrivez-les à l'intérieur de la règle qu'elles modifient.</li>
     </ul>

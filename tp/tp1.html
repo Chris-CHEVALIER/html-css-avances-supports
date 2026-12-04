@@ -41,6 +41,7 @@
     <a href="#etape-4"><span class="n">Étape 4</span><br>Le formulaire</a>
     <a href="#etape-5"><span class="n">Étape 5</span><br>Le CSS d'accessibilité</a>
     <a href="#etape-6"><span class="n">Étape 6</span><br>Le SEO technique</a>
+    <a href="#bonus"><span class="n">Défis</span><br>Pour aller plus loin</a>
     <a href="#validation"><span class="n">Checklist</span><br>Vérifier votre travail</a>
   </nav>
 
@@ -202,6 +203,30 @@
   <!-- ================================================================== -->
   <section class="defi" id="bonus">
     <h2><span class="num">+</span> Pour aller plus loin</h2>
+    <p>Ces défis sont facultatifs. Faites-les dans l'ordre qui vous intéresse, une fois la checklist validée. Notez dans <code>AUDIT.md</code> ce que vous avez fait et comment vous l'avez vérifié.</p>
+    <h3>Défi 1 · Un récapitulatif des erreurs <span class="etiquette ambre">Avancé</span></h3>
+    <p>
+      Quand l'inscription échoue, affichez en tête du formulaire un récapitulatif : un titre (« 2 erreurs empêchent l'envoi »), puis un lien par erreur qui mène au champ concerné.
+      Déplacez le focus sur ce récapitulatif à l'envoi. Les messages sous chaque champ restent en place.
+      Critères visés : <a href="https://www.w3.org/WAI/WCAG22/quickref/#error-identification" target="_blank">3.3.1 Identification des erreurs</a> et <a href="https://www.w3.org/WAI/WCAG22/quickref/#error-suggestion" target="_blank">3.3.3 Suggestion après une erreur</a>.
+    </p>
+    <h3>Défi 2 · Un menu mobile accessible <span class="etiquette ambre">Avancé</span></h3>
+    <p>
+      Sous 600 px, repliez le menu principal derrière un bouton « Menu ». Le bouton porte <code>aria-expanded</code> et <code>aria-controls</code>, la touche Échap ferme le menu et rend le focus au bouton.
+      Sans JavaScript, le menu reste visible. Variante : utilisez l'attribut <a href="https://developer.mozilla.org/fr/docs/Web/API/Popover_API" target="_blank"><code>popover</code></a> et comparez ce qu'il vous apporte.
+    </p>
+    <h3>Défi 3 · Résister au zoom et à l'espacement <span class="etiquette ambre">Avancé</span></h3>
+    <p>
+      Zoomez à 400 % sur une fenêtre de 1280 px de large : tout le contenu doit rester lisible sans défilement horizontal (<a href="https://www.w3.org/WAI/WCAG22/quickref/#reflow" target="_blank">critère 1.4.10</a>).
+      Appliquez ensuite l'espacement du <a href="https://www.w3.org/WAI/WCAG22/quickref/#text-spacing" target="_blank">critère 1.4.12</a> (interlignage 1,5, espacement des paragraphes 2, des lettres 0,12 et des mots 0,16 fois la taille du texte) : aucun texte ne doit être tronqué ni chevaucher un autre.
+    </p>
+    <h3>Défi 4 · La déclaration d'accessibilité <span class="etiquette">Expert</span></h3>
+    <p>
+      Une médiathèque, service public, doit publier une <a href="https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/" target="_blank">déclaration d'accessibilité</a>.
+      Vérifiez votre page refondue sur dix critères du <a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank">RGAA 4.1</a> de votre choix, répartis sur au moins cinq thématiques (images, couleurs, liens, structuration, formulaires, navigation…).
+      Rédigez ensuite la déclaration dans <code>declaration.html</code> : état de conformité, résultats de vos tests, contenus non accessibles, contact et voie de recours.
+    </p>
+    <h3>Défi 5 · Pour finir</h3>
     <ul>
       <li>Décrivez aussi chaque événement de l'agenda en JSON-LD (<code>Event</code>, avec <code>location</code> et <code>startDate</code>).</li>
       <li>Ajoutez un thème sombre avec <code>prefers-color-scheme</code>, en gardant des contrastes conformes.</li>
