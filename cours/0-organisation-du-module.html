@@ -16,7 +16,7 @@
 <div class="reveal">
 <div class="slides">
 
-  <!-- ================================================================== -->
+    <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>Organisation du module</h1>
     <div class="sous-titre">
@@ -27,24 +27,6 @@
       Me présenter en deux minutes : formateur indépendant depuis 2020 (web full stack, programmation, gestion de projet).
       Puis présenter le module, la semaine, le projet et l'évaluation. Enchaîner sur le test de positionnement.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="sommaire">
-    <h1>Sommaire</h1>
-    <ol>
-      <li>Le module</li>
-      <li>La semaine</li>
-      <li>Le projet</li>
-      <li>L'évaluation</li>
-    </ol>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">01</div>
-    <h2>Le module</h2>
-    <div class="sous-titre">Organisation du module</div>
   </section>
 
   <!-- ================================================================== -->
@@ -77,21 +59,6 @@
 
   <!-- ================================================================== -->
   <section>
-    <h2>Objectifs du module</h2>
-    <div class="corps">
-      <p>À la fin du module, vous serez capables de :</p>
-      <ul>
-        <li><strong>Écrire un HTML sémantique et accessible</strong>, vérifié au clavier, au lecteur d'écran et avec <a href="https://www.deque.com/axe/devtools/" target="_blank">axe DevTools</a>, et optimisé pour le référencement</li>
-        <li><strong>Maîtriser la cascade moderne et les mises en page actuelles</strong> : couches, sélecteurs avancés, Grid, Flexbox, container queries</li>
-        <li><strong>Écrire et compiler du Sass moderne</strong> organisé autour de <em>design tokens</em></li>
-        <li><strong>Intégrer fidèlement une maquette Figma</strong> et le prouver par des tests automatisés</li>
-        <li><strong>Construire les composants d'un framework CSS</strong> en JavaScript natif et en Web Components</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
     <h2>Programme</h2>
     <div class="corps">
       <div class="colonnes c3">
@@ -101,7 +68,7 @@
         </div>
         <div class="carte">
           <h3>Cours 2 · Cascade</h3>
-          Couches, spécificité, sélecteurs avancés, nesting, custom properties, couleurs modernes
+          Couches, spécificité, portées, nesting, sélecteurs avancés
         </div>
         <div class="carte">
           <h3>Cours 3 · Mise en page</h3>
@@ -109,7 +76,7 @@
         </div>
         <div class="carte">
           <h3>Cours 4 · Sass et qualité</h3>
-          Sass moderne, design tokens, architecture d'un framework, Stylelint, Playwright, GitHub Actions
+          Couleurs modernes, Sass, design tokens, chaîne qualité
         </div>
         <div class="carte">
           <h3>Cours 5 · Composants</h3>
@@ -120,17 +87,13 @@
           Deux TP individuels corrigés, un projet en groupe et trois Kahoot
         </div>
       </div>
-      <div class="encadre" style="margin-top: 20px;">
+      <div class="encadre" style="margin-top: 12px;">
         Environ <strong>30 % de théorie</strong>. Chaque notion est montrée sur une démo complète, en ligne, puis appliquée le jour même.
       </div>
     </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">02</div>
-    <h2>La semaine</h2>
-    <div class="sous-titre">Organisation du module</div>
+    <aside class="notes">
+      Objectifs du syllabus, à citer à l'oral : écrire un HTML sémantique et accessible, vérifié au clavier, au lecteur d'écran et avec axe DevTools, et optimisé pour le référencement ; maîtriser la cascade moderne et les mises en page actuelles : couches, sélecteurs avancés, Grid, Flexbox, container queries ; écrire et compiler du Sass moderne organisé autour de design tokens ; intégrer fidèlement une maquette Figma et le prouver par des tests automatisés ; construire les composants d'un framework CSS en JavaScript natif et en Web Components.
+    </aside>
   </section>
 
   <!-- ================================================================== -->
@@ -208,104 +171,49 @@
   </section>
 
   <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">03</div>
-    <h2>Le projet</h2>
-    <div class="sous-titre">Organisation du module</div>
-  </section>
-
-  <!-- ================================================================== -->
   <section>
-    <h2>Votre propre framework CSS, en groupe</h2>
+    <h2>Le projet : votre propre framework CSS</h2>
     <div class="corps">
       <div class="colonnes">
         <div>
-          <ul>
+          <ul class="dense">
             <li>Par groupes de <strong>3</strong> (deux binômes pour une classe de 22)</li>
-            <li>Vous créez un <strong>mini-framework CSS</strong> : design tokens, Sass organisé en couches, composants documentés et accessibles</li>
-            <li>Avec lui, vous intégrez <strong>3 pages</strong> d'une maquette choisie sur <a href="https://www.figma.com/community/website-templates" target="_blank">Figma Community</a></li>
+            <li>Un <strong>mini-framework CSS</strong> : design tokens, Sass organisé en couches, composants documentés et accessibles</li>
+            <li>Avec lui, <strong>3 pages</strong> d'une maquette de <a href="https://www.figma.com/community/website-templates" target="_blank">Figma Community</a>, déployées sur GitHub Pages</li>
+            <li>La qualité est <strong>prouvée par des outils</strong> en intégration continue : Stylelint, html-validate, Playwright, Lighthouse et axe</li>
           </ul>
         </div>
         <div>
-          <ul>
-            <li>La qualité est <strong>prouvée par des outils</strong> en intégration continue : Stylelint, html-validate, comparaison visuelle Playwright, Lighthouse et axe</li>
-            <li>Le site est déployé sur <strong>GitHub Pages</strong></li>
-            <li>Le sujet complet et la grille sont sur le site du module</li>
-          </ul>
+          <p><strong>Dès ce lundi midi</strong></p>
+          <ol class="dense">
+            <li>Formez votre groupe et choisissez une maquette (une par groupe, premier arrivé, premier servi)</li>
+            <li>Créez le dépôt à partir du dépôt modèle, invitez les membres et <strong>Chris-CHEVALIER</strong></li>
+            <li>Répartissez le travail dans le README : chacun écrit une part réelle du code</li>
+          </ol>
         </div>
       </div>
-      <div class="encadre corail" style="margin-top: 14px;">
-        Le syllabus parle de jQuery. Je le remplace par le <strong>JavaScript natif</strong> et les <strong>Web Components</strong>, standards du navigateur que vous retrouverez sous React.
+      <div class="encadre neutre" style="margin-top: 14px;">
+        Rendu : le dernier commit poussé sur <code>main</code> le dimanche 13 décembre avant 23h59. Le syllabus parle de jQuery : je le remplace par le JavaScript natif et les Web Components.
       </div>
     </div>
   </section>
 
   <!-- ================================================================== -->
   <section>
-    <h2>Dès ce lundi midi</h2>
-    <div class="corps">
-      <ol>
-        <li>Formez votre groupe et choisissez une maquette dans la liste du sujet (une maquette par groupe, premier arrivé, premier servi)</li>
-        <li>Un membre crée le dépôt GitHub à partir du dépôt modèle, puis invite les autres membres et <strong>Chris-CHEVALIER</strong></li>
-        <li>Chacun se répartit le travail et l'indique dans le README : chacun écrit une part réelle du framework et des pages</li>
-      </ol>
-      <div class="encadre neutre" style="margin-top: 20px;">
-        Les rendus ne passent pas par e-mail. L'invitation au dépôt suffit : je corrige le dernier commit poussé sur <code>main</code> le 13 décembre avant 23h59.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">04</div>
     <h2>L'évaluation</h2>
-    <div class="sous-titre">Organisation du module</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Modalités d'évaluation</h2>
     <div class="corps">
       <table>
         <tr><th>Épreuve</th><th>Conditions</th><th class="num">Poids</th></tr>
-        <tr><td><strong>Note de projet</strong> <span class="etiquette accent">Groupe</span> <span class="etiquette">Individuel</span></td><td>Moyenne de deux notes sur 20 : la <strong>production</strong> du groupe et votre <strong>soutenance</strong> individuelle, le jeudi 10 décembre</td><td class="num"><strong>50 %</strong></td></tr>
-        <tr><td><strong>Écrit individuel</strong> <span class="etiquette">Individuel</span></td><td>Le jeudi 10 décembre à 11h30, 45 min, <strong>sans IA ni documentation</strong> : 20 questions à réponse courte sur Microsoft Forms</td><td class="num"><strong>50 %</strong></td></tr>
+        <tr><td><strong>Note de projet</strong> <span class="etiquette accent">Groupe</span> <span class="etiquette">Individuel</span></td><td>Moyenne de la <strong>production</strong> du groupe (grille de 20 critères, en partie vérifiée par script) et de votre <strong>soutenance</strong>. Jeudi 10 décembre à 17h30, 10 min par groupe : votre démo, un extrait de votre code à expliquer, une question sur le travail d'un autre membre</td><td class="num"><strong>50 %</strong></td></tr>
+        <tr><td><strong>Écrit individuel</strong> <span class="etiquette">Individuel</span></td><td>Jeudi 10 décembre à 11h30, 45 min sur Microsoft Forms, <strong>sans IA ni documentation</strong> : 20 questions à réponse courte, dont plusieurs à partir d'un extrait de code</td><td class="num"><strong>50 %</strong></td></tr>
       </table>
       <div class="encadre" style="margin-top: 22px;">
-        Une absence à une épreuve vaut 0, sans rattrapage possible.
+        Une absence à une épreuve vaut 0, sans rattrapage possible. Un membre qui n'a pas contribué au projet peut voir sa note réduite, jusqu'à 0.
       </div>
     </div>
     <aside class="notes">
       Règle ESGI : 50 % de contrôle continu et 50 % d'examen. Deux notes saisies sur MyGES, qui leur donne le même poids.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le jeudi 10 décembre</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div class="carte">
-          <h3>Écrit individuel · 45 min</h3>
-          <ul>
-            <li>20 questions à réponse courte sur les cinq cours, 1 point chacune</li>
-            <li>Expliquer, comparer, justifier : quelques phrases par question, <strong>aucun code à écrire</strong></li>
-            <li>Sur Microsoft Forms avec votre compte de l'école, sans IA ni documentation</li>
-          </ul>
-        </div>
-        <div class="carte">
-          <h3>Soutenance · 10 min par groupe</h3>
-          <ul>
-            <li>Démonstration : chacun présente ce qu'il a réalisé</li>
-            <li>Un extrait de <strong>votre</strong> code, que je choisis, à expliquer</li>
-            <li>Une question sur le travail d'un autre membre</li>
-          </ul>
-        </div>
-      </div>
-      <div class="encadre neutre" style="margin-top: 18px;">
-        La production du groupe est notée sur une grille de 20 critères, dont une partie vérifiée par script. Un membre qui n'a pas contribué peut voir sa note réduite, jusqu'à 0.
-      </div>
-    </div>
   </section>
 
   <!-- ================================================================== -->
@@ -350,15 +258,6 @@
     <aside class="notes">
       Afficher les résultats en direct : positionnement/resultats.html. Copier le récapitulatif pour l'AP et le DP.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="titre">
-    <h1>Des questions ?</h1>
-    <div class="sous-titre">
-      Chris CHEVALIER<br>
-      <a href="mailto:chevalier@chris-freelance.com" style="color: inherit;">chevalier@chris-freelance.com</a>
-    </div>
   </section>
 
 </div>

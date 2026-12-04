@@ -20,27 +20,16 @@
 <div class="reveal">
 <div class="slides">
 
-  <!-- ================================================================== -->
+    <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>La cascade moderne</h1>
     <div class="sous-titre">
-      <span class="code-module">Cours 2</span> – Couches, portées, sélecteurs avancés et couleurs<br>
+      <span class="code-module">Cours 2</span> – Couches, portées, imbrication et sélecteurs avancés<br>
       Chris CHEVALIER
     </div>
     <aside class="notes">
-      Créneau S3, environ 45 min de théorie. Puis formation des groupes et choix de la maquette. Kahoot 1 15 min avant la fin.
+      Créneau S3, environ 35 min de théorie. Le HTML des démos est en annexe : l'ouvrir seulement si une question porte dessus. Puis formation des groupes et choix de la maquette. Kahoot 1 15 min avant la fin.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="sommaire">
-    <h1>Sommaire</h1>
-    <ol>
-      <li>Qui gagne ? L'algorithme de la cascade</li>
-      <li>Organiser ses styles : couches, portées, imbrication</li>
-      <li>Les sélecteurs avancés</li>
-      <li>Variables et couleurs modernes</li>
-    </ol>
   </section>
 
   <!-- ================================================================== -->
@@ -111,47 +100,6 @@
     <aside class="notes">
       Faire calculer à voix haute la 4e ligne. Les deux pseudo-classes sont Baseline depuis 2021.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>L'en-tête du festival</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/specificite/index.html" data-titre="specificite/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Spécificité – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header class="site-header"&gt;
-      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
-      &lt;nav class="menu" aria-label="Navigation principale"&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="#programme" aria-current="page"&gt;Programme&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#artistes"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#billetterie" class="button"&gt;Billetterie&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-      &lt;h1 id="programme"&gt;Festival Contrepoint&lt;/h1&gt;
-      &lt;p&gt;Trois jours de musiques actuelles, du 3 au 5 juillet.&lt;/p&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Le lien « Billetterie » porte la classe <code>button</code> : il doit ressembler à un bouton</li>
-            <li>Il est aussi dans <code>.menu a</code>, une règle plus spécifique qui va l'emporter</li>
-            <li><code>aria-current="page"</code> signale la page en cours au lecteur d'écran et sert de crochet au CSS</li>
-          </ul>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ================================================================== -->
@@ -341,50 +289,6 @@ main {
 
   <!-- ================================================================== -->
   <section>
-    <h2>Un carrousel tiré d'une bibliothèque</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couches/index.html" data-titre="couches/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Couches de cascade – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;h1&gt;Têtes d'affiche&lt;/h1&gt;
-      &lt;div class="slidy"&gt;
-        &lt;div class="slidy__track"&gt;
-          &lt;article class="card"&gt;
-            &lt;h2&gt;Nova Lune&lt;/h2&gt;
-            &lt;p&gt;Pop électronique, vendredi 21h.&lt;/p&gt;
-            &lt;button class="btn" type="button"&gt;Réserver&lt;/button&gt;
-          &lt;/article&gt;
-          &lt;article class="card card--sold-out"&gt;
-            &lt;h2&gt;Les Ondes&lt;/h2&gt;
-            &lt;p&gt;Rock, samedi 22h. Complet.&lt;/p&gt;
-            &lt;button class="btn" type="button" disabled&gt;Complet&lt;/button&gt;
-          &lt;/article&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Les classes <code>slidy</code> et <code>slidy__track</code> viennent d'une bibliothèque fictive, chargée par <code>vendor.css</code></li>
-            <li>Les cartes et les boutons sont à nous : <code>card</code>, <code>card--sold-out</code> et <code>btn</code></li>
-            <li>Le bouton « Complet » est désactivé par l'attribut <code>disabled</code> : il n'est plus cliquable ni atteignable au clavier</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
     <h2>Une bibliothèque trop spécifique</h2>
     <div class="corps">
       <div class="colonnes code-texte">
@@ -515,63 +419,6 @@ main {
 
   <!-- ================================================================== -->
   <section>
-    <h2>Une carte et deux zones de thème</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/scope/index.html" data-titre="scope/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;@scope – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;article class="card"&gt;
-        &lt;img
-          src="https://picsum.photos/id/453/640/360"
-          alt="Nova Lune sur scène, guitare à la main, sous les projecteurs"
-          width="640"
-          height="360"
-        &gt;
-        &lt;h2&gt;Nova Lune&lt;/h2&gt;
-        &lt;div class="card__content"&gt;
-          &lt;p&gt;
-            Biographie fournie par l'artiste, avec
-            &lt;a href="#interview"&gt;un lien&lt;/a&gt; et son portrait :
-          &lt;/p&gt;
-          &lt;img
-            src="https://picsum.photos/id/64/120/120"
-            alt="Portrait de Nova Lune"
-            width="120"
-            height="120"
-          &gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-
-      &lt;section class="theme-dark"&gt;
-        &lt;p&gt;Fond sombre, &lt;a href="#infos"&gt;lien clair&lt;/a&gt;.&lt;/p&gt;
-        &lt;div class="theme-light"&gt;
-          &lt;p&gt;Encart clair, &lt;a href="#acces"&gt;lien sombre&lt;/a&gt;.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/section&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>La carte contient deux images : la grande photo et un portrait glissé dans la biographie (<code>.card__content</code>)</li>
-            <li>Je veux styler la photo sans toucher au portrait : c'est le rôle de la limite de portée</li>
-            <li><code>.theme-light</code> est imbriqué dans <code>.theme-dark</code> : le lien de l'encart doit suivre le thème le plus proche</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
     <h2>Les portées avec <code>@scope</code> <span class="baseline recent">Baseline 2026</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
@@ -657,61 +504,6 @@ main {
 
   <!-- ================================================================== -->
   <section>
-    <h2>Deux fiches d'artiste</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/nesting/index.html" data-titre="nesting/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Nesting natif – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;article class="artist artist--headliner"&gt;
-        &lt;img
-          src="https://picsum.photos/id/158/300/300"
-          alt="La foule devant la scène des Ondes, sous les projecteurs"
-          width="300"
-          height="300"
-        &gt;
-        &lt;div&gt;
-          &lt;h2&gt;Les Ondes&lt;/h2&gt;
-          &lt;p&gt;Rock, samedi 22h, grande scène.&lt;/p&gt;
-          &lt;a href="#les-ondes"&gt;Voir la fiche&lt;/a&gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-      &lt;article class="artist"&gt;
-        &lt;img
-          src="https://picsum.photos/id/1082/300/300"
-          alt="Les mains de Malo Rive sur le clavier d'un piano"
-          width="300"
-          height="300"
-        &gt;
-        &lt;div&gt;
-          &lt;h2&gt;Malo Rive&lt;/h2&gt;
-          &lt;p&gt;Jazz, dimanche 18h, scène du parc.&lt;/p&gt;
-          &lt;a href="#malo-rive"&gt;Voir la fiche&lt;/a&gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Chaque fiche suit la convention <a href="https://getbem.com/" target="_blank">BEM</a> : un bloc <code>artist</code> et un modificateur <code>artist--headliner</code> pour la tête d'affiche</li>
-            <li><code>width</code> et <code>height</code> réservent la place des images avant leur chargement</li>
-            <li>Les <code>alt</code> décrivent ce que montre la photo, pas le nom du fichier</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
     <h2>L'imbrication native <span class="baseline">Baseline 2023</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
@@ -788,69 +580,6 @@ main {
     <div class="numero">03</div>
     <h2>Les sélecteurs avancés</h2>
     <div class="sous-titre">Réagir à la structure et à l'état</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le formulaire de la newsletter</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/selecteurs/index.html" data-titre="selecteurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Sélecteurs avancés – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;h1&gt;Programme du samedi&lt;/h1&gt;
-      &lt;ul class="lineup"&gt;
-        &lt;li class="is-headliner"&gt;Les Ondes&lt;/li&gt;
-        &lt;li&gt;Kiss Kiss Orchestra&lt;/li&gt;
-        &lt;li class="is-headliner"&gt;Nova Lune&lt;/li&gt;
-        &lt;li class="is-cancelled"&gt;Duo Brume (annulé)&lt;/li&gt;
-        &lt;li class="is-headliner"&gt;Malo Rive&lt;/li&gt;
-        &lt;li&gt;DJ Pollen&lt;/li&gt;
-      &lt;/ul&gt;
-
-      &lt;h2&gt;Newsletter&lt;/h2&gt;
-      &lt;form class="newsletter" action="#" method="post"&gt;
-        &lt;div class="field"&gt;
-          &lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
-          &lt;input
-            id="email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            aria-describedby="email-error"
-          &gt;
-          &lt;p class="field__error" id="email-error"&gt;
-            Saisissez une adresse e-mail valide.
-          &lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="field field--check"&gt;
-          &lt;input id="consent" name="consent" type="checkbox" required&gt;
-          &lt;label for="consent"&gt;
-            J'accepte de recevoir la newsletter
-          &lt;/label&gt;
-        &lt;/div&gt;
-        &lt;button type="submit"&gt;S'inscrire&lt;/button&gt;
-      &lt;/form&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Chaque champ a son <code>&lt;label&gt;</code> relié par <code>for</code></li>
-            <li>Le message d'erreur est relié au champ par <code>aria-describedby</code> : le lecteur d'écran le lit avec le champ</li>
-            <li><code>required</code> et <code>type="email"</code> déclenchent la validation du navigateur, que le CSS va mettre en forme</li>
-          </ul>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ================================================================== -->
@@ -973,203 +702,6 @@ button {
   </section>
 
   <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">04</div>
-    <h2>Variables et couleurs</h2>
-    <div class="sous-titre">Custom properties, @property, oklch()</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Pourquoi <code>oklch()</code> ?</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch(L C H)</code></a> décrit une couleur comme on la perçoit <span class="baseline">Baseline 2023</span> :</p>
-          <ul class="dense">
-            <li><strong>L</strong> : luminosité perçue, de 0 % à 100 %</li>
-            <li><strong>C</strong> : chroma, l'intensité (0 pour un gris)</li>
-            <li><strong>H</strong> : teinte, un angle (0deg rouge, 145deg vert, 265deg bleu)</li>
-          </ul>
-          <p class="dense">Deux couleurs à la même luminosité ont vraiment le même contraste, ce que <code>hsl()</code> ne garantit pas : un jaune et un bleu « à 50 % » n'ont rien à voir.</p>
-        </div>
-        <div>
-          <ul>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> mélange deux couleurs dans un espace donné <span class="baseline">2023</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/light-dark" target="_blank"><code>light-dark()</code></a> donne une valeur pour le thème clair et une pour le sombre, selon <code>color-scheme</code> <span class="baseline">2024</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@property" target="_blank"><code>@property</code></a> type une variable (<code>&lt;angle&gt;</code>, <code>&lt;color&gt;</code>…) : le navigateur sait alors l'animer <span class="baseline">2024</span></li>
-          </ul>
-          <p class="petit muet">Outil pour choisir : <a href="https://oklch.com/" target="_blank">oklch.com</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Un billet et ses réglages</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couleurs/index.html" data-titre="couleurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Variables et couleurs – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;fieldset class="settings"&gt;
-        &lt;legend&gt;Apparence&lt;/legend&gt;
-        &lt;label&gt;
-          &lt;input id="dark-mode" type="checkbox"&gt; Thème sombre
-        &lt;/label&gt;
-        &lt;label&gt;
-          &lt;input id="hue-violet" type="checkbox"&gt; Teinte violette
-        &lt;/label&gt;
-      &lt;/fieldset&gt;
-
-      &lt;article class="ticket"&gt;
-        &lt;h1&gt;Pass 3 jours&lt;/h1&gt;
-        &lt;p&gt;Du 3 au 5 juillet, toutes les scènes.&lt;/p&gt;
-        &lt;p class="ticket__price"&gt;89 €&lt;/p&gt;
-        &lt;a class="ticket__cta" href="#acheter"&gt;Acheter&lt;/a&gt;
-      &lt;/article&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Deux cases à cocher regroupées dans un <code>&lt;fieldset&gt;</code> avec sa <code>&lt;legend&gt;</code></li>
-            <li>Aucun JavaScript : le CSS lit l'état des cases avec <code>:has()</code> et change les variables du thème</li>
-            <li>Chaque case est dans son <code>&lt;label&gt;</code> : cliquer sur le texte coche la case</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Un thème piloté par des variables</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couleurs/css/style.css" data-titre="couleurs/css/style.css"><code class="language-css" data-line-numbers="">/* Une teinte de marque, les autres couleurs en découlent */
-:root {
-  color-scheme: light dark;
-
-  --brand-hue: 185deg;
-  --color-brand: oklch(72% 0.13 var(--brand-hue));
-  --color-accent: oklch(70% 0.17 35deg);
-
-  /* light-dark() : 1re valeur en clair, 2de en sombre */
-  --color-bg: light-dark(oklch(99% 0 0deg), oklch(22% 0.03 270deg));
-  --color-text: light-dark(
-    oklch(25% 0.05 270deg),
-    oklch(95% 0.01 270deg)
-  );
-
-  /* 20 % de la marque mélangés au fond */
-  --color-brand-soft: color-mix(
-    in oklch,
-    var(--color-brand) 20%,
-    var(--color-bg)
-  );
-}
-
-/* :has() sur la racine : réglages sans JavaScript */
-:root:has(#dark-mode:checked) {
-  color-scheme: dark;
-}
-
-:root:has(#hue-violet:checked) {
-  --brand-hue: 300deg;
-}
-
-/* Variable typée : le navigateur sait l'animer */
-@property --angle {
-  syntax: "&lt;angle&gt;";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes spin {
-  to {
-    --angle: 360deg;
-  }
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-
-.container {
-  display: grid;
-  gap: 2rem;
-  max-width: 28rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-.ticket {
-  padding: 1.5rem;
-  border: 6px solid transparent;
-  border-radius: 1.5rem;
-  background:
-    linear-gradient(var(--color-brand-soft), var(--color-brand-soft))
-      padding-box,
-    conic-gradient(
-        from var(--angle),
-        var(--color-brand),
-        var(--color-accent),
-        var(--color-brand)
-      )
-      border-box;
-  animation: spin 4s linear infinite;
-}
-
-.ticket__price {
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-.ticket__cta {
-  display: inline-block;
-  padding: 0.6em 1.2em;
-  border-radius: 999px;
-  font-weight: 700;
-  color: oklch(20% 0.03 270deg);
-  text-decoration: none;
-  background: var(--color-brand);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticket {
-    animation: none;
-  }
-}</code></pre>
-        <div>
-          <ul>
-            <li>Changer <code>--brand-hue</code> recalcule toute la palette : les variables sont résolues au moment du calcul, pas à l'écriture</li>
-            <li><code>:root:has(#dark-mode:checked)</code> bascule le thème sans une ligne de JavaScript</li>
-            <li>Sans <code>@property</code>, <code>--angle</code> sauterait de 0 à 360deg sans transition</li>
-            <li>L'animation s'arrête si l'utilisateur a demandé moins de mouvement</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours2/couleurs/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      Cocher les deux cases dans la démo. Montrer dans les DevTools la valeur calculée de --color-brand-soft.
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
   <section>
     <h2>À retenir</h2>
     <div class="corps">
@@ -1181,7 +713,6 @@ body {
         </ul>
         <ul>
           <li><code>:has()</code> et <code>:user-invalid</code> remplacent beaucoup de JavaScript</li>
-          <li>Une palette en <code>oklch()</code> et en variables se décline par calcul</li>
           <li>Chaque nouveauté se vérifie sur <a href="https://web.dev/baseline" target="_blank">Baseline</a> avant de l'utiliser en production</li>
         </ul>
       </div>
@@ -1197,6 +728,273 @@ body {
     <div class="sous-titre">
       Chris CHEVALIER<br>
       chevalier@chris-freelance.com
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">+</div>
+    <h2>Annexe</h2>
+    <div class="sous-titre">Le HTML complet des démos</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>L'en-tête du festival</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/specificite/index.html" data-titre="specificite/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Spécificité – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header class="site-header"&gt;
+      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
+      &lt;nav class="menu" aria-label="Navigation principale"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="#programme" aria-current="page"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#artistes"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#billetterie" class="button"&gt;Billetterie&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;h1 id="programme"&gt;Festival Contrepoint&lt;/h1&gt;
+      &lt;p&gt;Trois jours de musiques actuelles, du 3 au 5 juillet.&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Le lien « Billetterie » porte la classe <code>button</code> : il doit ressembler à un bouton</li>
+            <li>Il est aussi dans <code>.menu a</code>, une règle plus spécifique qui va l'emporter</li>
+            <li><code>aria-current="page"</code> signale la page en cours au lecteur d'écran et sert de crochet au CSS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Un carrousel tiré d'une bibliothèque</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/couches/index.html" data-titre="couches/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Couches de cascade – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;h1&gt;Têtes d'affiche&lt;/h1&gt;
+      &lt;div class="slidy"&gt;
+        &lt;div class="slidy__track"&gt;
+          &lt;article class="card"&gt;
+            &lt;h2&gt;Nova Lune&lt;/h2&gt;
+            &lt;p&gt;Pop électronique, vendredi 21h.&lt;/p&gt;
+            &lt;button class="btn" type="button"&gt;Réserver&lt;/button&gt;
+          &lt;/article&gt;
+          &lt;article class="card card--sold-out"&gt;
+            &lt;h2&gt;Les Ondes&lt;/h2&gt;
+            &lt;p&gt;Rock, samedi 22h. Complet.&lt;/p&gt;
+            &lt;button class="btn" type="button" disabled&gt;Complet&lt;/button&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Les classes <code>slidy</code> et <code>slidy__track</code> viennent d'une bibliothèque fictive, chargée par <code>vendor.css</code></li>
+            <li>Les cartes et les boutons sont à nous : <code>card</code>, <code>card--sold-out</code> et <code>btn</code></li>
+            <li>Le bouton « Complet » est désactivé par l'attribut <code>disabled</code> : il n'est plus cliquable ni atteignable au clavier</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Une carte et deux zones de thème</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/scope/index.html" data-titre="scope/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;@scope – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;article class="card"&gt;
+        &lt;img
+          src="https://picsum.photos/id/453/640/360"
+          alt="Nova Lune sur scène, guitare à la main, sous les projecteurs"
+          width="640"
+          height="360"
+        &gt;
+        &lt;h2&gt;Nova Lune&lt;/h2&gt;
+        &lt;div class="card__content"&gt;
+          &lt;p&gt;
+            Biographie fournie par l'artiste, avec
+            &lt;a href="#interview"&gt;un lien&lt;/a&gt; et son portrait :
+          &lt;/p&gt;
+          &lt;img
+            src="https://picsum.photos/id/64/120/120"
+            alt="Portrait de Nova Lune"
+            width="120"
+            height="120"
+          &gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;section class="theme-dark"&gt;
+        &lt;p&gt;Fond sombre, &lt;a href="#infos"&gt;lien clair&lt;/a&gt;.&lt;/p&gt;
+        &lt;div class="theme-light"&gt;
+          &lt;p&gt;Encart clair, &lt;a href="#acces"&gt;lien sombre&lt;/a&gt;.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>La carte contient deux images : la grande photo et un portrait glissé dans la biographie (<code>.card__content</code>)</li>
+            <li>Je veux styler la photo sans toucher au portrait : c'est le rôle de la limite de portée</li>
+            <li><code>.theme-light</code> est imbriqué dans <code>.theme-dark</code> : le lien de l'encart doit suivre le thème le plus proche</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Deux fiches d'artiste</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/nesting/index.html" data-titre="nesting/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Nesting natif – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;article class="artist artist--headliner"&gt;
+        &lt;img
+          src="https://picsum.photos/id/158/300/300"
+          alt="La foule devant la scène des Ondes, sous les projecteurs"
+          width="300"
+          height="300"
+        &gt;
+        &lt;div&gt;
+          &lt;h2&gt;Les Ondes&lt;/h2&gt;
+          &lt;p&gt;Rock, samedi 22h, grande scène.&lt;/p&gt;
+          &lt;a href="#les-ondes"&gt;Voir la fiche&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="artist"&gt;
+        &lt;img
+          src="https://picsum.photos/id/1082/300/300"
+          alt="Les mains de Malo Rive sur le clavier d'un piano"
+          width="300"
+          height="300"
+        &gt;
+        &lt;div&gt;
+          &lt;h2&gt;Malo Rive&lt;/h2&gt;
+          &lt;p&gt;Jazz, dimanche 18h, scène du parc.&lt;/p&gt;
+          &lt;a href="#malo-rive"&gt;Voir la fiche&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Chaque fiche suit la convention <a href="https://getbem.com/" target="_blank">BEM</a> : un bloc <code>artist</code> et un modificateur <code>artist--headliner</code> pour la tête d'affiche</li>
+            <li><code>width</code> et <code>height</code> réservent la place des images avant leur chargement</li>
+            <li>Les <code>alt</code> décrivent ce que montre la photo, pas le nom du fichier</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le formulaire de la newsletter</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/selecteurs/index.html" data-titre="selecteurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Sélecteurs avancés – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;h1&gt;Programme du samedi&lt;/h1&gt;
+      &lt;ul class="lineup"&gt;
+        &lt;li class="is-headliner"&gt;Les Ondes&lt;/li&gt;
+        &lt;li&gt;Kiss Kiss Orchestra&lt;/li&gt;
+        &lt;li class="is-headliner"&gt;Nova Lune&lt;/li&gt;
+        &lt;li class="is-cancelled"&gt;Duo Brume (annulé)&lt;/li&gt;
+        &lt;li class="is-headliner"&gt;Malo Rive&lt;/li&gt;
+        &lt;li&gt;DJ Pollen&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h2&gt;Newsletter&lt;/h2&gt;
+      &lt;form class="newsletter" action="#" method="post"&gt;
+        &lt;div class="field"&gt;
+          &lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
+          &lt;input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          &gt;
+          &lt;p class="field__error" id="email-error"&gt;
+            Saisissez une adresse e-mail valide.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="field field--check"&gt;
+          &lt;input id="consent" name="consent" type="checkbox" required&gt;
+          &lt;label for="consent"&gt;
+            J'accepte de recevoir la newsletter
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;button type="submit"&gt;S'inscrire&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Chaque champ a son <code>&lt;label&gt;</code> relié par <code>for</code></li>
+            <li>Le message d'erreur est relié au champ par <code>aria-describedby</code> : le lecteur d'écran le lit avec le champ</li>
+            <li><code>required</code> et <code>type="email"</code> déclenchent la validation du navigateur, que le CSS va mettre en forme</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

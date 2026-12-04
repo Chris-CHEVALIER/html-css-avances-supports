@@ -19,7 +19,7 @@
 <div class="reveal">
 <div class="slides">
 
-  <!-- ================================================================== -->
+    <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>Sass, design tokens et chaîne qualité</h1>
     <div class="sous-titre">
@@ -29,16 +29,6 @@
     <aside class="notes">
       Le cours prépare directement le projet de l'après-midi : chaque groupe démarre son framework avec cette architecture et cette chaîne qualité.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="sommaire">
-    <h1>Sommaire</h1>
-    <ol>
-      <li>Sass moderne</li>
-      <li>Design tokens et architecture</li>
-      <li>La chaîne qualité</li>
-    </ol>
   </section>
 
   <!-- ================================================================== -->
@@ -354,6 +344,203 @@ npx sass --watch scss/main.scss dist/ui.css</code></pre>
   <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">02</div>
+    <h2>Variables et couleurs</h2>
+    <div class="sous-titre">Custom properties, @property, oklch()</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Pourquoi <code>oklch()</code> ?</h2>
+    <div class="corps">
+      <div class="colonnes">
+        <div>
+          <p><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch(L C H)</code></a> décrit une couleur comme on la perçoit <span class="baseline">Baseline 2023</span> :</p>
+          <ul class="dense">
+            <li><strong>L</strong> : luminosité perçue, de 0 % à 100 %</li>
+            <li><strong>C</strong> : chroma, l'intensité (0 pour un gris)</li>
+            <li><strong>H</strong> : teinte, un angle (0deg rouge, 145deg vert, 265deg bleu)</li>
+          </ul>
+          <p class="dense">Deux couleurs à la même luminosité ont vraiment le même contraste, ce que <code>hsl()</code> ne garantit pas : un jaune et un bleu « à 50 % » n'ont rien à voir.</p>
+        </div>
+        <div>
+          <ul>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> mélange deux couleurs dans un espace donné <span class="baseline">2023</span></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/light-dark" target="_blank"><code>light-dark()</code></a> donne une valeur pour le thème clair et une pour le sombre, selon <code>color-scheme</code> <span class="baseline">2024</span></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@property" target="_blank"><code>@property</code></a> type une variable (<code>&lt;angle&gt;</code>, <code>&lt;color&gt;</code>…) : le navigateur sait alors l'animer <span class="baseline">2024</span></li>
+          </ul>
+          <p class="petit muet">Outil pour choisir : <a href="https://oklch.com/" target="_blank">oklch.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Un billet et ses réglages</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/couleurs/index.html" data-titre="couleurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Variables et couleurs – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;fieldset class="settings"&gt;
+        &lt;legend&gt;Apparence&lt;/legend&gt;
+        &lt;label&gt;
+          &lt;input id="dark-mode" type="checkbox"&gt; Thème sombre
+        &lt;/label&gt;
+        &lt;label&gt;
+          &lt;input id="hue-violet" type="checkbox"&gt; Teinte violette
+        &lt;/label&gt;
+      &lt;/fieldset&gt;
+
+      &lt;article class="ticket"&gt;
+        &lt;h1&gt;Pass 3 jours&lt;/h1&gt;
+        &lt;p&gt;Du 3 au 5 juillet, toutes les scènes.&lt;/p&gt;
+        &lt;p class="ticket__price"&gt;89 €&lt;/p&gt;
+        &lt;a class="ticket__cta" href="#acheter"&gt;Acheter&lt;/a&gt;
+      &lt;/article&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Deux cases à cocher regroupées dans un <code>&lt;fieldset&gt;</code> avec sa <code>&lt;legend&gt;</code></li>
+            <li>Aucun JavaScript : le CSS lit l'état des cases avec <code>:has()</code> et change les variables du thème</li>
+            <li>Chaque case est dans son <code>&lt;label&gt;</code> : cliquer sur le texte coche la case</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Un thème piloté par des variables</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/couleurs/css/style.css" data-titre="couleurs/css/style.css"><code class="language-css" data-line-numbers="">/* Une teinte de marque, les autres couleurs en découlent */
+:root {
+  color-scheme: light dark;
+
+  --brand-hue: 185deg;
+  --color-brand: oklch(72% 0.13 var(--brand-hue));
+  --color-accent: oklch(70% 0.17 35deg);
+
+  /* light-dark() : 1re valeur en clair, 2de en sombre */
+  --color-bg: light-dark(oklch(99% 0 0deg), oklch(22% 0.03 270deg));
+  --color-text: light-dark(
+    oklch(25% 0.05 270deg),
+    oklch(95% 0.01 270deg)
+  );
+
+  /* 20 % de la marque mélangés au fond */
+  --color-brand-soft: color-mix(
+    in oklch,
+    var(--color-brand) 20%,
+    var(--color-bg)
+  );
+}
+
+/* :has() sur la racine : réglages sans JavaScript */
+:root:has(#dark-mode:checked) {
+  color-scheme: dark;
+}
+
+:root:has(#hue-violet:checked) {
+  --brand-hue: 300deg;
+}
+
+/* Variable typée : le navigateur sait l'animer */
+@property --angle {
+  syntax: "&lt;angle&gt;";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  display: grid;
+  gap: 2rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+.ticket {
+  padding: 1.5rem;
+  border: 6px solid transparent;
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(var(--color-brand-soft), var(--color-brand-soft))
+      padding-box,
+    conic-gradient(
+        from var(--angle),
+        var(--color-brand),
+        var(--color-accent),
+        var(--color-brand)
+      )
+      border-box;
+  animation: spin 4s linear infinite;
+}
+
+.ticket__price {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.ticket__cta {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: oklch(20% 0.03 270deg);
+  text-decoration: none;
+  background: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket {
+    animation: none;
+  }
+}</code></pre>
+        <div>
+          <ul>
+            <li>Changer <code>--brand-hue</code> recalcule toute la palette : les variables sont résolues au moment du calcul, pas à l'écriture</li>
+            <li><code>:root:has(#dark-mode:checked)</code> bascule le thème sans une ligne de JavaScript</li>
+            <li>Sans <code>@property</code>, <code>--angle</code> sauterait de 0 à 360deg sans transition</li>
+            <li>L'animation s'arrête si l'utilisateur a demandé moins de mouvement</li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours4/couleurs/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      Cocher les deux cases dans la démo. Montrer dans les DevTools la valeur calculée de --color-brand-soft.
+    </aside>
+  </section>
+
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">03</div>
     <h2>Design tokens et architecture</h2>
     <div class="sous-titre">Des décisions de design nommées, partagées et versionnées</div>
   </section>
@@ -670,7 +857,7 @@ $colors: (
 
   <!-- ================================================================== -->
   <section data-layout="section">
-    <div class="numero">03</div>
+    <div class="numero">04</div>
     <h2>La chaîne qualité</h2>
     <div class="sous-titre">Vérifier automatiquement ce qu'un œil fatigué laisse passer</div>
   </section>
@@ -921,6 +1108,7 @@ jobs:
       <ul>
         <li><strong>Dart Sass</strong> et ses modules : <code>@use</code>, <code>@forward</code>, partials. <code>@import</code> est déprécié</li>
         <li>Sass sert à <strong>écrire</strong> le CSS (maps, boucles, fonctions, mixins). Les custom properties le font <strong>vivre</strong> dans le navigateur</li>
+        <li>Une palette en <code>oklch()</code> et en custom properties se décline par calcul, <code>light-dark()</code> et <code>@property</code> compris</li>
         <li>Tokens en trois niveaux : <strong>primitifs → sémantiques → composants</strong>. Un composant n'utilise jamais un primitif</li>
         <li><code>@layer</code> ordonne la cascade : la couche déclarée en dernier gagne, quelle que soit la spécificité</li>
         <li>Une CI verte à chaque push : Stylelint, html-validate, régression visuelle, axe, Lighthouse, puis déploiement</li>

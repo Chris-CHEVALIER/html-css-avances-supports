@@ -17,24 +17,13 @@
 <div class="reveal">
 <div class="slides">
 
-  <!-- ================================================================== -->
+    <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>HTML sémantique, accessibilité et SEO</h1>
     <div class="sous-titre">
       <span class="code-module">Cours 1</span> – Langages HTML & CSS avancés<br>
       Chris CHEVALIER
     </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="sommaire">
-    <h1>Sommaire</h1>
-    <ol>
-      <li>La structure sémantique</li>
-      <li>Des formulaires accessibles</li>
-      <li>Accessibilité, ARIA et tests</li>
-      <li>Le SEO technique</li>
-    </ol>
   </section>
 
   <!-- ================================================================== -->
@@ -182,91 +171,6 @@
       </div>
       <div class="encadre neutre" style="margin-top: 26px;">
         Le test : « Pourrais-je publier ce bloc seul dans un flux RSS ? » Oui, c'est un <code>article</code>. Sinon, « A-t-il un titre naturel ? » Oui, c'est une <code>section</code>. Sinon, c'est une <code>div</code>.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le contenu : figure, time, dl et address</h2>
-    <div class="corps">
-      <div class="colonnes code-large">
-        <pre class="mini" data-surligne="concert__genre..&lt;/address&gt;+&lt;aside..&lt;/aside&gt;" data-fichier="demos-etapes/cours1/contenu/concert/index.html" data-titre="concert/index.html"><code class="language-html" data-line-numbers="23-50,53-59">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Nova Lune en concert – Contrepoint 2027&lt;/title&gt;
-    &lt;link rel="stylesheet" href="../commun/base.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;a class="skip-link" href="#contenu"&gt;Aller au contenu&lt;/a&gt;
-    &lt;header class="site-header"&gt;
-      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
-      &lt;nav aria-label="Menu principal"&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main id="contenu"&gt;
-      &lt;article class="concert"&gt;
-        &lt;h1&gt;Nova Lune&lt;/h1&gt;
-        &lt;p class="concert__genre"&gt;Électro-pop · Création 2027&lt;/p&gt;
-        &lt;figure&gt;
-          &lt;img src="https://picsum.photos/id/1082/800/450"
-            width="800" height="450"
-            alt="Les mains de la pianiste de Nova Lune sur le clavier"&gt;
-          &lt;figcaption&gt;Nova Lune au Trianon, en 2026.&lt;/figcaption&gt;
-        &lt;/figure&gt;
-        &lt;p&gt;
-          Le duo lyonnais revient avec un spectacle pensé pour
-          le festival : voix, synthétiseurs et quatuor à cordes.
-        &lt;/p&gt;
-        &lt;section aria-labelledby="titre-infos"&gt;
-          &lt;h2 id="titre-infos"&gt;Infos pratiques&lt;/h2&gt;
-          &lt;dl class="infos"&gt;
-            &lt;dt&gt;Date&lt;/dt&gt;
-            &lt;dd&gt;
-              &lt;time datetime="2027-07-09T21:30"&gt;
-                Vendredi 9 juillet, 21 h 30
-              &lt;/time&gt;
-            &lt;/dd&gt;
-            &lt;dt&gt;Scène&lt;/dt&gt;
-            &lt;dd&gt;La Grande Halle&lt;/dd&gt;
-            &lt;dt&gt;Tarif&lt;/dt&gt;
-            &lt;dd&gt;32 €, 25 € pour les moins de 26 ans&lt;/dd&gt;
-          &lt;/dl&gt;
-          &lt;address&gt;
-            La Grande Halle, 12 quai des Arts, 69002 Lyon
-          &lt;/address&gt;
-        &lt;/section&gt;
-      &lt;/article&gt;
-      &lt;aside aria-labelledby="titre-autres"&gt;
-        &lt;h2 id="titre-autres"&gt;Le même soir&lt;/h2&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Les Gammes Sauvages, 19 h&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Orage Doux, 23 h 30&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/aside&gt;
-    &lt;/main&gt;
-    &lt;footer class="site-footer"&gt;
-      &lt;p&gt;Contrepoint, festival de musiques actuelles&lt;/p&gt;
-    &lt;/footer&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/figure" target="_blank"><code>figure</code></a> et <code>figcaption</code> : une image et sa légende</li>
-            <li><code>alt</code> décrit l'information utile. Une image décorative a <code>alt=""</code></li>
-            <li><code>width</code> et <code>height</code> réservent la place (pas de saut de mise en page)</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/time" target="_blank"><code>time</code></a> : une date lisible par les machines</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dl" target="_blank"><code>dl</code></a> : des paires terme et valeur</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/address" target="_blank"><code>address</code></a> : des coordonnées</li>
-          </ul>
-          <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo</a>
-        </div>
       </div>
     </div>
   </section>
@@ -694,7 +598,7 @@ button {
     <h2>La page finale : un <code>head</code> complet</h2>
     <div class="corps">
       <div class="colonnes code-large">
-        <pre class="mini" data-fichier="web/demos/cours1/concert/index.html" data-titre="concert/index.html"><code class="language-html" data-line-numbers="7-21,23-53">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours1/concert/index.html" data-titre="concert/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -871,6 +775,98 @@ button {
     <div class="sous-titre">
       Chris CHEVALIER<br>
       chevalier@chris-freelance.com
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">+</div>
+    <h2>Annexe</h2>
+    <div class="sous-titre">Le contenu de la page de concert</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le contenu : figure, time, dl et address</h2>
+    <div class="corps">
+      <div class="colonnes code-large">
+        <pre class="mini" data-surligne="concert__genre..&lt;/address&gt;+&lt;aside..&lt;/aside&gt;" data-fichier="demos-etapes/cours1/contenu/concert/index.html" data-titre="concert/index.html"><code class="language-html" data-line-numbers="23-50,53-59">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Nova Lune en concert – Contrepoint 2027&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../commun/base.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;a class="skip-link" href="#contenu"&gt;Aller au contenu&lt;/a&gt;
+    &lt;header class="site-header"&gt;
+      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
+      &lt;nav aria-label="Menu principal"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main id="contenu"&gt;
+      &lt;article class="concert"&gt;
+        &lt;h1&gt;Nova Lune&lt;/h1&gt;
+        &lt;p class="concert__genre"&gt;Électro-pop · Création 2027&lt;/p&gt;
+        &lt;figure&gt;
+          &lt;img src="https://picsum.photos/id/1082/800/450"
+            width="800" height="450"
+            alt="Les mains de la pianiste de Nova Lune sur le clavier"&gt;
+          &lt;figcaption&gt;Nova Lune au Trianon, en 2026.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;
+          Le duo lyonnais revient avec un spectacle pensé pour
+          le festival : voix, synthétiseurs et quatuor à cordes.
+        &lt;/p&gt;
+        &lt;section aria-labelledby="titre-infos"&gt;
+          &lt;h2 id="titre-infos"&gt;Infos pratiques&lt;/h2&gt;
+          &lt;dl class="infos"&gt;
+            &lt;dt&gt;Date&lt;/dt&gt;
+            &lt;dd&gt;
+              &lt;time datetime="2027-07-09T21:30"&gt;
+                Vendredi 9 juillet, 21 h 30
+              &lt;/time&gt;
+            &lt;/dd&gt;
+            &lt;dt&gt;Scène&lt;/dt&gt;
+            &lt;dd&gt;La Grande Halle&lt;/dd&gt;
+            &lt;dt&gt;Tarif&lt;/dt&gt;
+            &lt;dd&gt;32 €, 25 € pour les moins de 26 ans&lt;/dd&gt;
+          &lt;/dl&gt;
+          &lt;address&gt;
+            La Grande Halle, 12 quai des Arts, 69002 Lyon
+          &lt;/address&gt;
+        &lt;/section&gt;
+      &lt;/article&gt;
+      &lt;aside aria-labelledby="titre-autres"&gt;
+        &lt;h2 id="titre-autres"&gt;Le même soir&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../concert/"&gt;Les Gammes Sauvages, 19 h&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../concert/"&gt;Orage Doux, 23 h 30&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer class="site-footer"&gt;
+      &lt;p&gt;Contrepoint, festival de musiques actuelles&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul class="dense">
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/figure" target="_blank"><code>figure</code></a> et <code>figcaption</code> : une image et sa légende</li>
+            <li><code>alt</code> décrit l'information utile. Une image décorative a <code>alt=""</code></li>
+            <li><code>width</code> et <code>height</code> réservent la place (pas de saut de mise en page)</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/time" target="_blank"><code>time</code></a> : une date lisible par les machines</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dl" target="_blank"><code>dl</code></a> : des paires terme et valeur</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/address" target="_blank"><code>address</code></a> : des coordonnées</li>
+          </ul>
+          <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
     </div>
   </section>
 
