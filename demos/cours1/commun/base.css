@@ -1,4 +1,4 @@
-/* Styles communs des démos du cours 1 (Contrepoint) */
+/* Mise en page commune des démos du cours 1 (Contrepoint) */
 *,
 *::before,
 *::after {
@@ -45,59 +45,18 @@ img {
   height: auto;
 }
 
-/* Lien d'évitement : visible dès qu'il reçoit le focus */
-.skip-link {
-  position: absolute;
-  top: -10rem;
-  left: 1rem;
-  padding: 0.5rem 1rem;
-  color: #fff;
-  background: #1b1e3c;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
-/* Focus visible au clavier, jamais supprimé sans remplacement */
-:focus-visible {
-  outline: 3px solid #c2410c;
-  outline-offset: 3px;
-}
-
-/* Masqué à l'écran, lu par les lecteurs d'écran */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Cibles d'au moins 24 × 24 px (WCAG 2.5.8) */
-a,
-button,
-input,
-select {
-  min-height: 24px;
-}
-
 .field {
   display: grid;
   gap: 0.25rem;
   margin-block: 1rem;
 }
 
+search input,
 .field input {
   padding: 0.5rem;
   font: inherit;
   border: 2px solid #5a5f80;
   border-radius: 0.25rem;
-}
-
-.field input[aria-invalid="true"] {
-  border-color: #b42318;
 }
 
 .error {
@@ -116,11 +75,11 @@ button {
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
+details {
+  margin-block: 0.5rem;
+}
+
+dialog form {
+  display: flex;
+  gap: 0.5rem;
 }

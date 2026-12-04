@@ -20,6 +20,7 @@
     <meta property="og:url"
       content="https://contrepoint.example/concerts/nova-lune/">
     <link rel="stylesheet" href="../commun/base.css">
+    <link rel="stylesheet" href="../commun/accessibilite.css">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,9 +60,19 @@
       <nav aria-label="Menu principal">
         <ul>
           <li><a href="../concert/">Programme</a></li>
+          <li><a href="../composants/">FAQ</a></li>
           <li><a href="../newsletter/">Newsletter</a></li>
         </ul>
       </nav>
+      <search>
+        <form action="../concert/">
+          <label class="visually-hidden" for="recherche">
+            Rechercher un artiste
+          </label>
+          <input id="recherche" name="q" type="search">
+          <button type="submit">Rechercher</button>
+        </form>
+      </search>
     </header>
     <main id="contenu">
       <article class="concert">

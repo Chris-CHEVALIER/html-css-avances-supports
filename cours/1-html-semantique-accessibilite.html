@@ -11,6 +11,15 @@
     .reveal .demo-lien { display: inline-block; margin-top: 10px; font-size: 18px; font-weight: 700; }
     .reveal .demo-lien::before { content: "▶ "; color: var(--accent-texte); }
     .reveal table.serre code { font-size: .9em; }
+    .reveal .apercu-og { max-width: 460px; border: 1px solid #d0d3e0; border-radius: 12px; overflow: hidden; background: #fff; font-size: 17px; }
+    .reveal .apercu-og img { display: block; width: 100%; height: auto; margin: 0; }
+    .reveal .apercu-og__texte { display: grid; gap: 2px; padding: 10px 14px; background: #f2f3f7; }
+    .reveal .apercu-og__domaine { font-size: 14px; color: #5a5f80; text-transform: uppercase; }
+    .reveal .apercu-google { display: grid; gap: 4px; max-width: 520px; padding: 16px 18px; border: 1px solid #d0d3e0; border-radius: 12px; background: #fff; font-family: Arial, sans-serif; font-size: 16px; color: #4d5156; }
+    .reveal .apercu-google__site { color: #202124; font-size: 15px; line-height: 1.3; }
+    .reveal .apercu-google__site small { color: #4d5156; font-size: 13px; }
+    .reveal .apercu-google__titre { color: #1a0dab; font-size: 21px; }
+    .reveal .apercu-google__evenement { margin-top: 6px; padding-top: 8px; border-top: 1px solid #e3e5ec; color: #202124; font-size: 15px; }
   </style>
 </head>
 <body data-pied="HTML & CSS avancés · Cours 1 · HTML sémantique, accessibilité et SEO">
@@ -37,6 +46,7 @@
   <section>
     <h2>Pourquoi la sémantique compte encore</h2>
     <div class="corps">
+      <p style="margin-top: 0;">La <strong>sémantique</strong>, c'est choisir chaque balise pour ce que le contenu <strong>est</strong> (un titre, un menu, un bouton) et non pour son apparence.</p>
       <div class="colonnes c3">
         <div class="carte accent">
           <h3>Les humains</h3>
@@ -54,6 +64,7 @@
       <div class="encadre corail" style="margin-top: 28px;">
         Selon le <a href="https://webaim.org/projects/million/" target="_blank">WebAIM Million 2026</a>, près de <strong>96 % des pages d'accueil</strong> des sites les plus visités présentent des erreurs d'accessibilité détectables automatiquement. L'IA génère volontiers ce même HTML : savoir le juger est la compétence attendue.
       </div>
+      <p class="petit muet" style="margin-top: 8px;">WebAIM Million : étude annuelle qui audite automatiquement les pages d'accueil du million de sites les plus visités.</p>
     </div>
     <aside class="notes">
       Demander qui a déjà utilisé un lecteur d'écran. Montrer en 30 secondes VoiceOver sur une page connue si le temps le permet.
@@ -66,15 +77,18 @@
     <div class="corps">
       <table class="serre">
         <tr><th>Élément</th><th>Rôle implicite</th><th>À savoir</th></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/header" target="_blank"><code>header</code></a></td><td><code>banner</code></td><td>Seulement s'il n'est pas dans un <code>article</code>, une <code>section</code> ou un <code>main</code></td></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/nav" target="_blank"><code>nav</code></a></td><td><code>navigation</code></td><td>Plusieurs menus ? Donnez à chacun un nom (<code>aria-label="Menu principal"</code>)</td></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/main" target="_blank"><code>main</code></a></td><td><code>main</code></td><td>Un seul visible par page, cible du lien d'évitement</td></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/aside" target="_blank"><code>aside</code></a></td><td><code>complementary</code></td><td>Contenu lié mais détachable (le même soir, à lire aussi)</td></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/footer" target="_blank"><code>footer</code></a></td><td><code>contentinfo</code></td><td>Même condition que <code>header</code></td></tr>
-        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/section" target="_blank"><code>section</code></a></td><td><code>region</code></td><td>Seulement si elle a un nom accessible (<code>aria-labelledby</code>)</td></tr>
-        <tr><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/search" target="_blank"><code>search</code></a></td><td><code>search</code></td><td>Élément récent (<a href="https://web.dev/baseline" target="_blank">Baseline</a> 2023) pour un formulaire de recherche</td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/header" target="_blank"><code>header</code></a></td><td>bannière (<code>banner</code>)</td><td>Seulement s'il n'est pas dans un <code>article</code>, une <code>section</code> ou un <code>main</code></td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/nav" target="_blank"><code>nav</code></a></td><td>navigation</td><td>Plusieurs menus ? Donnez à chacun un nom (<code>aria-label="Menu principal"</code>)</td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/main" target="_blank"><code>main</code></a></td><td>contenu principal (<code>main</code>)</td><td>Un seul visible par page, cible du lien d'évitement</td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/aside" target="_blank"><code>aside</code></a></td><td>complémentaire (<code>complementary</code>)</td><td>Contenu lié mais détachable du sujet principal</td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/footer" target="_blank"><code>footer</code></a></td><td>informations (<code>contentinfo</code>)</td><td>Même condition que <code>header</code></td></tr>
+        <tr><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/section" target="_blank"><code>section</code></a></td><td>région (<code>region</code>)</td><td>Seulement si elle a un nom, souvent donné par son titre avec <code>aria-labelledby</code></td></tr>
+        <tr><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/search" target="_blank"><code>search</code></a></td><td>recherche (<code>search</code>)</td><td>Élément récent qui entoure un formulaire de recherche</td></tr>
       </table>
-      <p class="petit muet" style="margin-top: 14px;">Landmark : région que les lecteurs d'écran listent pour sauter directement d'une zone à l'autre (VoiceOver : rotor, NVDA : touche D).</p>
+      <ul class="petit muet" style="margin-top: 14px;">
+        <li>Landmark : région que les lecteurs d'écran listent pour sauter directement d'une zone à l'autre (VoiceOver, NVDA).</li>
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA" target="_blank">ARIA</a> (<em>Accessible Rich Internet Applications</em>) : des attributs qui décrivent un élément aux lecteurs d'écran (rôle, nom, état). <code>aria-label</code> donne un nom écrit dans l'attribut. <code>aria-labelledby</code> reprend le texte d'un autre élément, désigné par son <code>id</code>.</li>
+      </ul>
     </div>
   </section>
 
@@ -88,13 +102,15 @@
             <li>Un seul <code>h1</code> : le sujet de la page</li>
             <li><strong>Pas de saut de niveau</strong> : un <code>h2</code> puis un <code>h3</code>, jamais un <code>h4</code> directement</li>
             <li>Le niveau traduit la <strong>hiérarchie</strong>, pas la taille : la taille relève du CSS</li>
-            <li>Les utilisateurs de lecteur d'écran naviguent d'abord <strong>par les titres</strong> (touche H dans NVDA)</li>
+            <li>Les utilisateurs de lecteur d'écran naviguent d'abord <strong>par les titres</strong></li>
           </ul>
         </div>
-        <div class="encadre corail">
-          <p><strong>Un mythe à oublier</strong></p>
-          <p>L'« algorithme du plan » (des <code>h1</code> partout, chaque <code>section</code> repartant au niveau 1) n'a jamais été implémenté par les navigateurs. Il a été retiré de la spécification HTML en 2022.</p>
-          <p>Les navigateurs retirent aussi le style par défaut qui réduisait ces <code>h1</code> imbriqués (<a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/Heading_Elements" target="_blank">MDN</a>).</p>
+        <div class="encadre neutre">
+          <p><strong>Le plan de la page concert</strong></p>
+          <pre class="mini"><code class="language-plaintext">h1  Nova Lune
+  h2  Infos pratiques
+  h2  Le même soir</code></pre>
+          <p class="petit">Le retrait montre le niveau : aucun titre ne saute un niveau.</p>
         </div>
       </div>
     </div>
@@ -112,6 +128,7 @@
     &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
     &lt;title&gt;Nova Lune en concert – Contrepoint 2027&lt;/title&gt;
     &lt;link rel="stylesheet" href="../commun/base.css"&gt;
+    &lt;link rel="stylesheet" href="../commun/accessibilite.css"&gt;
   &lt;/head&gt;
   &lt;body&gt;
     &lt;a class="skip-link" href="#contenu"&gt;Aller au contenu&lt;/a&gt;
@@ -120,9 +137,19 @@
       &lt;nav aria-label="Menu principal"&gt;
         &lt;ul&gt;
           &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../composants/"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;
+      &lt;search&gt;
+        &lt;form action="../concert/"&gt;
+          &lt;label class="visually-hidden" for="recherche"&gt;
+            Rechercher un artiste
+          &lt;/label&gt;
+          &lt;input id="recherche" name="q" type="search"&gt;
+          &lt;button type="submit"&gt;Rechercher&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/search&gt;
     &lt;/header&gt;
     &lt;main id="contenu"&gt;
       &lt;h1&gt;Nova Lune&lt;/h1&gt;
@@ -140,10 +167,11 @@
 &lt;/html&gt;</code></pre>
         <div>
           <ul class="dense">
-            <li>Le <strong>lien d'évitement</strong> est le premier élément focalisable</li>
-            <li>Le <code>nav</code> porte un nom : il y en aura d'autres (pied de page)</li>
-            <li>Chaque <code>section</code> est nommée par son titre via <code>aria-labelledby</code></li>
-            <li><code>lang="fr"</code> règle la voix du lecteur d'écran et la césure</li>
+            <li>Le <strong>lien d'évitement</strong> « Aller au contenu », premier arrêt de <kbd>Tab</kbd>, saute le menu jusqu'au <code>main</code></li>
+            <li>Le <code>nav</code> porte un nom : il y en aura d'autres</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/search" target="_blank"><code>search</code></a> entoure la recherche. Son label est masqué mais lu</li>
+            <li>Grâce à <code>aria-labelledby</code>, le lecteur d'écran liste une région « Infos pratiques »</li>
+            <li><code>lang="fr"</code> règle la voix et la césure. <code>fr-FR</code> n'apporterait rien</li>
           </ul>
           <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo finale</a>
         </div>
@@ -161,16 +189,13 @@
           Un contenu <strong>autonome</strong>, qui garde son sens hors de la page : un concert, un billet de blog, un commentaire, une carte produit.
         </div>
         <div class="carte accent">
-          <h3>section</h3>
-          Une <strong>partie thématique</strong> d'un tout, qui a un titre. Sans titre, ce n'est pas une section.
+          <h3><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/section" target="_blank">section</a></h3>
+          Une <strong>partie thématique</strong> d'un tout, qui a un titre.<br>⚠️ Sans titre, ce n'est pas une section.
         </div>
         <div class="carte">
-          <h3>div</h3>
+          <h3><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/div" target="_blank">div</a></h3>
           Aucun sens : un <strong>conteneur de mise en page</strong>. Elle reste utile, mais seulement pour le CSS.
         </div>
-      </div>
-      <div class="encadre neutre" style="margin-top: 26px;">
-        Le test : « Pourrais-je publier ce bloc seul dans un flux RSS ? » Oui, c'est un <code>article</code>. Sinon, « A-t-il un titre naturel ? » Oui, c'est une <code>section</code>. Sinon, c'est une <code>div</code>.
       </div>
     </div>
   </section>
@@ -189,13 +214,13 @@
       <div class="colonnes">
         <ul>
           <li>Chaque champ a un <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/label" target="_blank"><code>label</code></a> visible relié par <code>for</code> et <code>id</code>. Cliquer sur le label active le champ</li>
-          <li>Le <code>placeholder</code> n'est <strong>pas</strong> un label : il disparaît à la saisie et son contraste est faible</li>
+          <li>Le <code>placeholder</code> n'est <strong>pas</strong> un label : il disparaît à la saisie et son contraste est faible. Un texte d'aide visible le remplace avantageusement</li>
           <li>Un groupe de cases ou de boutons radio est un <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/fieldset" target="_blank"><code>fieldset</code></a> titré par sa <code>legend</code></li>
         </ul>
         <ul>
           <li>Le bon <code>type</code> (<code>email</code>, <code>tel</code>, <code>url</code>) affiche le bon clavier sur mobile</li>
-          <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Attributes/autocomplete" target="_blank"><code>autocomplete</code></a> (<code>email</code>, <code>given-name</code>, <code>postal-code</code>) est exigé par le critère WCAG 1.3.5</li>
-          <li><code>required</code> suffit : <code>aria-required</code> fait doublon sur un champ natif</li>
+          <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Attributes/autocomplete" target="_blank"><code>autocomplete</code></a> (<code>email</code>, <code>given-name</code> pour le prénom, <code>postal-code</code>) permet au navigateur de préremplir le champ. Il est exigé par le critère <a href="https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html" target="_blank">WCAG 1.3.5</a></li>
+          <li>⚠️ <code>required</code> suffit : <code>aria-required</code> fait doublon sur un champ natif</li>
         </ul>
       </div>
     </div>
@@ -213,6 +238,7 @@
     &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
     &lt;title&gt;Newsletter – Contrepoint 2027&lt;/title&gt;
     &lt;link rel="stylesheet" href="../commun/base.css"&gt;
+    &lt;link rel="stylesheet" href="../commun/accessibilite.css"&gt;
     &lt;script src="js/validation.js" defer&gt;&lt;/script&gt;
   &lt;/head&gt;
   &lt;body&gt;
@@ -268,9 +294,11 @@
 &lt;/html&gt;</code></pre>
         <div>
           <ul class="dense">
-            <li><code>novalidate</code> désactive les bulles natives, peu accessibles : le script prend le relais</li>
-            <li><code>aria-describedby</code> fait lire l'aide <strong>puis</strong> l'erreur à l'arrivée sur le champ</li>
-            <li>Le paragraphe <code>role="status"</code> annonce le message de succès sans déplacer le focus</li>
+            <li><code>defer</code> : exécuté après le HTML, mais téléchargé plus tôt qu'en bas du <code>body</code></li>
+            <li><code>novalidate</code> coupe les bulles natives, peu accessibles</li>
+            <li>L'exemple d'adresse est un texte visible, pas un <code>placeholder</code></li>
+            <li>Sur le champ, le lecteur d'écran lit l'aide <strong>puis</strong> l'erreur (<code>aria-describedby</code>)</li>
+            <li><code>role="status"</code>, valeur imposée par ARIA, fait annoncer le succès sans quitter le bouton</li>
           </ul>
           <a class="demo-lien" href="../demos/cours1/newsletter/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -318,12 +346,12 @@ email.addEventListener("input", () =&gt; {
 });</code></pre>
         <div>
           <ul class="dense">
-            <li>Le message dit <strong>quoi corriger</strong> (WCAG 3.3.1 et 3.3.3), pas seulement « champ invalide »</li>
+            <li>Le message dit <strong>quoi corriger</strong> (WCAG <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" target="_blank">3.3.1</a> et <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html" target="_blank">3.3.3</a>), pas seulement « champ invalide »</li>
             <li><code>aria-invalid</code> signale l'état au lecteur d'écran. Le CSS s'en sert pour la bordure rouge</li>
-            <li>Le focus va sur le champ en erreur</li>
-            <li>La couleur seule ne suffit jamais (WCAG 1.4.1) : le texte du message est indispensable</li>
+            <li><code>email.focus()</code> amène le clavier et le lecteur d'écran sur le champ en erreur</li>
+            <li>La couleur seule ne suffit jamais (<a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank">WCAG 1.4.1</a>) : le texte du message est indispensable</li>
           </ul>
-          <p class="petit muet"><a href="https://developer.mozilla.org/fr/docs/Web/API/ValidityState" target="_blank"><code>validity</code></a> : l'état de validation natif du champ (<code>valueMissing</code>, <code>typeMismatch</code>…).</p>
+          <p class="petit muet"><a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState" target="_blank"><code>validity</code></a> : l'état de validation natif du champ (<code>valueMissing</code>, <code>typeMismatch</code>…).</p>
         </div>
       </div>
     </div>
@@ -341,21 +369,22 @@ email.addEventListener("input", () =&gt; {
     <h2>WCAG 2.2, RGAA et la loi</h2>
     <div class="corps">
       <ul class="dense" style="columns: 3; column-gap: 24px;">
-        <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank"><strong>WCAG 2.2</strong></a>  : la norme du W3C. On vise le niveau <strong>AA</strong></li>
+        <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank"><strong>WCAG 2.2</strong></a> : la norme du W3C, en trois niveaux (A, AA, AAA). On vise le niveau <strong>AA</strong>, celui qu'exige la loi</li>
         <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank"><strong>RGAA 4.1</strong></a> : sa déclinaison française, 106 critères</li>
-        <li>L'<a href="https://ec.europa.eu/social/main.jsp?catId=1202" target="_blank"><strong>European Accessibility Act</strong></a> : obligatoire depuis le 28 juin 2025, billetterie en ligne comprise</li>
+        <li>L'<a href="https://ec.europa.eu/social/main.jsp?catId=1202" target="_blank"><strong>European Accessibility Act</strong></a> : obligatoire depuis le 28 juin 2025</li>
       </ul>
       <p style="margin-top: 6px;"><strong>Les critères à connaître par cœur</strong></p>
       <table class="serre">
         <tr><th>Critère</th><th>Exigence (niveau AA)</th></tr>
-        <tr><td>1.4.3 et 1.4.11 Contrastes</td><td>Texte : 4,5:1 (3:1 en grand). Composants et icônes utiles : 3:1</td></tr>
+        <tr><td>1.4.3 et 1.4.11 Contrastes</td><td>Texte sur son fond : 4,5:1 (3:1 en grand). Bordures de champs, boutons, icônes utiles : 3:1</td></tr>
         <tr><td>1.4.10 Redistribution</td><td>Utilisable à 320 px de large sans défilement horizontal</td></tr>
         <tr><td>2.1.1 Clavier</td><td>Tout se fait au clavier, sans piège</td></tr>
         <tr><td>2.4.1 Contourner des blocs</td><td>Un lien d'évitement ou des landmarks</td></tr>
-        <tr><td>2.4.7 et <span class="etiquette accent">2.2</span> 2.4.11 Focus</td><td>Le focus est visible et jamais entièrement masqué (bandeau collant, cookies)</td></tr>
-        <tr><td><span class="etiquette accent">2.2</span> 2.5.8 Taille des cibles</td><td>Au moins 24 × 24 px, ou assez d'espace autour</td></tr>
-        <tr><td><span class="etiquette accent">2.2</span> 3.3.8 Authentification</td><td>Pas de test cognitif imposé : le copier-coller et les gestionnaires de mots de passe restent permis</td></tr>
+        <tr><td>2.4.7 et <span class="etiquette accent">2.2</span> 2.4.11 Focus</td><td>Focus visible, jamais masqué (bandeau collant, cookies)</td></tr>
+        <tr><td><span class="etiquette accent">2.2</span> 2.5.8 Taille des cibles</td><td>Ce qu'on clique ou touche (bouton, lien de menu, case) : au moins 24 × 24 px</td></tr>
+        <tr><td><span class="etiquette accent">2.2</span> 3.3.8 Authentification</td><td>Copier-coller et gestionnaires de mots de passe permis</td></tr>
       </table>
+      <p class="petit muet" style="margin-top: 10px;">Rapport de contraste : de 1:1 (même couleur) à 21:1 (noir sur blanc). Le sélecteur de couleur des DevTools le calcule.</p>
     </div>
   </section>
 
@@ -364,54 +393,9 @@ email.addEventListener("input", () =&gt; {
     <h2>Le CSS au service de l'accessibilité</h2>
     <div class="corps">
       <div class="colonnes code-large">
-        <pre class="mini" data-fichier="web/demos/cours1/commun/base.css" data-titre="commun/base.css"><code class="language-css" data-line-numbers="">/* Styles communs des démos du cours 1 (Contrepoint) */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+        <pre class="mini" data-fichier="web/demos/cours1/commun/accessibilite.css" data-titre="commun/accessibilite.css"><code class="language-css" data-line-numbers="">/* Règles d'accessibilité communes aux démos du cours 1 */
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-  background: #fff;
-}
-
-main,
-.site-header,
-.site-footer {
-  max-width: 60rem;
-  margin-inline: auto;
-  padding: 1rem;
-}
-
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.site-header ul {
-  display: flex;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.logo {
-  font-weight: 800;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Lien d'évitement : visible dès qu'il reçoit le focus */
+/* Lien d'évitement : hors de l'écran, visible au focus */
 .skip-link {
   position: absolute;
   top: -10rem;
@@ -425,13 +409,14 @@ img {
   top: 1rem;
 }
 
-/* Focus visible au clavier, jamais supprimé sans remplacement */
+/* Focus visible au clavier (WCAG 2.4.7) */
 :focus-visible {
   outline: 3px solid #c2410c;
   outline-offset: 3px;
 }
 
-/* Masqué à l'écran, lu par les lecteurs d'écran */
+/* Masqué à l'écran, lu par les lecteurs d'écran. clip-path rogne
+   la boîte, nowrap évite un retour à la ligne à chaque mot */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -442,46 +427,24 @@ img {
 }
 
 /* Cibles d'au moins 24 × 24 px (WCAG 2.5.8) */
-a,
-button,
-input,
-select {
+nav a {
+  display: inline-block;
   min-height: 24px;
 }
 
-.field {
-  display: grid;
-  gap: 0.25rem;
-  margin-block: 1rem;
+button,
+input {
+  min-width: 24px;
+  min-height: 24px;
 }
 
-.field input {
-  padding: 0.5rem;
-  font: inherit;
-  border: 2px solid #5a5f80;
-  border-radius: 0.25rem;
-}
-
-.field input[aria-invalid="true"] {
+/* Champ en erreur : le style suit l'état ARIA */
+input[aria-invalid="true"] {
   border-color: #b42318;
 }
 
-.error {
-  margin: 0;
-  color: #b42318;
-  font-weight: 600;
-}
-
-button {
-  padding: 0.6rem 1.2rem;
-  font: inherit;
-  color: #fff;
-  background: #0b7a70;
-  border: 0;
-  border-radius: 0.25rem;
-  cursor: pointer;
-}
-
+/* Animations coupées si l'utilisateur le demande. 0.01ms plutôt
+   que 0 : les événements de fin d'animation se déclenchent encore */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -492,10 +455,12 @@ button {
 }</code></pre>
         <div>
           <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:focus-visible" target="_blank"><code>:focus-visible</code></a> : un contour au clavier, pas au clic</li>
-            <li><code>outline: none</code> sans remplacement est une faute (2.4.7)</li>
-            <li><code>.visually-hidden</code> masque à l'écran mais garde le texte lisible par les lecteurs d'écran. <code>display: none</code> le cache à tous</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> coupe les animations. C'est l'un des rares usages légitimes de <code>!important</code></li>
+            <li><code>.skip-link</code> : le lien d'évitement, visible au focus</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:focus-visible" target="_blank"><code>:focus-visible</code></a> : contour au clavier seulement</li>
+            <li><code>.visually-hidden</code> cache à l'écran le label « Rechercher un artiste », que le lecteur d'écran lit quand même</li>
+            <li>⚠️ <code>display: none</code> le cacherait aussi aux lecteurs d'écran</li>
+            <li>La bordure rouge suit l'<code>aria-invalid</code> de la newsletter</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> : un usage légitime de <code>!important</code></li>
           </ul>
         </div>
       </div>
@@ -506,17 +471,134 @@ button {
   <section>
     <h2>ARIA : d'abord ne pas s'en servir</h2>
     <div class="corps">
-      <div class="encadre corail" style="margin-bottom: 18px;">
-        <strong>Première règle d'<a href="https://www.w3.org/TR/using-aria/" target="_blank">ARIA</a></strong> : si un élément HTML natif fait l'affaire, utilisez-le. Les pages qui emploient ARIA comptent en moyenne <strong>plus</strong> d'erreurs que les autres (WebAIM Million).
+      <div class="encadre corail" style="margin-bottom: 10px;">
+        <strong>Première règle d'<a href="https://www.w3.org/TR/using-aria/" target="_blank">ARIA</a></strong> : si un élément HTML natif fait l'affaire, utilisez-le. Les pages avec ARIA comptent <strong>plus</strong> d'erreurs : 59 contre 42 en moyenne (<a href="https://webaim.org/projects/million/" target="_blank">WebAIM Million 2026</a>).
       </div>
       <table class="serre">
         <tr><th>Au lieu de…</th><th>Préférez…</th><th>Pourquoi</th></tr>
-        <tr><td><code>div role="button" tabindex="0"</code></td><td><code>button type="button"</code></td><td>Focus, Entrée et Espace offerts</td></tr>
-        <tr><td><code>div role="navigation"</code></td><td><code>nav</code></td><td>Même rôle, sans attribut</td></tr>
-        <tr><td>Un accordéon avec <code>aria-expanded</code></td><td><code>details</code> et <code>summary</code></td><td>Ouvert et fermé au clavier, sans JavaScript</td></tr>
-        <tr><td>Une modale <code>role="dialog"</code></td><td><code>dialog</code> et <code>showModal()</code></td><td>Focus piégé, Échap et fond <code>inert</code> natifs</td></tr>
+        <tr><td><code>div role="button" tabindex="0"</code></td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/button" target="_blank"><code>button type="button"</code></a></td><td>Focus, <kbd>Entrée</kbd> et <kbd>Espace</kbd> déjà gérés</td></tr>
+        <tr><td><code>div role="navigation"</code></td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/nav" target="_blank"><code>nav</code></a></td><td>Même rôle, sans attribut</td></tr>
+        <tr><td>Un accordéon avec <code>aria-expanded</code></td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/details" target="_blank"><code>details</code></a> et <code>summary</code></td><td>Ouvert et fermé au clavier, sans JavaScript</td></tr>
+        <tr><td>Une modale <code>role="dialog"</code></td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog" target="_blank"><code>dialog</code></a> et <code>showModal()</code></td><td>Focus gardé dedans, <kbd>Échap</kbd> ferme, le reste de la page devient inerte (ni cliquable ni lu)</td></tr>
       </table>
-      <p class="petit muet" style="margin-top: 14px;">ARIA reste indispensable pour ce que HTML ne sait pas dire : <code>aria-expanded</code> d'un bouton de menu, <code>aria-live</code>, <code>aria-current="page"</code>, un nom accessible (<code>aria-label</code>, <code>aria-labelledby</code>).</p>
+      <p style="margin-top: 8px;"><strong>ARIA reste indispensable pour ce que HTML ne sait pas dire</strong></p>
+      <ul class="dense" style="columns: 3; column-gap: 28px;">
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Attributes/aria-expanded" target="_blank"><code>aria-expanded</code></a> : dit si un menu est ouvert</li>
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Attributes/aria-live" target="_blank"><code>aria-live</code></a> : fait lire un texte qui change sans rechargement</li>
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Attributes/aria-current" target="_blank"><code>aria-current="page"</code></a> : signale le lien de la page en cours</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Une page qui préfère le HTML natif</h2>
+    <div class="corps">
+      <div class="colonnes code-large">
+        <pre class="mini" data-fichier="web/demos/cours1/composants/index.html" data-titre="composants/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;FAQ – Contrepoint 2027&lt;/title&gt;
+    &lt;link rel="stylesheet" href="../commun/base.css"&gt;
+    &lt;link rel="stylesheet" href="../commun/accessibilite.css"&gt;
+    &lt;script src="js/composants.js" defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;a class="skip-link" href="#contenu"&gt;Aller au contenu&lt;/a&gt;
+    &lt;header class="site-header"&gt;
+      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
+      &lt;button type="button" class="menu-toggle"
+        aria-expanded="false" aria-controls="menu"&gt;
+        Menu
+      &lt;/button&gt;
+      &lt;nav id="menu" aria-label="Menu principal" hidden&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../composants/" aria-current="page"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main id="contenu"&gt;
+      &lt;h1&gt;Questions fréquentes&lt;/h1&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Peut-on revendre son billet ?&lt;/summary&gt;
+        &lt;p&gt;Oui, sur la bourse aux billets du festival.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Le site est-il accessible en fauteuil ?&lt;/summary&gt;
+        &lt;p&gt;Oui : rampes, plateformes et toilettes adaptées.&lt;/p&gt;
+      &lt;/details&gt;
+      &lt;h2&gt;Nova Lune affiche complet&lt;/h2&gt;
+      &lt;button type="button" id="ouvrir"&gt;
+        Rejoindre la liste d'attente
+      &lt;/button&gt;
+      &lt;p id="message" aria-live="polite"&gt;&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;dialog id="attente" aria-labelledby="titre-attente"&gt;
+      &lt;h2 id="titre-attente"&gt;Rejoindre la liste d'attente&lt;/h2&gt;
+      &lt;p&gt;Nous vous écrirons si une place se libère.&lt;/p&gt;
+      &lt;form method="dialog"&gt;
+        &lt;button type="submit" value="annuler"&gt;Annuler&lt;/button&gt;
+        &lt;button type="submit" value="ok"&gt;Confirmer&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/dialog&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul class="dense">
+            <li><code>aria-expanded</code> : état du menu. <code>aria-controls</code> : le menu ouvert</li>
+            <li><code>aria-current="page"</code> fait annoncer « FAQ, page actuelle »</li>
+            <li>Chaque <code>details</code> est un accordéon sans JavaScript</li>
+            <li><code>aria-live="polite"</code> : le texte ajouté ici est lu après la phrase en cours</li>
+            <li><code>method="dialog"</code> ferme la modale avec la valeur du bouton</li>
+          </ul>
+          <a class="demo-lien" href="../demos/cours1/composants/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le peu de JavaScript nécessaire</h2>
+    <div class="corps">
+      <div class="colonnes code-large">
+        <pre class="mini" data-fichier="web/demos/cours1/composants/js/composants.js" data-titre="composants/js/composants.js"><code class="language-javascript" data-line-numbers="">// Menu : aria-expanded dit au lecteur d'écran s'il est ouvert
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.querySelector("#menu");
+
+toggle.addEventListener("click", () =&gt; {
+  const open = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!open));
+  menu.hidden = open;
+});
+
+// Modale native : focus gardé dedans, Échap, reste de la page inerte
+const dialog = document.querySelector("#attente");
+const message = document.querySelector("#message");
+
+document.querySelector("#ouvrir").addEventListener("click", () =&gt; {
+  dialog.showModal();
+});
+
+// returnValue : la valeur du bouton qui a fermé la modale
+dialog.addEventListener("close", () =&gt; {
+  if (dialog.returnValue === "ok") {
+    message.textContent = "C'est noté : nous vous écrirons.";
+  }
+});</code></pre>
+        <div>
+          <ul class="dense">
+            <li>Le script tient <code>aria-expanded</code> à jour : l'état lu doit toujours correspondre à l'état affiché</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/API/HTMLDialogElement/showModal" target="_blank"><code>showModal()</code></a> ouvre la modale. Le navigateur gère le focus, <kbd>Échap</kbd> et le retour du focus sur le bouton à la fermeture</li>
+            <li>Le message de confirmation est écrit dans la zone <code>aria-live</code> : il est annoncé sans déplacer le focus</li>
+          </ul>
+          <a class="demo-lien" href="../demos/cours1/composants/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -535,12 +617,77 @@ button {
         </div>
         <div class="carte">
           <h3>Avec des outils</h3>
-          <a href="https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd" target="_blank">axe DevTools</a>, <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a>, <a href="https://html-validate.org/" target="_blank">html-validate</a>, le contrôle des contrastes et l'<strong>arbre d'accessibilité</strong> des DevTools : le rôle, le nom et l'état de chaque élément, tels que les lit le lecteur d'écran.
+          axe DevTools, Lighthouse et html-validate repèrent les erreurs détectables par une machine. L'<strong>arbre d'accessibilité</strong> des DevTools montre le rôle, le nom et l'état de chaque élément, tels que les lit le lecteur d'écran.
         </div>
       </div>
       <div class="encadre corail" style="margin-top: 24px;">
         Un score Lighthouse de 100 ne prouve pas l'accessibilité. Les outils automatiques ne repèrent qu'une partie des problèmes (<a href="https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/" target="_blank">environ 57 % en volume selon Deque</a>) : un <code>alt</code> présent mais faux passe inaperçu.
       </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>axe DevTools : l'audit dans le navigateur</h2>
+    <div class="corps">
+      <div class="colonnes">
+        <div>
+          <ul class="dense">
+            <li><a href="https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd" target="_blank">axe DevTools</a> : une extension gratuite de Chrome, Edge et Firefox</li>
+            <li>Ouvrez les DevTools, onglet <strong>axe DevTools</strong>, puis <strong>Scan all of my page</strong></li>
+            <li>Chaque erreur donne la règle WCAG, l'élément en cause (cliquable) et la façon de corriger</li>
+            <li>Son moteur, <a href="https://github.com/dequelabs/axe-core" target="_blank">axe-core</a>, est aussi celui de Lighthouse et des tests automatisés</li>
+          </ul>
+        </div>
+        <div>
+          <p class="petit muet" style="margin-top: 0;">Résultat d'axe-core sur la page de départ du TP1</p>
+          <table class="serre">
+            <tr><th>Gravité</th><th>Règle</th><th>Éléments</th></tr>
+            <tr><td>critique</td><td><code>image-alt</code> : image sans <code>alt</code></td><td>6</td></tr>
+            <tr><td>critique</td><td><code>label</code> : champ sans label</td><td>3</td></tr>
+            <tr><td>grave</td><td><code>color-contrast</code> : contraste insuffisant</td><td>27</td></tr>
+            <tr><td>grave</td><td><code>html-has-lang</code> : <code>html</code> sans <code>lang</code></td><td>1</td></tr>
+            <tr><td>modérée</td><td><code>heading-order</code> : saut de niveau de titre</td><td>1</td></tr>
+            <tr><td>modérée</td><td><code>landmark-one-main</code> : pas de <code>main</code></td><td>1</td></tr>
+            <tr><td>modérée</td><td><code>region</code> : contenu hors des landmarks</td><td>13</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Lighthouse : un score à suivre</h2>
+    <div class="corps">
+      <div class="colonnes capture-texte">
+        <img class="capture" src="../assets/img/cours1/lighthouse-tp1.png" alt="Rapport Lighthouse de la page de départ du TP1 : score d'accessibilité de 48, avec des images sans alt, des champs sans libellé, des contrastes insuffisants, un html sans lang et des titres mal ordonnés.">
+        <ul class="dense">
+          <li><a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a> est intégré aux DevTools de Chrome : onglet <strong>Lighthouse</strong>, catégorie <strong>Accessibilité</strong>, puis <strong>Analyser le chargement de la page</strong></li>
+          <li>Il note la page sur 100 et liste les audits échoués, ici <strong>48</strong> pour la page de départ du TP1</li>
+          <li>Les mêmes rapports couvrent la performance, les bonnes pratiques et le SEO</li>
+          <li>⚠️ La partie « À vérifier manuellement » n'entre pas dans le score</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>html-validate : le HTML vérifié en ligne de commande</h2>
+    <div class="corps">
+      <pre class="mini" data-titre="Terminal"><code class="language-bash">npx html-validate index.html</code></pre>
+      <pre class="mini" data-titre="Sortie sur la page de départ du TP1"><code class="language-plaintext">index.html
+   2:2   error  &lt;html&gt; is missing required "lang" attribute  element-required-attributes
+  10:22  error  &lt;img&gt; is missing required "alt" attribute    wcag/h37
+  29:8   error  &lt;img&gt; is missing required "alt" attribute    wcag/h37
+  …
+✖ 7 problems (7 errors, 0 warnings)</code></pre>
+      <ul class="dense" style="margin-top: 12px;">
+        <li><a href="https://html-validate.org/" target="_blank">html-validate</a> lit le fichier sans l'ouvrir dans un navigateur : balises mal fermées, attributs obligatoires, quelques règles WCAG</li>
+        <li>Chaque ligne donne la position (ligne:colonne), le problème et la règle, documentée sur le site</li>
+        <li>Il tourne aussi dans l'éditeur et dans la CI, à chaque commit</li>
+      </ul>
     </div>
   </section>
 
@@ -578,6 +725,7 @@ button {
     &lt;meta property="og:url"
       content="https://contrepoint.example/concerts/nova-lune/"&gt;
     &lt;link rel="stylesheet" href="../commun/base.css"&gt;
+    &lt;link rel="stylesheet" href="../commun/accessibilite.css"&gt;
     &lt;script type="application/ld+json"&gt;
       {
         "@context": "https://schema.org",
@@ -617,9 +765,19 @@ button {
       &lt;nav aria-label="Menu principal"&gt;
         &lt;ul&gt;
           &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="../composants/"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;
+      &lt;search&gt;
+        &lt;form action="../concert/"&gt;
+          &lt;label class="visually-hidden" for="recherche"&gt;
+            Rechercher un artiste
+          &lt;/label&gt;
+          &lt;input id="recherche" name="q" type="search"&gt;
+          &lt;button type="submit"&gt;Rechercher&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/search&gt;
     &lt;/header&gt;
     &lt;main id="contenu"&gt;
       &lt;article class="concert"&gt;
@@ -669,15 +827,47 @@ button {
 &lt;/html&gt;</code></pre>
         <div>
           <ul class="dense">
-            <li><code>title</code> unique et descriptif : le titre du résultat de recherche et de l'onglet</li>
-            <li><code>meta description</code> : le résumé souvent repris sous le lien</li>
-            <li><code>canonical</code> : l'adresse de référence si la page existe sous plusieurs URL</li>
-            <li><a href="https://ogp.me/" target="_blank">Open Graph</a> : l'aperçu partagé sur les réseaux et les messageries</li>
-            <li><code>application/ld+json</code> : des <strong>données structurées</strong> <a href="https://schema.org/MusicEvent" target="_blank">schema.org</a> pour un <a href="https://search.google.com/test/rich-results?hl=fr" target="_blank">résultat enrichi</a></li>
+            <li><code>title</code> unique : titre du résultat et de l'onglet, 50 à 60 caractères</li>
+            <li><code>meta description</code> : le résumé sous le lien, 120 à 155 caractères</li>
+            <li><code>canonical</code> : l'adresse officielle, seule indexée si la page a plusieurs URL (<code>?utm=…</code>)</li>
+            <li><a href="https://ogp.me/" target="_blank">Open Graph</a> : l'aperçu partagé sur les réseaux</li>
+            <li><code>application/ld+json</code> : des <strong>données structurées</strong> <a href="https://schema.org/MusicEvent" target="_blank">schema.org</a> : date, lieu et prix lisibles par Google (<a href="https://search.google.com/test/rich-results?hl=fr" target="_blank">test</a>)</li>
           </ul>
           <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Ce que voient les réseaux et les moteurs</h2>
+    <div class="corps">
+      <div class="colonnes">
+        <div>
+          <h3>L'aperçu Open Graph</h3>
+          <div class="apercu-og">
+            <img src="https://picsum.photos/id/1082/600/315" width="600" height="315" alt="">
+            <div class="apercu-og__texte">
+              <span class="apercu-og__domaine">contrepoint.example</span>
+              <strong>Nova Lune – Contrepoint 2027</strong>
+              <span>Le 9 juillet à 21 h 30, Grande Halle de Lyon.</span>
+            </div>
+          </div>
+          <p class="petit muet">Carte affichée quand on colle le lien dans une messagerie ou un réseau social : <code>og:image</code>, <code>og:title</code>, <code>og:description</code>.</p>
+        </div>
+        <div>
+          <h3>Le résultat enrichi</h3>
+          <div class="apercu-google">
+            <span class="apercu-google__site">Contrepoint<br><small>https://contrepoint.example › concerts › nova-lune</small></span>
+            <span class="apercu-google__titre">Nova Lune en concert – Contrepoint 2027</span>
+            <span class="apercu-google__desc">Nova Lune en concert le 9 juillet 2027 à 21 h 30, Grande Halle de Lyon. Électro-pop et quatuor à cordes.</span>
+            <span class="apercu-google__evenement"><b>ven. 9 juil.</b> Nova Lune en concert · La Grande Halle, Lyon · 32 €</span>
+          </div>
+          <p class="petit muet">Un <strong>résultat enrichi</strong> ajoute au lien des informations tirées des données structurées : ici la date, le lieu et le prix. Google décide seul de l'afficher ou non.</p>
+        </div>
+      </div>
+      <p class="petit muet" style="margin-top: 10px;">Maquettes construites à partir du <code>head</code> de la démo : le rendu exact varie d'un réseau et d'un moteur à l'autre.</p>
     </div>
   </section>
 
