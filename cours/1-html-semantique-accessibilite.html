@@ -17,7 +17,7 @@
 <div class="reveal">
 <div class="slides">
 
-    <!-- ================================================================== -->
+      <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>HTML sémantique, accessibilité et SEO</h1>
     <div class="sous-titre">
@@ -340,27 +340,12 @@ email.addEventListener("input", () =&gt; {
   <section>
     <h2>WCAG 2.2, RGAA et la loi</h2>
     <div class="corps">
-      <div class="colonnes c3">
-        <div class="carte">
-          <h3><a href="https://www.w3.org/TR/WCAG22/" target="_blank">WCAG 2.2</a></h3>
-          La norme internationale du W3C (2023) : 4 principes (perceptible, utilisable, compréhensible, robuste), 3 niveaux. On vise le niveau <strong>AA</strong>.
-        </div>
-        <div class="carte">
-          <h3><a href="https://accessibilite.numerique.gouv.fr/" target="_blank">RGAA 4.1</a></h3>
-          Sa déclinaison française : 106 critères testables, avec une méthode de test pour chacun.
-        </div>
-        <div class="carte corail">
-          <h3>La loi</h3>
-          L'<a href="https://ec.europa.eu/social/main.jsp?catId=1202" target="_blank">European Accessibility Act</a> s'applique depuis le <strong>28 juin 2025</strong> : e-commerce, banque, transport, billetterie… Un festival qui vend ses billets en ligne est concerné.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les critères à connaître par cœur</h2>
-    <div class="corps">
+      <ul class="dense" style="columns: 3; column-gap: 24px;">
+        <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank"><strong>WCAG 2.2</strong></a>  : la norme du W3C. On vise le niveau <strong>AA</strong></li>
+        <li><a href="https://accessibilite.numerique.gouv.fr/" target="_blank"><strong>RGAA 4.1</strong></a> : sa déclinaison française, 106 critères</li>
+        <li>L'<a href="https://ec.europa.eu/social/main.jsp?catId=1202" target="_blank"><strong>European Accessibility Act</strong></a> : obligatoire depuis le 28 juin 2025, billetterie en ligne comprise</li>
+      </ul>
+      <p style="margin-top: 6px;"><strong>Les critères à connaître par cœur</strong></p>
       <table class="serre">
         <tr><th>Critère</th><th>Exigence (niveau AA)</th></tr>
         <tr><td>1.4.3 et 1.4.11 Contrastes</td><td>Texte : 4,5:1 (3:1 en grand). Composants et icônes utiles : 3:1</td></tr>
@@ -537,33 +522,6 @@ button {
 
   <!-- ================================================================== -->
   <section>
-    <h2>L'arbre d'accessibilité</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p>Le navigateur dérive du DOM un <strong>arbre d'accessibilité</strong> : pour chaque nœud, un <strong>rôle</strong>, un <strong>nom</strong>, un <strong>état</strong>. C'est lui que lisent les technologies d'assistance.</p>
-          <ul class="dense">
-            <li>Chrome : DevTools, onglet <em>Elements</em>, panneau <em>Accessibility</em>, option <em>Full-page accessibility tree</em></li>
-            <li>Firefox : <a href="https://firefox-source-docs.mozilla.org/devtools-user/accessibility_inspector/" target="_blank">inspecteur d'accessibilité</a>, qui simule aussi les daltonismes</li>
-          </ul>
-        </div>
-        <div class="carte accent">
-          <h3>D'où vient le nom accessible ?</h3>
-          Par ordre de priorité (<a href="https://www.w3.org/TR/accname-1.2/" target="_blank">accname</a>) :
-          <ol style="margin-top: 8px;">
-            <li><code>aria-labelledby</code></li>
-            <li><code>aria-label</code></li>
-            <li>le <code>label</code>, le <code>alt</code>, la <code>legend</code>…</li>
-            <li>le contenu texte (boutons, liens)</li>
-            <li><code>title</code>, en dernier recours</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
     <h2>Tester pour de vrai</h2>
     <div class="corps">
       <div class="colonnes c3">
@@ -573,11 +531,11 @@ button {
         </div>
         <div class="carte">
           <h3>Au lecteur d'écran</h3>
-          <a href="https://support.apple.com/fr-fr/guide/voiceover/welcome/mac" target="_blank">VoiceOver</a> (macOS : <kbd>Cmd+F5</kbd>, rotor <kbd>Ctrl+Option+U</kbd>) ou <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a> (Windows, gratuit). Fermez les yeux et suivez le parcours d'achat.
+          <a href="https://support.apple.com/fr-fr/guide/voiceover/welcome/mac" target="_blank">VoiceOver</a> (macOS : <kbd>Cmd+F5</kbd>, rotor <kbd>Ctrl+Option+U</kbd>) , <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a> (Windows, gratuit) ou <a href="https://help.gnome.org/users/orca/stable/index.html.fr" target="_blank">Orca</a> (Linux). Fermez les yeux et suivez le parcours d'achat.
         </div>
         <div class="carte">
           <h3>Avec des outils</h3>
-          <a href="https://www.deque.com/axe/devtools/" target="_blank">axe DevTools</a>, <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a>, <a href="https://html-validate.org/" target="_blank">html-validate</a>, le contrôle des contrastes des DevTools.
+          <a href="https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd" target="_blank">axe DevTools</a>, <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a>, <a href="https://html-validate.org/" target="_blank">html-validate</a>, le contrôle des contrastes et l'<strong>arbre d'accessibilité</strong> des DevTools : le rôle, le nom et l'état de chaque élément, tels que les lit le lecteur d'écran.
         </div>
       </div>
       <div class="encadre corail" style="margin-top: 24px;">
@@ -714,38 +672,10 @@ button {
             <li><code>title</code> unique et descriptif : le titre du résultat de recherche et de l'onglet</li>
             <li><code>meta description</code> : le résumé souvent repris sous le lien</li>
             <li><code>canonical</code> : l'adresse de référence si la page existe sous plusieurs URL</li>
-            <li><code>hreflang</code> : la version de la page dans une autre langue</li>
             <li><a href="https://ogp.me/" target="_blank">Open Graph</a> : l'aperçu partagé sur les réseaux et les messageries</li>
+            <li><code>application/ld+json</code> : des <strong>données structurées</strong> <a href="https://schema.org/MusicEvent" target="_blank">schema.org</a> pour un <a href="https://search.google.com/test/rich-results?hl=fr" target="_blank">résultat enrichi</a></li>
           </ul>
           <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les données structurées</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p>Le bloc <code>application/ld+json</code> décrit le concert dans le vocabulaire <a href="https://schema.org/MusicEvent" target="_blank">schema.org</a>, au format <strong>JSON-LD</strong> : nom, date, lieu, artiste, prix.</p>
-          <ul class="dense">
-            <li>Google peut en tirer un <strong>résultat enrichi</strong> (date et lieu sous le lien)</li>
-            <li>Les assistants et agents d'IA s'en servent pour répondre « Quand joue Nova Lune ? »</li>
-            <li>Les données doivent correspondre au contenu visible de la page</li>
-          </ul>
-        </div>
-        <div>
-          <div class="carte accent">
-            <h3>Pour vérifier</h3>
-            <ul class="dense" style="margin-top: 8px;">
-              <li><a href="https://search.google.com/test/rich-results?hl=fr" target="_blank">Test des résultats enrichis</a> de Google</li>
-              <li><a href="https://validator.schema.org/" target="_blank">Validateur schema.org</a></li>
-              <li>L'onglet <em>Lighthouse</em>, catégorie SEO</li>
-            </ul>
-          </div>
-          <p class="petit muet" style="margin-top: 16px;">JSON-LD (<em>JSON for Linked Data</em>) : du JSON dont les clés renvoient à un vocabulaire partagé, ici schema.org.</p>
         </div>
       </div>
     </div>
@@ -775,98 +705,6 @@ button {
     <div class="sous-titre">
       Chris CHEVALIER<br>
       chevalier@chris-freelance.com
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">+</div>
-    <h2>Annexe</h2>
-    <div class="sous-titre">Le contenu de la page de concert</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le contenu : figure, time, dl et address</h2>
-    <div class="corps">
-      <div class="colonnes code-large">
-        <pre class="mini" data-surligne="concert__genre..&lt;/address&gt;+&lt;aside..&lt;/aside&gt;" data-fichier="demos-etapes/cours1/contenu/concert/index.html" data-titre="concert/index.html"><code class="language-html" data-line-numbers="23-50,53-59">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Nova Lune en concert – Contrepoint 2027&lt;/title&gt;
-    &lt;link rel="stylesheet" href="../commun/base.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;a class="skip-link" href="#contenu"&gt;Aller au contenu&lt;/a&gt;
-    &lt;header class="site-header"&gt;
-      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
-      &lt;nav aria-label="Menu principal"&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Programme&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="../newsletter/"&gt;Newsletter&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main id="contenu"&gt;
-      &lt;article class="concert"&gt;
-        &lt;h1&gt;Nova Lune&lt;/h1&gt;
-        &lt;p class="concert__genre"&gt;Électro-pop · Création 2027&lt;/p&gt;
-        &lt;figure&gt;
-          &lt;img src="https://picsum.photos/id/1082/800/450"
-            width="800" height="450"
-            alt="Les mains de la pianiste de Nova Lune sur le clavier"&gt;
-          &lt;figcaption&gt;Nova Lune au Trianon, en 2026.&lt;/figcaption&gt;
-        &lt;/figure&gt;
-        &lt;p&gt;
-          Le duo lyonnais revient avec un spectacle pensé pour
-          le festival : voix, synthétiseurs et quatuor à cordes.
-        &lt;/p&gt;
-        &lt;section aria-labelledby="titre-infos"&gt;
-          &lt;h2 id="titre-infos"&gt;Infos pratiques&lt;/h2&gt;
-          &lt;dl class="infos"&gt;
-            &lt;dt&gt;Date&lt;/dt&gt;
-            &lt;dd&gt;
-              &lt;time datetime="2027-07-09T21:30"&gt;
-                Vendredi 9 juillet, 21 h 30
-              &lt;/time&gt;
-            &lt;/dd&gt;
-            &lt;dt&gt;Scène&lt;/dt&gt;
-            &lt;dd&gt;La Grande Halle&lt;/dd&gt;
-            &lt;dt&gt;Tarif&lt;/dt&gt;
-            &lt;dd&gt;32 €, 25 € pour les moins de 26 ans&lt;/dd&gt;
-          &lt;/dl&gt;
-          &lt;address&gt;
-            La Grande Halle, 12 quai des Arts, 69002 Lyon
-          &lt;/address&gt;
-        &lt;/section&gt;
-      &lt;/article&gt;
-      &lt;aside aria-labelledby="titre-autres"&gt;
-        &lt;h2 id="titre-autres"&gt;Le même soir&lt;/h2&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Les Gammes Sauvages, 19 h&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="../concert/"&gt;Orage Doux, 23 h 30&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/aside&gt;
-    &lt;/main&gt;
-    &lt;footer class="site-footer"&gt;
-      &lt;p&gt;Contrepoint, festival de musiques actuelles&lt;/p&gt;
-    &lt;/footer&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/figure" target="_blank"><code>figure</code></a> et <code>figcaption</code> : une image et sa légende</li>
-            <li><code>alt</code> décrit l'information utile. Une image décorative a <code>alt=""</code></li>
-            <li><code>width</code> et <code>height</code> réservent la place (pas de saut de mise en page)</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/time" target="_blank"><code>time</code></a> : une date lisible par les machines</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dl" target="_blank"><code>dl</code></a> : des paires terme et valeur</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/address" target="_blank"><code>address</code></a> : des coordonnées</li>
-          </ul>
-          <a class="demo-lien" href="../demos/cours1/concert/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -20,11 +20,11 @@
 <div class="reveal">
 <div class="slides">
 
-    <!-- ================================================================== -->
+      <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>La cascade moderne</h1>
     <div class="sous-titre">
-      <span class="code-module">Cours 2</span> – Couches, portées, imbrication et sélecteurs avancés<br>
+      <span class="code-module">Cours 2</span> – Couches, portées et sélecteurs avancés<br>
       Chris CHEVALIER
     </div>
     <aside class="notes">
@@ -41,11 +41,11 @@
 
   <!-- ================================================================== -->
   <section>
-    <h2>L'algorithme de la cascade</h2>
+    <h2>La cascade et la spécificité</h2>
     <div class="corps">
       <div class="colonnes">
         <div>
-          <p>Quand plusieurs déclarations visent la même propriété du même élément, le navigateur compare ces critères <strong>dans l'ordre</strong>. Le premier qui les départage décide.</p>
+          <p>Quand plusieurs déclarations visent la même propriété, le navigateur compare ces critères <strong>dans l'ordre</strong>. Le premier qui les départage décide.</p>
           <ol class="cascade dense">
             <li><strong>Origine et importance</strong> : navigateur, utilisateur, auteur, puis les <code>!important</code> en sens inverse</li>
             <li><strong>Contexte</strong> : Shadow DOM d'un Web Component</li>
@@ -57,27 +57,6 @@
           </ol>
         </div>
         <div>
-          <div class="encadre">
-            <p>La spécificité n'arrive qu'en 5<sup>e</sup> position. Les couches passent avant elle : c'est ce qui va nous permettre de ne plus jamais « gonfler » un sélecteur pour gagner.</p>
-          </div>
-          <div class="encadre neutre" style="margin-top: 18px;">
-            <p>L'<strong>héritage</strong> n'intervient qu'ensuite. Une valeur héritée du parent perd toujours contre une règle qui vise l'élément lui-même, même avec un sélecteur très faible.</p>
-          </div>
-          <p class="petit muet" style="margin-top: 14px;">Référence : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Cascade" target="_blank">la cascade sur MDN</a> et la <a href="https://www.w3.org/TR/css-cascade-6/" target="_blank">spécification Cascade 6</a>.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      Insister sur l'ordre : c'est la question n° 1 à se poser quand un style « ne s'applique pas ». Montrer l'onglet « Calculé » des DevTools qui indique la règle gagnante.
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>La spécificité, <code>:is()</code> et <code>:where()</code></h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
           <table class="serre">
             <tr><th>Sélecteur</th><th class="num">(id, classe, élément)</th></tr>
             <tr><td><code>a</code></td><td class="num">(0, 0, 1)</td></tr>
@@ -87,19 +66,14 @@
             <tr><td><code>:is(#nav, .menu) a</code></td><td class="num">(1, 0, 1)</td></tr>
             <tr><td><code>:where(#nav, .menu) a</code></td><td class="num">(0, 0, 1)</td></tr>
           </table>
-          <p class="petit muet">Les attributs et pseudo-classes comptent comme des classes, les pseudo-éléments comme des éléments.</p>
+          <ul class="dense" style="margin-top: 10px;">
+            <li>On compare colonne par colonne : un seul id bat cent classes</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:is" target="_blank"><code>:is()</code></a> prend la spécificité de son argument le plus fort, <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:where" target="_blank"><code>:where()</code></a> vaut toujours zéro</li>
+            <li>Les couches passent avant la spécificité : plus besoin de « gonfler » un sélecteur</li>
+          </ul>
         </div>
-        <ul>
-          <li>On compare colonne par colonne, de gauche à droite : un seul id bat cent classes</li>
-          <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:is" target="_blank"><code>:is()</code></a> prend la spécificité de son argument <strong>le plus fort</strong></li>
-          <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:where" target="_blank"><code>:where()</code></a> vaut toujours <strong>zéro</strong> : idéal pour des styles par défaut qu'on veut pouvoir surcharger</li>
-          <li>Les id servent aux ancres et aux formulaires, pas au style</li>
-        </ul>
       </div>
     </div>
-    <aside class="notes">
-      Faire calculer à voix haute la 4e ligne. Les deux pseudo-classes sont Baseline depuis 2021.
-    </aside>
   </section>
 
   <!-- ================================================================== -->
@@ -256,7 +230,7 @@ main {
   <section data-layout="section">
     <div class="numero">02</div>
     <h2>Organiser ses styles</h2>
-    <div class="sous-titre">Couches, portées et imbrication</div>
+    <div class="sous-titre">Couches et portées</div>
   </section>
 
   <!-- ================================================================== -->
@@ -285,35 +259,6 @@ main {
     <aside class="notes">
       Documentation : https://developer.mozilla.org/fr/docs/Web/CSS/@layer. Ce sera l'ossature du framework du projet.
     </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Une bibliothèque trop spécifique</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couches/css/vendor.css" data-titre="couches/css/vendor.css"><code class="language-css" data-line-numbers="">/* Bibliothèque fictive « Slidy » : des sélecteurs très spécifiques */
-.slidy .slidy__track {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-}
-
-/* Spécificité (0,3,1) : difficile à surcharger hors couche */
-.slidy .slidy__track button.btn {
-  border: 2px solid #999;
-  border-radius: 0;
-  color: #333;
-  background: #ccc;
-}</code></pre>
-        <div>
-          <ul>
-            <li>Un cas réel : un carrousel ou un sélecteur de dates arrive avec ses propres styles</li>
-            <li>Son bouton pèse (0,3,1). Hors couche, il faudrait un sélecteur encore plus lourd pour le restyler</li>
-          </ul>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ================================================================== -->
@@ -404,6 +349,7 @@ main {
 }</code></pre>
         <div>
           <ul>
+            <li>La bibliothèque (<code>vendor.css</code>) stylise son bouton avec <code>.slidy .slidy__track button.btn</code>, qui pèse (0,3,1)</li>
             <li><code>.btn</code> (0,1,0) gagne contre la bibliothèque : sa couche est déclarée après <code>vendor</code></li>
             <li>La réduction des animations est en <code>!important</code> dans la première couche. Aucune couche suivante ne peut la défaire</li>
             <li><code>.btn:disabled</code>, hors couche, bat tout le reste</li>
@@ -497,79 +443,6 @@ main {
             <li>Disponible partout seulement depuis mars 2026 (Safari 26.4) : prévoir un repli pour les navigateurs anciens</li>
           </ul>
           <a class="lien-demo" href="../demos/cours2/scope/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>L'imbrication native <span class="baseline">Baseline 2023</span></h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/nesting/css/style.css" data-titre="nesting/css/style.css"><code class="language-css" data-line-numbers="">body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-}
-
-.container {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 48rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-.artist {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-  border: 2px solid #d9dcea;
-  border-radius: 1rem;
-
-  /* Sans &amp; : un descendant (.artist img) */
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
-  }
-
-  h2 {
-    margin: 0;
-  }
-
-  /* &amp; colle le sélecteur : .artist:hover, .artist:focus-within */
-  &amp;:hover,
-  &amp;:focus-within {
-    border-color: #2ec4b6;
-  }
-
-  /* .artist.artist--headliner */
-  &amp;.artist--headliner {
-    border-width: 4px;
-  }
-
-  /* &amp; à la fin : .is-closed .artist */
-  .is-closed &amp; {
-    opacity: 0.5;
-  }
-
-  /* Une media query imbriquée s'applique à .artist */
-  @media (width &gt;= 40rem) {
-    grid-template-columns: 10rem 1fr;
-    align-items: center;
-  }
-}</code></pre>
-        <div>
-          <ul>
-            <li>Le <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_nesting" target="_blank">nesting</a> du CSS natif, sans Sass</li>
-            <li>Sans <code>&amp;</code>, la règle vise un descendant. Avec <code>&amp;</code>, elle reprend le sélecteur parent : <code>&amp;:hover</code>, <code>&amp;.artist--headliner</code></li>
-            <li>Une media query peut s'imbriquer dans la règle</li>
-            <li>Au-delà de trois niveaux, la spécificité grimpe et le code devient illisible</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours2/nesting/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -728,273 +601,6 @@ button {
     <div class="sous-titre">
       Chris CHEVALIER<br>
       chevalier@chris-freelance.com
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">+</div>
-    <h2>Annexe</h2>
-    <div class="sous-titre">Le HTML complet des démos</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>L'en-tête du festival</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/specificite/index.html" data-titre="specificite/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Spécificité – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header class="site-header"&gt;
-      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
-      &lt;nav class="menu" aria-label="Navigation principale"&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="#programme" aria-current="page"&gt;Programme&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#artistes"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#billetterie" class="button"&gt;Billetterie&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-      &lt;h1 id="programme"&gt;Festival Contrepoint&lt;/h1&gt;
-      &lt;p&gt;Trois jours de musiques actuelles, du 3 au 5 juillet.&lt;/p&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Le lien « Billetterie » porte la classe <code>button</code> : il doit ressembler à un bouton</li>
-            <li>Il est aussi dans <code>.menu a</code>, une règle plus spécifique qui va l'emporter</li>
-            <li><code>aria-current="page"</code> signale la page en cours au lecteur d'écran et sert de crochet au CSS</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Un carrousel tiré d'une bibliothèque</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couches/index.html" data-titre="couches/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Couches de cascade – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;h1&gt;Têtes d'affiche&lt;/h1&gt;
-      &lt;div class="slidy"&gt;
-        &lt;div class="slidy__track"&gt;
-          &lt;article class="card"&gt;
-            &lt;h2&gt;Nova Lune&lt;/h2&gt;
-            &lt;p&gt;Pop électronique, vendredi 21h.&lt;/p&gt;
-            &lt;button class="btn" type="button"&gt;Réserver&lt;/button&gt;
-          &lt;/article&gt;
-          &lt;article class="card card--sold-out"&gt;
-            &lt;h2&gt;Les Ondes&lt;/h2&gt;
-            &lt;p&gt;Rock, samedi 22h. Complet.&lt;/p&gt;
-            &lt;button class="btn" type="button" disabled&gt;Complet&lt;/button&gt;
-          &lt;/article&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Les classes <code>slidy</code> et <code>slidy__track</code> viennent d'une bibliothèque fictive, chargée par <code>vendor.css</code></li>
-            <li>Les cartes et les boutons sont à nous : <code>card</code>, <code>card--sold-out</code> et <code>btn</code></li>
-            <li>Le bouton « Complet » est désactivé par l'attribut <code>disabled</code> : il n'est plus cliquable ni atteignable au clavier</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Une carte et deux zones de thème</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/scope/index.html" data-titre="scope/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;@scope – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;article class="card"&gt;
-        &lt;img
-          src="https://picsum.photos/id/453/640/360"
-          alt="Nova Lune sur scène, guitare à la main, sous les projecteurs"
-          width="640"
-          height="360"
-        &gt;
-        &lt;h2&gt;Nova Lune&lt;/h2&gt;
-        &lt;div class="card__content"&gt;
-          &lt;p&gt;
-            Biographie fournie par l'artiste, avec
-            &lt;a href="#interview"&gt;un lien&lt;/a&gt; et son portrait :
-          &lt;/p&gt;
-          &lt;img
-            src="https://picsum.photos/id/64/120/120"
-            alt="Portrait de Nova Lune"
-            width="120"
-            height="120"
-          &gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-
-      &lt;section class="theme-dark"&gt;
-        &lt;p&gt;Fond sombre, &lt;a href="#infos"&gt;lien clair&lt;/a&gt;.&lt;/p&gt;
-        &lt;div class="theme-light"&gt;
-          &lt;p&gt;Encart clair, &lt;a href="#acces"&gt;lien sombre&lt;/a&gt;.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/section&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>La carte contient deux images : la grande photo et un portrait glissé dans la biographie (<code>.card__content</code>)</li>
-            <li>Je veux styler la photo sans toucher au portrait : c'est le rôle de la limite de portée</li>
-            <li><code>.theme-light</code> est imbriqué dans <code>.theme-dark</code> : le lien de l'encart doit suivre le thème le plus proche</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Deux fiches d'artiste</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/nesting/index.html" data-titre="nesting/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Nesting natif – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;article class="artist artist--headliner"&gt;
-        &lt;img
-          src="https://picsum.photos/id/158/300/300"
-          alt="La foule devant la scène des Ondes, sous les projecteurs"
-          width="300"
-          height="300"
-        &gt;
-        &lt;div&gt;
-          &lt;h2&gt;Les Ondes&lt;/h2&gt;
-          &lt;p&gt;Rock, samedi 22h, grande scène.&lt;/p&gt;
-          &lt;a href="#les-ondes"&gt;Voir la fiche&lt;/a&gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-      &lt;article class="artist"&gt;
-        &lt;img
-          src="https://picsum.photos/id/1082/300/300"
-          alt="Les mains de Malo Rive sur le clavier d'un piano"
-          width="300"
-          height="300"
-        &gt;
-        &lt;div&gt;
-          &lt;h2&gt;Malo Rive&lt;/h2&gt;
-          &lt;p&gt;Jazz, dimanche 18h, scène du parc.&lt;/p&gt;
-          &lt;a href="#malo-rive"&gt;Voir la fiche&lt;/a&gt;
-        &lt;/div&gt;
-      &lt;/article&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Chaque fiche suit la convention <a href="https://getbem.com/" target="_blank">BEM</a> : un bloc <code>artist</code> et un modificateur <code>artist--headliner</code> pour la tête d'affiche</li>
-            <li><code>width</code> et <code>height</code> réservent la place des images avant leur chargement</li>
-            <li>Les <code>alt</code> décrivent ce que montre la photo, pas le nom du fichier</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le formulaire de la newsletter</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/selecteurs/index.html" data-titre="selecteurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Sélecteurs avancés – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;h1&gt;Programme du samedi&lt;/h1&gt;
-      &lt;ul class="lineup"&gt;
-        &lt;li class="is-headliner"&gt;Les Ondes&lt;/li&gt;
-        &lt;li&gt;Kiss Kiss Orchestra&lt;/li&gt;
-        &lt;li class="is-headliner"&gt;Nova Lune&lt;/li&gt;
-        &lt;li class="is-cancelled"&gt;Duo Brume (annulé)&lt;/li&gt;
-        &lt;li class="is-headliner"&gt;Malo Rive&lt;/li&gt;
-        &lt;li&gt;DJ Pollen&lt;/li&gt;
-      &lt;/ul&gt;
-
-      &lt;h2&gt;Newsletter&lt;/h2&gt;
-      &lt;form class="newsletter" action="#" method="post"&gt;
-        &lt;div class="field"&gt;
-          &lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
-          &lt;input
-            id="email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            aria-describedby="email-error"
-          &gt;
-          &lt;p class="field__error" id="email-error"&gt;
-            Saisissez une adresse e-mail valide.
-          &lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="field field--check"&gt;
-          &lt;input id="consent" name="consent" type="checkbox" required&gt;
-          &lt;label for="consent"&gt;
-            J'accepte de recevoir la newsletter
-          &lt;/label&gt;
-        &lt;/div&gt;
-        &lt;button type="submit"&gt;S'inscrire&lt;/button&gt;
-      &lt;/form&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Chaque champ a son <code>&lt;label&gt;</code> relié par <code>for</code></li>
-            <li>Le message d'erreur est relié au champ par <code>aria-describedby</code> : le lecteur d'écran le lit avec le champ</li>
-            <li><code>required</code> et <code>type="email"</code> déclenchent la validation du navigateur, que le CSS va mettre en forme</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
