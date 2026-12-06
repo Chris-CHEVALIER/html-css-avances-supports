@@ -60,7 +60,7 @@
     <div class="meta"><span class="etiquette clair">Node.js · Playwright</span></div>
 
     <ol>
-      <li>Téléchargez <a href="tp2-depart.zip" download>le projet de départ</a>, décompressez-le puis ouvrez le dossier <code>tp2-depart</code> dans votre éditeur.</li>
+      <li>Téléchargez <a href="tp2-starter.zip" download>le projet de départ</a>, décompressez-le puis ouvrez le dossier <code>tp2-starter</code> dans votre éditeur.</li>
       <li>Installez les outils puis lancez les tests :
         <pre data-titre="Terminal"><code class="language-bash">
           npm install
@@ -78,10 +78,10 @@
       <tr><td><code>index.html</code></td><td>La page, à écrire. Seul le <code>&lt;head&gt;</code> est fourni</td></tr>
       <tr><td><code>css/style.css</code></td><td>Vos styles, à écrire</td></tr>
       <tr><td><code>css/fonts.css</code></td><td>La police <a href="https://fonts.google.com/specimen/Outfit" target="_blank">Outfit</a> (licence libre), hébergée dans <code>fonts/</code></td></tr>
-      <tr><td><code>contenu.md</code></td><td>Tous les textes de la page et les textes alternatifs</td></tr>
-      <tr><td><code>img/</code></td><td>Les photos, avec leurs dimensions dans <code>contenu.md</code></td></tr>
-      <tr><td><code>maquette/</code></td><td>Les PNG de la maquette, qui servent aussi de référence aux tests</td></tr>
-      <tr><td><code>tests/maquette.spec.js</code></td><td>Les tests Playwright : comparaison visuelle et audit axe</td></tr>
+      <tr><td><code>content.md</code></td><td>Tous les textes de la page et les textes alternatifs</td></tr>
+      <tr><td><code>img/</code></td><td>Les photos, avec leurs dimensions dans <code>content.md</code></td></tr>
+      <tr><td><code>mockup/</code></td><td>Les PNG de la maquette, qui servent aussi de référence aux tests</td></tr>
+      <tr><td><code>tests/mockup.spec.js</code></td><td>Les tests Playwright : comparaison visuelle et audit axe</td></tr>
     </table>
 
     <details>
@@ -97,11 +97,11 @@
 
     <div class="maquettes">
       <figure>
-        <a href="tp2-maquette/accueil-ordinateur.png" target="_blank"><img src="tp2-maquette/accueil-ordinateur.png" alt="Maquette ordinateur de la page d'accueil de la Brûlerie Ardoise"></a>
+        <a href="tp2-mockup/home-desktop.png" target="_blank"><img src="tp2-mockup/home-desktop.png" alt="Maquette ordinateur de la page d'accueil de la Brûlerie Ardoise"></a>
         <figcaption>Ordinateur, 1440 px de large (cliquez pour l'image entière)</figcaption>
       </figure>
       <figure>
-        <a href="tp2-maquette/accueil-mobile.png" target="_blank"><img src="tp2-maquette/accueil-mobile.png" alt="Maquette mobile de la page d'accueil de la Brûlerie Ardoise"></a>
+        <a href="tp2-mockup/home-mobile.png" target="_blank"><img src="tp2-mockup/home-mobile.png" alt="Maquette mobile de la page d'accueil de la Brûlerie Ardoise"></a>
         <figcaption>Mobile, 390 px</figcaption>
       </figure>
     </div>
@@ -153,21 +153,21 @@
     <h2><span class="num">1</span> La structure sémantique</h2>
     <div class="meta"><span class="etiquette clair">HTML · sémantique · accessibilité</span></div>
 
-    <p>Écrivez tout le contenu de <code>index.html</code> à partir de <code>contenu.md</code>, <strong>avant tout CSS</strong>. Votre page doit déjà se lire correctement sans style.</p>
+    <p>Écrivez tout le contenu de <code>index.html</code> à partir de <code>content.md</code>, <strong>avant tout CSS</strong>. Votre page doit déjà se lire correctement sans style.</p>
     <ul>
       <li>Les zones de la page : <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> (avec un <code>aria-label</code>), <code>&lt;main&gt;</code> et <code>&lt;footer&gt;</code>.</li>
       <li>Un seul <code>&lt;h1&gt;</code>, puis un <code>&lt;h2&gt;</code> par section et des <code>&lt;h3&gt;</code> pour les cartes et les étapes. Chaque <code>&lt;section&gt;</code> est nommée par son titre avec <code>aria-labelledby</code>.</li>
       <li>Les cafés forment une <strong>liste</strong> d'<code>&lt;article&gt;</code>. Les trois étapes forment une liste <strong>ordonnée</strong>.</li>
       <li>L'adresse dans un <a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/address" target="_blank"><code>&lt;address&gt;</code></a>. Les horaires dans un vrai tableau, avec <code>&lt;caption&gt;</code> et des <code>&lt;th scope="row"&gt;</code>.</li>
       <li>Le champ e-mail a un <code>&lt;label&gt;</code> relié par <code>for</code>, le bon <code>type</code> et un <code>autocomplete</code>.</li>
-      <li>Chaque image a ses attributs <code>width</code> et <code>height</code> (ils évitent les sauts de mise en page) et le texte alternatif indiqué dans <code>contenu.md</code>.</li>
+      <li>Chaque image a ses attributs <code>width</code> et <code>height</code> (ils évitent les sauts de mise en page) et le texte alternatif indiqué dans <code>content.md</code>.</li>
       <li>Un <strong>lien d'évitement</strong> « Aller au contenu » en tout premier élément de <code>&lt;body&gt;</code>, qui mène à <code>&lt;main&gt;</code>.</li>
     </ul>
     <p>Vérifiez avec <code>npm run lint</code> : html-validate ne doit rien signaler.</p>
 
     <details>
       <summary>Comment nommer une section par son titre ?</summary>
-      <p>Donnez un <code>id</code> au titre et reprenez-le sur la section : <code>&lt;section aria-labelledby="cafes-titre"&gt;</code> puis <code>&lt;h2 id="cafes-titre"&gt;</code>. Le lecteur d'écran annonce alors « Nos cafés du moment, région ».</p>
+      <p>Donnez un <code>id</code> au titre et reprenez-le sur la section : <code>&lt;section aria-labelledby="coffees-title"&gt;</code> puis <code>&lt;h2 id="coffees-title"&gt;</code>. Le lecteur d'écran annonce alors « Nos cafés du moment, région ».</p>
     </details>
     <details>
       <summary>Les photos des cafés ont un texte alternatif vide : est-ce une erreur ?</summary>
@@ -248,7 +248,7 @@
     <div class="meta"><span class="etiquette clair">Playwright · toHaveScreenshot</span></div>
 
     <ol>
-      <li>Lancez <code>npm test</code>. Chaque test capture votre page entière (1440 px puis 390 px) et la compare au PNG de <code>maquette/</code>.</li>
+      <li>Lancez <code>npm test</code>. Chaque test capture votre page entière (1440 px puis 390 px) et la compare au PNG de <code>mockup/</code>.</li>
       <li>En cas d'échec, ouvrez le rapport : il montre la maquette, votre page et les pixels différents en rouge.
         <pre data-titre="Terminal"><code class="language-bash">
           npx playwright show-report
@@ -304,7 +304,7 @@
     </p>
     <h3>Défi 4 · Des tests de plus <span class="etiquette">Expert</span></h3>
     <p>
-      Ajoutez deux tests dans <code>tests/maquette.spec.js</code>.
+      Ajoutez deux tests dans <code>tests/mockup.spec.js</code>.
       Le premier vérifie qu'à 320 px de large la page ne défile pas horizontalement : <code>document.documentElement.scrollWidth</code> ne dépasse pas la largeur de la fenêtre.
       Le second vérifie au clavier qu'en appuyant sur Tab depuis le haut de la page, on atteint le champ de la newsletter puis son bouton, chacun avec un focus visible.
     </p>

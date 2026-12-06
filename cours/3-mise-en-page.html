@@ -29,7 +29,7 @@
       Chris CHEVALIER
     </div>
     <aside class="notes">
-      Créneau S4 (mercredi 8h). Environ 1h de théorie et deux mini-exercices dans les DevTools.
+      Mercredi vers 8h40, après le cours 2 (créneaux S4 et début de S5). Environ 1h de théorie et deux mini-exercices dans les DevTools.
     </aside>
   </section>
 
@@ -81,18 +81,18 @@
   &lt;/head&gt;
   &lt;body&gt;
     &lt;header class="site-header"&gt;
-      &lt;a class="logo" href="#accueil"&gt;Contrepoint&lt;/a&gt;
+      &lt;a class="logo" href="#home"&gt;Contrepoint&lt;/a&gt;
       &lt;nav aria-label="Navigation principale"&gt;
         &lt;ul class="menu"&gt;
-          &lt;li&gt;&lt;a href="#programme"&gt;Programme&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#artistes"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="#infos"&gt;Infos pratiques&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#program"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#artists"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#info"&gt;Infos pratiques&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;
-      &lt;a class="button" href="#billetterie"&gt;Billetterie&lt;/a&gt;
+      &lt;a class="button" href="#tickets"&gt;Billetterie&lt;/a&gt;
     &lt;/header&gt;
     &lt;main class="container"&gt;
-      &lt;h1 id="accueil"&gt;Les Ondes&lt;/h1&gt;
+      &lt;h1 id="home"&gt;Les Ondes&lt;/h1&gt;
       &lt;ul class="tags" aria-label="Genres"&gt;
         &lt;li&gt;Rock&lt;/li&gt;
         &lt;li&gt;Post-punk&lt;/li&gt;
@@ -271,7 +271,7 @@ a {
     <h2>La page d'infos pratiques</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/mise-en-page/index.html" data-titre="mise-en-page/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours3/layout/index.html" data-titre="layout/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -323,7 +323,7 @@ a {
     <h2>Zones nommées et lignes nommées</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/mise-en-page/css/style.css" data-titre="mise-en-page/css/style.css"><code class="language-css" data-line-numbers="">body {
+        <pre class="mini" data-fichier="web/demos/cours3/layout/css/style.css" data-titre="layout/css/style.css"><code class="language-css" data-line-numbers="">body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -406,7 +406,7 @@ a {
             <li>Les <strong>lignes nommées</strong> <code>[content-start]</code>… créent une colonne de lecture et une image pleine largeur dans la même grille</li>
             <li><code>grid-column: content</code> vise les lignes <code>content-start</code> à <code>content-end</code></li>
           </ul>
-          <a class="lien-demo" href="../demos/cours3/mise-en-page/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours3/layout/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -437,7 +437,7 @@ a {
     <h2>La grille du programme</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/programme/index.html" data-titre="programme/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours3/program/index.html" data-titre="program/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -499,7 +499,7 @@ a {
     <h2><code>auto-fill</code>, <code>dense</code> et <code>subgrid</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/programme/css/style.css" data-titre="programme/css/style.css"><code class="language-css" data-line-numbers="">body {
+        <pre class="mini" data-fichier="web/demos/cours3/program/css/style.css" data-titre="program/css/style.css"><code class="language-css" data-line-numbers="">body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -568,7 +568,7 @@ a {
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-auto-flow" target="_blank"><code>grid-auto-flow: dense</code></a> remonte les petites cartes dans les trous. L'ordre visuel s'écarte alors du HTML : à réserver aux contenus sans ordre de lecture</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_grid_layout/Subgrid" target="_blank"><code>subgrid</code></a> : la carte reprend les rangées de la grille parente, ses trois blocs s'alignent avec ceux des voisines <span class="baseline">2023</span></li>
           </ul>
-          <a class="lien-demo" href="../demos/cours3/programme/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours3/program/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -611,7 +611,7 @@ a {
     <h2>Une carte, deux contextes</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/carte-artiste/index.html" data-titre="carte-artiste/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours3/artist-card/index.html" data-titre="artist-card/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -669,7 +669,7 @@ a {
     <h2>La carte interroge sa zone</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/carte-artiste/css/style.css" data-titre="carte-artiste/css/style.css"><code class="language-css" data-line-numbers="">body {
+        <pre class="mini" data-fichier="web/demos/cours3/artist-card/css/style.css" data-titre="artist-card/css/style.css"><code class="language-css" data-line-numbers="">body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -739,7 +739,7 @@ a {
             <li>Dans la grande zone, la carte passe à l'horizontale. Dans l'encart, elle reste empilée, sur le même écran</li>
             <li>Le titre suit la largeur de la carte grâce à <code>5cqi</code>, borné par <code>clamp()</code></li>
           </ul>
-          <a class="lien-demo" href="../demos/cours3/carte-artiste/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours3/artist-card/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -802,7 +802,7 @@ a {
     <h2>Le bandeau d'accueil</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/fluide/index.html" data-titre="fluide/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours3/fluid/index.html" data-titre="fluid/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -822,7 +822,7 @@ a {
       &lt;div class="hero__content"&gt;
         &lt;p class="hero__dates"&gt;3 – 5 juillet · Parc des Rives&lt;/p&gt;
         &lt;h1&gt;Contrepoint, le festival qui fait vibrer la ville&lt;/h1&gt;
-        &lt;a class="hero__cta" href="#billetterie"&gt;Prendre mon pass&lt;/a&gt;
+        &lt;a class="hero__cta" href="#tickets"&gt;Prendre mon pass&lt;/a&gt;
       &lt;/div&gt;
     &lt;/header&gt;
   &lt;/body&gt;
@@ -843,7 +843,7 @@ a {
     <h2>Un bandeau fluide</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/fluide/css/style.css" data-titre="fluide/css/style.css"><code class="language-css" data-line-numbers="">/* Échelle fluide : minimum, valeur préférée, maximum.
+        <pre class="mini" data-fichier="web/demos/cours3/fluid/css/style.css" data-titre="fluid/css/style.css"><code class="language-css" data-line-numbers="">/* Échelle fluide : minimum, valeur préférée, maximum.
    La partie en rem garde le zoom du navigateur efficace. */
 :root {
   --step-0: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
@@ -916,7 +916,7 @@ body {
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/object-fit" target="_blank"><code>object-fit: cover</code></a> recadre l'image au lieu de la déformer</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_logical_properties_and_values" target="_blank">Propriétés logiques</a> : <code>inset</code>, <code>padding-inline</code>, <code>max-inline-size</code></li>
           </ul>
-          <a class="lien-demo" href="../demos/cours3/fluide/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours3/fluid/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -930,7 +930,7 @@ body {
     <h2>La page d'accès</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/intrinseque/index.html" data-titre="intrinseque/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/index.html" data-titre="intrinsic/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -943,20 +943,20 @@ body {
       &lt;h1&gt;Infos pratiques&lt;/h1&gt;
 
       &lt;ul class="cluster" aria-label="Accès rapides"&gt;
-        &lt;li&gt;&lt;a href="#horaires"&gt;Horaires&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#acces"&gt;Accès&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#accessibilite"&gt;Accessibilité&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#hours"&gt;Horaires&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#access"&gt;Accès&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#accessibility"&gt;Accessibilité&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href="#faq"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
 
       &lt;div class="with-sidebar"&gt;
         &lt;nav class="sidebar stack" aria-label="Rubriques"&gt;
-          &lt;a href="#navettes"&gt;Navettes&lt;/a&gt;
-          &lt;a href="#velo"&gt;Vélo&lt;/a&gt;
+          &lt;a href="#shuttles"&gt;Navettes&lt;/a&gt;
+          &lt;a href="#bike"&gt;Vélo&lt;/a&gt;
           &lt;a href="#parking"&gt;Parking&lt;/a&gt;
         &lt;/nav&gt;
         &lt;div class="stack"&gt;
-          &lt;h2 id="navettes"&gt;Navettes&lt;/h2&gt;
+          &lt;h2 id="shuttles"&gt;Navettes&lt;/h2&gt;
           &lt;p&gt;
             Départ de la gare toutes les vingt minutes de 15h à
             2h du matin, gratuit sur présentation du billet.
@@ -988,7 +988,7 @@ body {
     <h2>La mise en page intrinsèque</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/intrinseque/css/style.css" data-titre="intrinseque/css/style.css"><code class="language-css" data-line-numbers="">/* Des mises en page qui s'adaptent à leur contenu et à la
+        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/css/style.css" data-titre="intrinsic/css/style.css"><code class="language-css" data-line-numbers="">/* Des mises en page qui s'adaptent à leur contenu et à la
    place disponible, sans aucune media query */
 body {
   margin: 0;
@@ -1070,7 +1070,7 @@ body {
             <li>Le Switcher bascule d'un coup : <code>(40rem - 100%) * 999</code> donne une base énorme ou négative</li>
             <li>Ce sont de bons candidats pour la couche <code>layout</code> de votre framework</li>
           </ul>
-          <a class="lien-demo" href="../demos/cours3/intrinseque/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>

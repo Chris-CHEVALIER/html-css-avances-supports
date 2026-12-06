@@ -28,7 +28,7 @@
       Chris CHEVALIER
     </div>
     <aside class="notes">
-      Créneau S3, environ 35 min de théorie. Le HTML des démos est en annexe : l'ouvrir seulement si une question porte dessus. Puis formation des groupes et choix de la maquette. Kahoot 1 15 min avant la fin.
+      Mercredi 8h (créneau S4), environ 35 min de théorie, juste avant le cours 3. Ses questions sont dans le Kahoot 2, en fin de journée.
     </aside>
   </section>
 
@@ -81,7 +81,7 @@
     <h2>Le bouton invisible</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="demos-etapes/cours2/specificite-1/specificite/css/style.css" data-titre="specificite/css/style.css"><code class="language-css" data-line-numbers="">/* AVANT : le bouton « Billetterie » est illisible (à corriger) */
+        <pre class="mini" data-fichier="demos-etapes/cours2/specificity-1/specificity/css/style.css" data-titre="specificity/css/style.css"><code class="language-css" data-line-numbers="">/* AVANT : le bouton « Billetterie » est illisible (à corriger) */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -153,7 +153,7 @@ main {
     <h2>La correction avec <code>:where()</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/specificite/css/style.css" data-titre="specificite/css/style.css"><code class="language-css" data-line-numbers="1,37-38,43-44,49-52,54">/* APRÈS : :where() rend les styles du menu faciles à surcharger */
+        <pre class="mini" data-fichier="web/demos/cours2/specificity/css/style.css" data-titre="specificity/css/style.css"><code class="language-css" data-line-numbers="1,37-38,43-44,49-52,54">/* APRÈS : :where() rend les styles du menu faciles à surcharger */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -220,7 +220,7 @@ main {
             <li><code>:is(.menu, .site-footer)</code> factorise deux listes de sélecteurs</li>
             <li>Rien n'a changé dans le HTML</li>
           </ul>
-          <a class="lien-demo" href="../demos/cours2/specificite/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours2/specificity/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -266,7 +266,7 @@ main {
     <h2>Ranger chaque style dans sa couche</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/couches/css/style.css" data-titre="couches/css/style.css"><code class="language-css" data-line-numbers="">/* 1. L'ordre des couches, déclaré une seule fois en tête :
+        <pre class="mini" data-fichier="web/demos/cours2/layers/css/style.css" data-titre="layers/css/style.css"><code class="language-css" data-line-numbers="">/* 1. L'ordre des couches, déclaré une seule fois en tête :
    en cas de conflit, la dernière couche gagne */
 @layer reset, vendor, base, components, utilities;
 
@@ -354,7 +354,7 @@ main {
             <li>La réduction des animations est en <code>!important</code> dans la première couche. Aucune couche suivante ne peut la défaire</li>
             <li><code>.btn:disabled</code>, hors couche, bat tout le reste</li>
           </ul>
-          <a class="lien-demo" href="../demos/cours2/couches/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours2/layers/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -460,7 +460,7 @@ main {
     <h2><code>:has()</code>, <code>:user-invalid</code> et <code>:nth-child(… of S)</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/selecteurs/css/style.css" data-titre="selecteurs/css/style.css"><code class="language-css" data-line-numbers="">body {
+        <pre class="mini" data-fichier="web/demos/cours2/selectors/css/style.css" data-titre="selectors/css/style.css"><code class="language-css" data-line-numbers="">body {
   margin: 0;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -565,7 +565,7 @@ button {
             <li><code>:not()</code> accepte une liste de sélecteurs</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:focus-visible" target="_blank"><code>:focus-visible</code></a> : un contour au clavier, jamais un <code>outline: none</code> sans remplacement</li>
           </ul>
-          <a class="lien-demo" href="../demos/cours2/selecteurs/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours2/selectors/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>

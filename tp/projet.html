@@ -140,11 +140,11 @@
   <section class="defi" id="modele">
     <h2><span class="num">4</span> Le dépôt modèle</h2>
     <p>
-      Partez du <a href="projet-modele.zip" download>dépôt modèle (projet-modele.zip)</a>. Il contient la chaîne qualité complète, un squelette Sass en couches,
+      Partez du <a href="project-template.zip" download>dépôt modèle (project-template.zip)</a>. Il contient la chaîne qualité complète, un squelette Sass en couches,
       deux composants d'exemple et un Web Component. Vous le remplacez progressivement par votre framework.
     </p>
     <pre data-titre="Arborescence du dépôt modèle"><code class="language-plaintext">
-      .github/workflows/qualite.yml   Lint, tests, Lighthouse puis déploiement
+      .github/workflows/quality.yml   Lint, tests, Lighthouse puis déploiement
       scripts/build.mjs               Compile le Sass et construit dist/
       scripts/serve.mjs               Sert dist/ sur http://localhost:4173
       src/
@@ -158,8 +158,8 @@
         scss/layers/                  reset, tokens, base, layout, utilities
         scss/components/              Un fichier par composant
       tests/pages.js                  La liste des pages testées
-      tests/visuel.spec.js            Régression visuelle
-      tests/accessibilite.spec.js     axe et débordement horizontal
+      tests/visual.spec.js            Régression visuelle
+      tests/accessibility.spec.js     axe et débordement horizontal
       lighthouserc.json               Seuils Lighthouse
       .stylelintrc.json               Règles Stylelint (BEM, pas d'!important…)
       .htmlvalidate.json              Règles html-validate (dont accessibilité)
@@ -179,7 +179,7 @@
     </ol>
     <details>
       <summary>Le test visuel échoue alors que je n'ai rien cassé</summary>
-      <p>Si le changement est voulu, régénérez les captures avec le workflow. S'il ne l'est pas, téléchargez l'artefact <code>rapport-playwright</code> du workflow : il montre la capture attendue, la capture obtenue et leur différence.</p>
+      <p>Si le changement est voulu, régénérez les captures avec le workflow. S'il ne l'est pas, téléchargez l'artefact <code>playwright-report</code> du workflow : il montre la capture attendue, la capture obtenue et leur différence.</p>
     </details>
   </section>
 

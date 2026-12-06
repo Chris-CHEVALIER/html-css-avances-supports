@@ -4,26 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Newsletter – Contrepoint 2027</title>
-    <link rel="stylesheet" href="../commun/base.css">
-    <link rel="stylesheet" href="../commun/accessibilite.css">
+    <link rel="stylesheet" href="../common/base.css">
+    <link rel="stylesheet" href="../common/accessibility.css">
     <script src="js/validation.js" defer></script>
   </head>
   <body>
-    <main id="contenu">
+    <main id="content">
       <h1>Recevoir la newsletter</h1>
       <p>Les champs marqués d'un astérisque (*) sont obligatoires.</p>
       <form id="newsletter" novalidate>
         <div class="field">
           <label for="email">Adresse e-mail *</label>
-          <p id="email-aide">Par exemple : prenom@exemple.fr</p>
+          <p id="email-help">Par exemple : prenom@exemple.fr</p>
           <input id="email" name="email" type="email"
             autocomplete="email" required
-            aria-describedby="email-aide email-erreur">
-          <p class="error" id="email-erreur"></p>
+            aria-describedby="email-help email-error">
+          <p class="error" id="email-error"></p>
         </div>
         <div class="field">
-          <label for="prenom">Prénom</label>
-          <input id="prenom" name="prenom" type="text"
+          <label for="first-name">Prénom</label>
+          <input id="first-name" name="first-name" type="text"
             autocomplete="given-name">
         </div>
         <fieldset>
@@ -44,17 +44,17 @@
         <fieldset>
           <legend>Fréquence</legend>
           <label>
-            <input type="radio" name="frequence" value="hebdo"
+            <input type="radio" name="frequency" value="weekly"
               checked>
             Chaque semaine
           </label>
           <label>
-            <input type="radio" name="frequence" value="mensuel">
+            <input type="radio" name="frequency" value="monthly">
             Chaque mois
           </label>
         </fieldset>
         <button type="submit">S'inscrire</button>
-        <p id="statut" role="status"></p>
+        <p id="status" role="status"></p>
       </form>
     </main>
   </body>

@@ -379,7 +379,7 @@ npx sass --watch scss/main.scss dist/ui.css</code></pre>
     <h2>Un billet et ses réglages</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/couleurs/index.html" data-titre="couleurs/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours4/colors/index.html" data-titre="colors/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
@@ -403,7 +403,7 @@ npx sass --watch scss/main.scss dist/ui.css</code></pre>
         &lt;h1&gt;Pass 3 jours&lt;/h1&gt;
         &lt;p&gt;Du 3 au 5 juillet, toutes les scènes.&lt;/p&gt;
         &lt;p class="ticket__price"&gt;89 €&lt;/p&gt;
-        &lt;a class="ticket__cta" href="#acheter"&gt;Acheter&lt;/a&gt;
+        &lt;a class="ticket__cta" href="#buy"&gt;Acheter&lt;/a&gt;
       &lt;/article&gt;
     &lt;/main&gt;
   &lt;/body&gt;
@@ -424,7 +424,7 @@ npx sass --watch scss/main.scss dist/ui.css</code></pre>
     <h2>Un thème piloté par des variables</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/couleurs/css/style.css" data-titre="couleurs/css/style.css"><code class="language-css" data-line-numbers="">/* Une teinte de marque, les autres couleurs en découlent */
+        <pre class="mini" data-fichier="web/demos/cours4/colors/css/style.css" data-titre="colors/css/style.css"><code class="language-css" data-line-numbers="">/* Une teinte de marque, les autres couleurs en découlent */
 :root {
   color-scheme: light dark;
 
@@ -529,7 +529,7 @@ body {
             <li>Sans <code>@property</code>, <code>--angle</code> sauterait de 0 à 360deg sans transition</li>
             <li>L'animation s'arrête si l'utilisateur a demandé moins de mouvement</li>
           </ul>
-          <a class="lien-demo" href="../demos/cours4/couleurs/" target="_blank">Ouvrir la démo</a>
+          <a class="lien-demo" href="../demos/cours4/colors/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -928,13 +928,13 @@ export default defineConfig({
   testDir: "tests",
   // Une seule capture de référence par test, quel que soit le
   // système (sinon Playwright ajoute -darwin, -linux…)
-  snapshotPathTemplate: "{testDir}/captures/{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/snapshots/{arg}{ext}",
   expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
   use: { baseURL: "http://localhost:4173" },
   projects: [
-    { name: "ordinateur", use: { ...devices["Desktop Chrome"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   // Lance un serveur local avant les tests, l'arrête après
@@ -962,14 +962,14 @@ export default defineConfig({
     <h2>Playwright : les tests</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/tests/qualite.spec.js" data-titre="framework/tests/qualite.spec.js"><code class="language-javascript" data-line-numbers="">import { test, expect } from "@playwright/test";
+        <pre class="mini" data-fichier="web/demos/cours4/framework/tests/quality.spec.js" data-titre="framework/tests/quality.spec.js"><code class="language-javascript" data-line-numbers="">import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("la page n'a pas changé d'apparence", async ({ page }, info) =&gt; {
   await page.goto("/");
-  // Une capture par projet : programme-ordinateur.png…
+  // Une capture par projet : program-desktop.png…
   await expect(page).toHaveScreenshot(
-    `programme-${info.project.name}.png`,
+    `program-${info.project.name}.png`,
     { fullPage: true },
   );
 });
@@ -1037,7 +1037,7 @@ npx playwright show-report</code></pre>
     <h2>Le workflow GitHub Actions</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/.github/workflows/qualite.yml" data-titre="framework/.github/workflows/qualite.yml"><code class="language-yaml" data-line-numbers=""># Contrôle qualité à chaque push et pull request,
+        <pre class="mini" data-fichier="web/demos/cours4/framework/.github/workflows/quality.yml" data-titre="framework/.github/workflows/quality.yml"><code class="language-yaml" data-line-numbers=""># Contrôle qualité à chaque push et pull request,
 # déploiement sur GitHub Pages depuis main
 name: Qualité et déploiement
 
@@ -1052,7 +1052,7 @@ permissions:
   id-token: write
 
 jobs:
-  qualite:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -1069,7 +1069,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: rapports
+          name: reports
           path: |
             playwright-report/
             lhci/
@@ -1078,15 +1078,15 @@ jobs:
         with:
           path: .
 
-  deploiement:
-    needs: qualite
+  deploy:
+    needs: quality
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - id: deploiement
+      - id: deploy
         uses: actions/deploy-pages@v4</code></pre>
         <div>
           <ul class="dense">

@@ -1,8 +1,8 @@
 // Validation accessible : message lié au champ, focus sur l'erreur
 const form = document.querySelector("#newsletter");
 const email = document.querySelector("#email");
-const emailError = document.querySelector("#email-erreur");
-const status = document.querySelector("#statut");
+const emailError = document.querySelector("#email-error");
+const status = document.querySelector("#status");
 
 function checkEmail() {
   let message = "";

@@ -61,7 +61,7 @@
     <h2>La billetterie : une modale et une FAQ</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/billetterie/index.html" data-titre="billetterie/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
+        <pre class="mini" data-fichier="web/demos/cours5/tickets/index.html" data-titre="tickets/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
@@ -73,7 +73,7 @@
     &lt;link rel="stylesheet" href="css/base.css" /&gt;
     &lt;link rel="stylesheet" href="css/style.css" /&gt;
     &lt;link rel="stylesheet" href="css/dialog.css" /&gt;
-    &lt;script src="js/billetterie.js" defer&gt;&lt;/script&gt;
+    &lt;script src="js/tickets.js" defer&gt;&lt;/script&gt;
   &lt;/head&gt;
   &lt;body&gt;
     &lt;main&gt;
@@ -132,7 +132,7 @@
             <li><code>aria-labelledby</code> donne son nom à la modale, lu à l'ouverture</li>
             <li>Les <code>&lt;details&gt;</code> qui partagent le même <code>name</code> forment un <strong>accordéon exclusif</strong>. Aucune ligne de JavaScript</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/billetterie/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/tickets/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -143,7 +143,7 @@
     <h2>Ouvrir la modale : trois lignes utiles</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/billetterie/js/billetterie.js" data-titre="billetterie/js/billetterie.js"><code class="language-javascript" data-line-numbers="">const dialog = document.querySelector("#ticket-dialog");
+        <pre class="mini" data-fichier="web/demos/cours5/tickets/js/tickets.js" data-titre="tickets/js/tickets.js"><code class="language-javascript" data-line-numbers="">const dialog = document.querySelector("#ticket-dialog");
 const opener = document.querySelector("#open-ticket");
 const message = document.querySelector("#message");
 
@@ -183,7 +183,7 @@ dialog.addEventListener("click", (event) =&gt; {
     <h2>Animer l'ouverture… et la fermeture</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/billetterie/css/dialog.css" data-titre="billetterie/css/dialog.css"><code class="language-css" data-line-numbers="">/* État fermé : l'élément dialog est en display: none */
+        <pre class="mini" data-fichier="web/demos/cours5/tickets/css/dialog.css" data-titre="tickets/css/dialog.css"><code class="language-css" data-line-numbers="">/* État fermé : l'élément dialog est en display: none */
 dialog {
   opacity: 0;
   translate: 0 1rem;
@@ -250,7 +250,7 @@ dialog[open]::backdrop {
     <h2>Une infobulle avec la Popover API</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/infobulle/index.html" data-titre="infobulle/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
+        <pre class="mini" data-fichier="web/demos/cours5/tooltip/index.html" data-titre="tooltip/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
@@ -291,7 +291,7 @@ dialog[open]::backdrop {
             <li>Le navigateur gère <code>aria-expanded</code> sur le bouton, <kbd>Échap</kbd> et le clic à l'extérieur (<em>light dismiss</em>)</li>
             <li><code>popover="manual"</code> : seule une action explicite le ferme (une notification, par exemple)</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/infobulle/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/tooltip/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -302,7 +302,7 @@ dialog[open]::backdrop {
     <h2>Ancrer l'infobulle à son bouton</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/infobulle/css/style.css" data-titre="infobulle/css/style.css"><code class="language-css" data-line-numbers="">main {
+        <pre class="mini" data-fichier="web/demos/cours5/tooltip/css/style.css" data-titre="tooltip/css/style.css"><code class="language-css" data-line-numbers="">main {
   padding-block-start: 6rem;
 }
 
@@ -349,7 +349,7 @@ dialog[open]::backdrop {
             <li><code>inset: auto</code> annule le centrage par défaut des popovers</li>
             <li>Chrome et Edge 125, Safari 26, Firefox 147 : <span class="baseline">Baseline 2026</span>. <code>@supports</code> garde un popover centré dans les navigateurs plus anciens</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/infobulle/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/tooltip/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -360,7 +360,7 @@ dialog[open]::backdrop {
     <h2>View Transitions : animer un changement</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/galerie/js/galerie.js" data-titre="galerie/js/galerie.js"><code class="language-javascript" data-line-numbers="">const stage = document.querySelector(".stage img");
+        <pre class="mini" data-fichier="web/demos/cours5/gallery/js/gallery.js" data-titre="gallery/js/gallery.js"><code class="language-javascript" data-line-numbers="">const stage = document.querySelector(".stage img");
 const caption = document.querySelector(".stage figcaption");
 const thumbs = document.querySelector(".thumbs");
 
@@ -396,7 +396,7 @@ thumbs.addEventListener("click", (event) =&gt; {
             <li><code>aria-current</code> signale la miniature active, au lecteur d'écran comme au CSS</li>
           </ul>
           <span class="baseline">Baseline 2025</span><br>
-          <a class="ouvrir" href="../demos/cours5/galerie/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/gallery/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -407,7 +407,7 @@ thumbs.addEventListener("click", (event) =&gt; {
     <h2>View Transitions : le CSS</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/galerie/css/style.css" data-titre="galerie/css/style.css"><code class="language-css" data-line-numbers="">/* Transition entre deux pages du même site (les deux l'activent) */
+        <pre class="mini" data-fichier="web/demos/cours5/gallery/css/style.css" data-titre="gallery/css/style.css"><code class="language-css" data-line-numbers="">/* Transition entre deux pages du même site (les deux l'activent) */
 @view-transition {
   navigation: auto;
 }
@@ -469,7 +469,7 @@ thumbs.addEventListener("click", (event) =&gt; {
             <li><code>::view-transition-old()</code> et <code>::view-transition-new()</code> : les deux captures, stylables comme des pseudo-éléments</li>
             <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition" target="_blank"><code>@view-transition</code></a> anime aussi la navigation entre deux pages du même site, sans JavaScript. Chrome et Safari 18.2 : <span class="baseline partiel">pas encore Firefox</span></li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/galerie/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/gallery/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -543,7 +543,7 @@ document.addEventListener("click", (event) =&gt; {
     <h2>Des onglets accessibles : le HTML</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/programme/index.html" data-titre="programme/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
+        <pre class="mini" data-fichier="web/demos/cours5/program/index.html" data-titre="program/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
@@ -638,7 +638,7 @@ document.addEventListener("click", (event) =&gt; {
             <li><code>aria-selected</code> indique l'onglet actif</li>
             <li><code>tabindex="-1"</code> : un seul onglet dans l'ordre de tabulation</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/programme/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/program/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -649,7 +649,7 @@ document.addEventListener("click", (event) =&gt; {
     <h2>Des onglets accessibles : le clavier</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/programme/js/tabs.js" data-titre="programme/js/tabs.js"><code class="language-javascript" data-line-numbers="">// Motif « Tabs » de l'APG du W3C : un seul onglet dans l'ordre
+        <pre class="mini" data-fichier="web/demos/cours5/program/js/tabs.js" data-titre="program/js/tabs.js"><code class="language-javascript" data-line-numbers="">// Motif « Tabs » de l'APG du W3C : un seul onglet dans l'ordre
 // de tabulation, les flèches passent d'un onglet à l'autre
 const tablist = document.querySelector('[role="tablist"]');
 const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -690,7 +690,7 @@ tablist.addEventListener("keydown", (event) =&gt; {
             <li><code>tab.focus()</code> : le focus suit la sélection. Ne jamais le perdre</li>
             <li>Testez-le au clavier puis avec <a href="https://support.apple.com/fr-fr/guide/voiceover/welcome/mac" target="_blank">VoiceOver</a> ou <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a></li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/programme/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/program/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -736,7 +736,7 @@ tablist.addEventListener("keydown", (event) =&gt; {
     <h2>Le composant <code>&lt;cp-countdown&gt;</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/composant/js/cp-countdown.js" data-titre="composant/js/cp-countdown.js"><code class="language-javascript" data-line-numbers="">const template = document.createElement("template");
+        <pre class="mini" data-fichier="web/demos/cours5/component/js/cp-countdown.js" data-titre="component/js/cp-countdown.js"><code class="language-javascript" data-line-numbers="">const template = document.createElement("template");
 template.innerHTML = `
   &lt;style&gt;
     :host { display: inline-block; }
@@ -811,7 +811,7 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
             <li><strong>Cycle de vie</strong> : <code>connectedCallback</code> à l'insertion dans la page, <code>disconnectedCallback</code> au retrait (on arrête le minuteur), <code>attributeChangedCallback</code> quand un attribut de <code>observedAttributes</code> change</li>
             <li><code>part="label"</code> expose un élément au CSS de la page</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/composant/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -822,7 +822,7 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
     <h2>Utiliser le composant</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/composant/index.html" data-titre="composant/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
+        <pre class="mini" data-fichier="web/demos/cours5/component/index.html" data-titre="component/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8" /&gt;
@@ -859,7 +859,7 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
             <li><code>type="module"</code> : le script est différé et isolé dans son propre module</li>
             <li>Inspectez-le dans les DevTools : le <code>#shadow-root</code> apparaît sous la balise</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/composant/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -870,7 +870,7 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
     <h2>Thématiser le composant depuis la page</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/composant/css/style.css" data-titre="composant/css/style.css"><code class="language-css" data-line-numbers="">main {
+        <pre class="mini" data-fichier="web/demos/cours5/component/css/style.css" data-titre="component/css/style.css"><code class="language-css" data-line-numbers="">main {
   display: grid;
   gap: 1.5rem;
   justify-items: start;
@@ -899,7 +899,7 @@ cp-countdown::part(label) {
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/::part" target="_blank"><code>::part(label)</code></a> stylise l'élément exposé. Rien d'autre n'est atteignable</li>
             <li>Changer <code>--cp-surface</code> sur une classe suffit à créer une variante. C'est ainsi que les design tokens de votre framework entreront dans vos composants</li>
           </ul>
-          <a class="ouvrir" href="../demos/cours5/composant/" target="_blank">Ouvrir la démo</a>
+          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
