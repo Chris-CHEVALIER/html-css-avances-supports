@@ -206,7 +206,7 @@
       <li><strong>Bandeau</strong> : deux colonnes (texte un peu plus large que la photo), centrées verticalement (Grid).</li>
       <li><strong>Cafés</strong> : une grille de colonnes d'au moins 300 px, dont le nombre s'adapte à la place disponible. La carte du mois occupe toute la première ligne.</li>
       <li><strong>Cartes</strong> : le bouton reste collé en bas, même quand les textes ont des longueurs différentes.</li>
-      <li><strong>Étapes</strong> : trois colonnes, numérotées « 01 », « 02 », « 03 » par un <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters" target="_blank">compteur CSS</a>, sans écrire les numéros dans le HTML.</li>
+      <li><strong>Étapes</strong> : trois colonnes, numérotées « 01 », « 02 », « 03 » par un <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Counter_styles/Using_counters" target="_blank">compteur CSS</a>, sans écrire les numéros dans le HTML.</li>
       <li><strong>Atelier</strong> et <strong>newsletter</strong> : deux colonnes égales.</li>
     </ul>
 
@@ -228,7 +228,7 @@
     <ol>
       <li>Rendez les tailles des titres et les marges des sections <strong>fluides</strong> avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/clamp" target="_blank"><code>clamp()</code></a>, entre les valeurs mobile et ordinateur de la fiche.</li>
       <li>Écrivez votre CSS pour le mobile par défaut, puis ajoutez les deux colonnes dans une requête <code>@media (width &gt;= 900px)</code>. Sur mobile, la navigation passe sous le logo.</li>
-      <li>Faites de chaque élément de la liste des cafés un <strong>conteneur</strong> (<a href="https://developer.mozilla.org/fr/docs/Web/CSS/container-type" target="_blank"><code>container-type: inline-size</code></a>). Avec une <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_containment/Container_queries" target="_blank">container query</a>, la carte passe à l'horizontale (photo à gauche) quand elle dispose d'au moins 700 px.</li>
+      <li>Faites de chaque élément de la liste des cafés un <strong>conteneur</strong> (<a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/container-type" target="_blank"><code>container-type: inline-size</code></a>). Avec une <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Containment/Container_queries" target="_blank">container query</a>, la carte passe à l'horizontale (photo à gauche) quand elle dispose d'au moins 700 px.</li>
       <li>Testez à 390, 768, 1024 et 1440 px avec le <a href="https://developer.chrome.com/docs/devtools/device-mode?hl=fr" target="_blank">mode appareil</a> de Chrome. Rien ne doit déborder horizontalement.</li>
     </ol>
     <div class="encadre">
@@ -287,7 +287,7 @@
     <h3>Défi 1 · Des cartes alignées avec subgrid <span class="etiquette ambre">Avancé</span></h3>
     <p>
       Allongez la description de l'un des cafés : les titres, les descriptions et les prix des cartes voisines ne sont plus alignés.
-      Faites de chaque carte une grille qui reprend les rangées de la liste avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/CSS_grid_layout/Subgrid" target="_blank"><code>grid-template-rows: subgrid</code></a> et <code>grid-row: span …</code>.
+      Faites de chaque carte une grille qui reprend les rangées de la liste avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Grid_layout/Subgrid" target="_blank"><code>grid-template-rows: subgrid</code></a> et <code>grid-row: span …</code>.
       Chaque partie s'aligne alors avec la même partie des cartes voisines.
     </p>
     <h3>Défi 2 · Un formulaire qui réagit sans JavaScript <span class="etiquette ambre">Avancé</span></h3>

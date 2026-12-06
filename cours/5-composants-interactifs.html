@@ -235,7 +235,7 @@ dialog[open]::backdrop {
         <div>
           <ul class="dense">
             <li>Une modale fermée est en <code>display: none</code>. Jusqu'ici, impossible de l'animer</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/transition-behavior" target="_blank"><code>allow-discrete</code></a> retarde le passage à <code>display: none</code> jusqu'à la fin de la transition. <code>overlay</code> garde la modale dans la top layer pendant ce temps</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/transition-behavior" target="_blank"><code>allow-discrete</code></a> retarde le passage à <code>display: none</code> jusqu'à la fin de la transition. <code>overlay</code> garde la modale dans la top layer pendant ce temps</li>
             <li><code>@starting-style</code> décrit l'état de départ, juste à l'ouverture</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> : on coupe l'animation pour les personnes que le mouvement gêne</li>
           </ul>
@@ -528,7 +528,7 @@ document.addEventListener("click", (event) =&gt; {
         <div>
           <ul class="dense">
             <li><strong>Délégation d'événements</strong> : un seul écouteur sur le document. <a href="https://developer.mozilla.org/fr/docs/Web/API/Element/closest" target="_blank"><code>closest()</code></a> retrouve le bouton cliqué, même ajouté plus tard</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Attributes/aria-expanded" target="_blank"><code>aria-expanded</code></a> porte l'état. Il est lu par le lecteur d'écran et sert de sélecteur au CSS</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded" target="_blank"><code>aria-expanded</code></a> porte l'état. Il est lu par le lecteur d'écran et sert de sélecteur au CSS</li>
             <li><code>aria-controls</code> désigne l'élément piloté : le même script sert à tous les boutons de ce type</li>
             <li>L'attribut <code>hidden</code> cache le menu, pour tout le monde</li>
           </ul>
@@ -915,7 +915,7 @@ cp-countdown::part(label) {
           <ul class="dense">
             <li>Style isolé, impossible à casser par la page</li>
             <li>Idéal pour un widget autonome (lecteur audio, compte à rebours)</li>
-            <li>Dans un formulaire, il faut <a href="https://developer.mozilla.org/fr/docs/Web/API/ElementInternals" target="_blank"><code>ElementInternals</code></a> : <code>static formAssociated = true</code>, puis <code>attachInternals()</code>, <code>setFormValue()</code> et <code>setValidity()</code> pour que la valeur soit envoyée et validée <span class="baseline">Baseline 2023</span></li>
+            <li>Dans un formulaire, il faut <a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank"><code>ElementInternals</code></a> : <code>static formAssociated = true</code>, puis <code>attachInternals()</code>, <code>setFormValue()</code> et <code>setValidity()</code> pour que la valeur soit envoyée et validée <span class="baseline">Baseline 2023</span></li>
           </ul>
         </div>
         <div>
@@ -1050,7 +1050,7 @@ cp-countdown::part(label) {
         <div>
           <ul class="dense">
             <li><code>width</code> et <code>height</code> sur chaque image : la place est réservée (CLS)</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Responsive_images" target="_blank"><code>srcset</code> et <code>sizes</code></a> : le navigateur choisit le fichier adapté à l'écran. <code>&lt;picture&gt;</code> propose un format moderne (WebP, AVIF) avec repli</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Guides/Responsive_images" target="_blank"><code>srcset</code> et <code>sizes</code></a> : le navigateur choisit le fichier adapté à l'écran. <code>&lt;picture&gt;</code> propose un format moderne (WebP, AVIF) avec repli</li>
             <li><code>fetchpriority="high"</code> sur l'image LCP, <code>loading="lazy"</code> sur les images plus bas</li>
             <li><code>preload</code> demande la police avant même de lire le CSS</li>
           </ul>
