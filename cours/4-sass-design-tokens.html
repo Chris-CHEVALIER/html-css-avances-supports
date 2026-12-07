@@ -162,114 +162,7 @@ $breakpoints: (
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Placeholders, <code>@extend</code> et suffixes</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/components/_button.scss" data-titre="framework/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts/tools";
 
-// Une variante = un fond et une couleur de texte
-@mixin variant($background, $color) {
-  background: $background;
-  color: $color;
-
-  &amp;:hover {
-    background: color-mix(in oklch, $background, black 15%);
-  }
-}
-
-@layer components {
-  // Un placeholder ne produit rien tant qu'on ne l'étend pas
-  %button-base {
-    display: inline-flex;
-    gap: var(--space-xs);
-    align-items: center;
-    padding: tools.rem(10px) tools.rem(20px);
-    border: 2px solid transparent;
-    border-radius: var(--radius-pill);
-    font: inherit;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .button {
-    @extend %button-base;
-    @include variant(var(--color-primary), var(--color-on-primary));
-
-    // &amp;--accent devient .button--accent : propre à Sass, le
-    // nesting natif ne sait pas coller un suffixe
-    &amp;--accent {
-      @include variant(var(--color-accent), var(--color-on-primary));
-    }
-
-    &amp;--ghost {
-      border-color: currentcolor;
-      background: transparent;
-      color: var(--color-primary);
-    }
-
-    &amp;:focus-visible {
-      @include tools.focus-ring;
-    }
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li>Un <strong>placeholder</strong> <code>%button-base</code> n'existe pas dans le CSS final</li>
-            <li><a href="https://sass-lang.com/documentation/at-rules/extend/" target="_blank"><code>@extend</code></a> ajoute <code>.button</code> à son sélecteur</li>
-            <li><code>&amp;--accent</code> colle un suffixe : pratique pour le nommage <a href="https://getbem.com/naming/" target="_blank">BEM</a></li>
-          </ul>
-          <div class="encadre corail" style="margin-top: 10px;">
-            <strong>Avec prudence</strong> : <code>@extend</code> regroupe des sélecteurs éloignés et ne traverse pas les <code>@media</code>. Dans le doute, préférez un mixin.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Générer des classes avec <code>@each</code></h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/utilities/_utilities.scss" data-titre="framework/scss/utilities/_utilities.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
-@use "../tokens";
-
-@layer utilities {
-  // Une classe de marge par espace : .mt-2xs, .mt-xs… .mt-xl
-  @each $name in map.keys(tokens.$spaces) {
-    .mt-#{$name} {
-      margin-block-start: var(--space-#{$name});
-    }
-  }
-
-  // Masque un texte à l'écran sans le cacher aux lecteurs
-  // d'écran
-  .visually-hidden {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://sass-lang.com/documentation/at-rules/control/each/" target="_blank"><code>@each</code></a> parcourt une liste ou une map</li>
-            <li><code>map.keys</code> donne les noms des espaces : six classes produites</li>
-            <li><code>#{$name}</code> : l'<strong>interpolation</strong> insère une valeur dans un sélecteur ou un nom</li>
-            <li>Ajouter un espace dans la map ajoute la classe, sans rien recopier</li>
-          </ul>
-          <div class="encadre neutre" style="margin-top: 10px;">
-            <code>.visually-hidden</code> masque un texte à l'écran mais le laisse aux <strong>lecteurs d'écran</strong>, contrairement à <code>display: none</code>.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -348,31 +241,6 @@ npx sass --watch scss/main.scss dist/ui.css</code></pre>
     <div class="sous-titre">Custom properties, @property, oklch()</div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Pourquoi <code>oklch()</code> ?</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch(L C H)</code></a> décrit une couleur comme on la perçoit <span class="baseline">Baseline 2023</span> :</p>
-          <ul class="dense">
-            <li><strong>L</strong> : luminosité perçue, de 0 % à 100 %</li>
-            <li><strong>C</strong> : chroma, l'intensité (0 pour un gris)</li>
-            <li><strong>H</strong> : teinte, un angle (0deg rouge, 145deg vert, 265deg bleu)</li>
-          </ul>
-          <p class="dense">Deux couleurs à la même luminosité ont vraiment le même contraste, ce que <code>hsl()</code> ne garantit pas : un jaune et un bleu « à 50 % » n'ont rien à voir.</p>
-        </div>
-        <div>
-          <ul>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> mélange deux couleurs dans un espace donné <span class="baseline">2023</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/light-dark" target="_blank"><code>light-dark()</code></a> donne une valeur pour le thème clair et une pour le sombre, selon <code>color-scheme</code> <span class="baseline">2024</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@property" target="_blank"><code>@property</code></a> type une variable (<code>&lt;angle&gt;</code>, <code>&lt;color&gt;</code>…) : le navigateur sait alors l'animer <span class="baseline">2024</span></li>
-          </ul>
-          <p class="petit muet">Outil pour choisir : <a href="https://oklch.com/" target="_blank">oklch.com</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -696,7 +564,7 @@ $colors: (
 }</code></pre>
         <div>
           <ul class="dense">
-            <li>Quatre boucles produisent toutes les variables de <code>:root</code></li>
+            <li><a href="https://sass-lang.com/documentation/at-rules/control/each/" target="_blank"><code>@each</code></a> parcourt une map : quatre boucles produisent toutes les variables de <code>:root</code></li>
             <li><code>#{$value}</code> est obligatoire : une custom property reçoit son texte tel quel</li>
             <li>Le sémantique pointe vers le primitif avec <code>var()</code> : changer un primitif dans le navigateur met à jour ses rôles</li>
             <li>Ouvrez les DevTools sur la démo : onglet <strong>Éléments</strong>, sélectionnez <code>html</code></li>

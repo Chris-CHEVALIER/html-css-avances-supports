@@ -27,7 +27,7 @@
       Chris CHEVALIER · <a href="mailto:chevalier@chris-freelance.com" style="color: inherit;">chevalier@chris-freelance.com</a>
     </div>
     <aside class="notes">
-      Objectif : construire les composants interactifs du framework (modale, infobulle, composant réutilisable) avec le moins de JavaScript possible, puis vérifier que la page reste rapide.
+      Objectif : construire les composants interactifs du framework (modale, infobulle, menu) avec le moins de JavaScript possible, puis vérifier que la page reste rapide.
     </aside>
   </section>
 
@@ -364,200 +364,11 @@ document.addEventListener("click", (event) =&gt; {
 
 
 
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">03</div>
-    <h2>Web Components</h2>
-    <div class="sous-titre">Vos propres éléments HTML, sans framework</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Quatre standards du navigateur</h2>
-    <div class="corps">
-      <div class="colonnes c4">
-        <div class="carte accent">
-          <h3>Custom elements</h3>
-          <a href="https://developer.mozilla.org/fr/docs/Web/API/Web_components/Using_custom_elements" target="_blank"><code>customElements.define()</code></a> crée une balise comme <code>&lt;cp-countdown&gt;</code>. Son nom contient toujours un tiret
-        </div>
-        <div class="carte accent">
-          <h3>Shadow DOM</h3>
-          Un DOM privé : son CSS ne fuit pas vers la page et le CSS de la page n'y entre pas
-        </div>
-        <div class="carte accent">
-          <h3>Template et slots</h3>
-          <code>&lt;template&gt;</code> : du HTML cloné à chaque instance. <code>&lt;slot&gt;</code> : là où s'affiche le contenu fourni par la page
-        </div>
-        <div class="carte corail">
-          <h3>Thème</h3>
-          Deux portes vers l'intérieur : <code>::part()</code> et les <strong>custom properties</strong>, qui traversent le Shadow DOM
-        </div>
-      </div>
-      <div class="encadre" style="margin-top: 26px;">
-        Un Web Component fonctionne dans n'importe quelle page, avec ou sans React, Vue ou Angular. <span class="baseline">Baseline</span> depuis 2020.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le composant <code>&lt;cp-countdown&gt;</code></h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/component/js/cp-countdown.js" data-titre="component/js/cp-countdown.js"><code class="language-javascript" data-line-numbers="">const template = document.createElement("template");
-template.innerHTML = `
-  &lt;style&gt;
-    :host { display: inline-block; }
-    .box {
-      display: flex;
-      gap: var(--cp-gap, 1rem);
-      padding: 1rem 1.5rem;
-      border-radius: var(--cp-radius, 12px);
-      color: var(--cp-on-surface, white);
-      background: var(--cp-surface, #1b1e3c);
-    }
-    .unit { display: grid; text-align: center; }
-    .value {
-      font-size: 2rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-  &lt;/style&gt;
-  &lt;p part="label"&gt;&lt;slot&gt;Début du festival dans&lt;/slot&gt;&lt;/p&gt;
-  &lt;div class="box" part="box" role="timer"&gt;
-    &lt;span class="unit"&gt;&lt;span class="value" id="days"&gt;&lt;/span&gt;jours&lt;/span&gt;
-    &lt;span class="unit"&gt;&lt;span class="value" id="hours"&gt;&lt;/span&gt;h&lt;/span&gt;
-    &lt;span class="unit"&gt;&lt;span class="value" id="minutes"&gt;&lt;/span&gt;min&lt;/span&gt;
-    &lt;span class="unit"&gt;&lt;span class="value" id="seconds"&gt;&lt;/span&gt;s&lt;/span&gt;
-  &lt;/div&gt;
-`;
-
-class CpCountdown extends HTMLElement {
-  static observedAttributes = ["date"];
-  #timer;
-
-  constructor() {
-    super();
-    const root = this.attachShadow({ mode: "open" });
-    root.append(template.content.cloneNode(true));
-  }
-
-  connectedCallback() {
-    this.#render();
-    this.#timer = setInterval(() =&gt; this.#render(), 1000);
-  }
-
-  disconnectedCallback() {
-    clearInterval(this.#timer);
-  }
-
-  attributeChangedCallback() {
-    this.#render();
-  }
-
-  #render() {
-    const end = new Date(this.getAttribute("date")).getTime();
-    const rest = Math.max(0, (end - Date.now()) / 1000) || 0;
-    const values = {
-      days: rest / 86400,
-      hours: (rest % 86400) / 3600,
-      minutes: (rest % 3600) / 60,
-      seconds: rest % 60,
-    };
-    for (const [id, value] of Object.entries(values)) {
-      const cell = this.shadowRoot.getElementById(id);
-      cell.textContent = String(Math.floor(value)).padStart(2, "0");
-    }
-  }
-}
-
-customElements.define("cp-countdown", CpCountdown);</code></pre>
-        <div>
-          <ul class="dense">
-            <li><code>attachShadow()</code> crée le Shadow DOM, rempli par un clone du template</li>
-            <li><code>:host</code> : l'élément lui-même vu de l'intérieur. <code>var(--cp-surface, #1b1e3c)</code> : un réglage avec sa valeur par défaut</li>
-            <li><strong>Cycle de vie</strong> : <code>connectedCallback</code> à l'insertion dans la page, <code>disconnectedCallback</code> au retrait (on arrête le minuteur), <code>attributeChangedCallback</code> quand un attribut de <code>observedAttributes</code> change</li>
-            <li><code>part="label"</code> expose un élément au CSS de la page</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Utiliser le composant</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/component/index.html" data-titre="component/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8" /&gt;
-    &lt;meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    /&gt;
-    &lt;title&gt;Compte à rebours – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/base.css" /&gt;
-    &lt;link rel="stylesheet" href="css/style.css" /&gt;
-    &lt;script src="js/cp-countdown.js" type="module"&gt;&lt;/script&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main&gt;
-      &lt;h1&gt;Contrepoint 2027&lt;/h1&gt;
-      &lt;!-- Le texte entre les balises remplace le slot par défaut --&gt;
-      &lt;cp-countdown date="2027-06-18T18:00:00+02:00"&gt;
-        Ouverture des portes dans
-      &lt;/cp-countdown&gt;
-
-      &lt;cp-countdown
-        class="countdown--light"
-        date="2027-03-01T10:00:00+01:00"
-      &gt;
-        Fin de la prévente dans
-      &lt;/cp-countdown&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul class="dense">
-            <li>Une balise comme une autre : l'attribut <code>date</code> la configure</li>
-            <li>Le texte entre les balises s'affiche dans le <code>&lt;slot&gt;</code>. Sans texte, le slot montre son contenu par défaut</li>
-            <li><code>type="module"</code> : le script est différé et isolé dans son propre module</li>
-            <li>Inspectez-le dans les DevTools : le <code>#shadow-root</code> apparaît sous la balise</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Shadow DOM ou Light DOM pour un framework CSS ?</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p><strong>Shadow DOM</strong> : un composant fermé</p>
-          <ul class="dense">
-            <li>Style isolé, impossible à casser par la page</li>
-            <li>Idéal pour un widget autonome (lecteur audio, compte à rebours)</li>
-            <li>Dans un formulaire, il faut <a href="https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals" target="_blank"><code>ElementInternals</code></a> : <code>static formAssociated = true</code>, puis <code>attachInternals()</code>, <code>setFormValue()</code> et <code>setValidity()</code> pour que la valeur soit envoyée et validée <span class="baseline">Baseline 2023</span></li>
-          </ul>
-        </div>
-        <div>
-          <p><strong>Light DOM</strong> : un composant qui enrichit du HTML</p>
-          <ul class="dense">
-            <li>Sans <code>attachShadow()</code> : le JS ajoute le comportement, vos classes CSS s'appliquent</li>
-            <li>Le HTML reste lisible sans JS (amélioration progressive), indexable et stylable par vos tokens</li>
-            <li><strong>Pour votre framework</strong>, c'est souvent le bon choix : un composant qui enrichit un menu ou un accordéon écrit en HTML ordinaire</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+
+
+
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -590,130 +401,8 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Des images et une police qui ne font pas sauter la page</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/performance/index.html" data-titre="performance/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8" /&gt;
-    &lt;meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    /&gt;
-    &lt;title&gt;Contrepoint 2027 – Festival de musiques actuelles&lt;/title&gt;
-    &lt;!-- La police est demandée tout de suite, avant le CSS --&gt;
-    &lt;link
-      rel="preload"
-      href="../../../assets/fonts/outfit-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    /&gt;
-    &lt;link rel="stylesheet" href="css/style.css" /&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header class="hero"&gt;
-      &lt;!-- Image LCP : prioritaire, jamais en lazy --&gt;
-      &lt;picture&gt;
-        &lt;source
-          type="image/webp"
-          srcset="
-            https://picsum.photos/id/452/800/450.webp   800w,
-            https://picsum.photos/id/452/1600/900.webp 1600w
-          "
-          sizes="(min-width: 60rem) 60rem, 100vw"
-        /&gt;
-        &lt;img
-          src="https://picsum.photos/id/452/1600/900"
-          srcset="
-            https://picsum.photos/id/452/800/450   800w,
-            https://picsum.photos/id/452/1600/900 1600w
-          "
-          sizes="(min-width: 60rem) 60rem, 100vw"
-          width="1600"
-          height="900"
-          alt="La foule devant la grande scène"
-          fetchpriority="high"
-        /&gt;
-      &lt;/picture&gt;
-      &lt;h1&gt;Contrepoint 2027&lt;/h1&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-      &lt;h2&gt;Têtes d'affiche&lt;/h2&gt;
-      &lt;ul class="lineup"&gt;
-        &lt;li&gt;
-          &lt;!-- Sous la ligne de flottaison : chargée à l'approche --&gt;
-          &lt;img
-            src="https://picsum.photos/id/145/400/400"
-            width="400"
-            height="400"
-            alt="La guitare de Nadia Ferrant"
-            loading="lazy"
-          /&gt;
-          Nadia Ferrant
-        &lt;/li&gt;
-        &lt;li&gt;
-          &lt;img
-            src="https://picsum.photos/id/453/400/400"
-            width="400"
-            height="400"
-            alt="Les Ondes Courtes sur scène"
-            loading="lazy"
-          /&gt;
-          Les Ondes Courtes
-        &lt;/li&gt;
-      &lt;/ul&gt;
-      &lt;section class="archives"&gt;
-        &lt;h2&gt;Les éditions précédentes&lt;/h2&gt;
-        &lt;p&gt;
-          Depuis 2015, Contrepoint réunit chaque année plus de 30 000
-          spectateurs sur les bords du canal.
-        &lt;/p&gt;
-      &lt;/section&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul class="dense">
-            <li><code>width</code> et <code>height</code> sur chaque image : la place est réservée (CLS)</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Guides/Responsive_images" target="_blank"><code>srcset</code> et <code>sizes</code></a> : le navigateur choisit le fichier adapté à l'écran. <code>&lt;picture&gt;</code> propose un format moderne (WebP, AVIF) avec repli</li>
-            <li><code>fetchpriority="high"</code> sur l'image LCP, <code>loading="lazy"</code> sur les images plus bas</li>
-            <li><code>preload</code> demande la police avant même de lire le CSS</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/performance/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Mesurer, puis alléger</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p><strong>Mesurer</strong></p>
-          <ul class="dense">
-            <li><a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank">Lighthouse</a> (DevTools) : un score et une liste de corrections, en navigation privée, en simulant un mobile</li>
-            <li>Panneau <a href="https://developer.chrome.com/docs/devtools/performance?hl=fr" target="_blank">Performance</a> : les Core Web Vitals en direct. L'élément LCP et les décalages y sont surlignés</li>
-            <li>En CI, Lighthouse CI fait échouer une pull request qui dégrade le score</li>
-          </ul>
-        </div>
-        <div>
-          <p><strong>Alléger le CSS</strong></p>
-          <ul class="dense">
-            <li>Le CSS <strong>bloque l'affichage</strong> : la page attend toutes les feuilles du <code>&lt;head&gt;</code></li>
-            <li><strong>CSS critique</strong> : les règles du haut de page en ligne dans le <code>&lt;head&gt;</code>, le reste chargé ensuite</li>
-            <li>Un seul fichier minifié et compressé, sans règles mortes. Pas de <code>@import</code> en cascade dans le CSS final</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -723,8 +412,7 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
         <li><strong>HTML, puis CSS, puis JavaScript</strong> : <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> et la Popover API couvrent la plupart des composants, avec le clavier et l'accessibilité compris</li>
         <li><strong>Amélioration progressive</strong> : l'animation d'ouverture embellit la modale, un navigateur plus ancien l'ouvre sans animation</li>
         <li><strong>JS natif</strong> : délégation d'événements et état porté par les attributs ARIA, que le CSS réutilise</li>
-        <li><strong>Web Components</strong> : réutilisables partout. Shadow DOM pour un widget isolé, Light DOM pour enrichir le HTML de votre framework</li>
-        <li><strong>Performance</strong> : dimensions des images, police de repli ajustée, image LCP prioritaire. Mesurez avec Lighthouse</li>
+        <li><strong>Performance</strong> : LCP, CLS et INP, les trois Core Web Vitals. Mesurez-les avec Lighthouse dans les DevTools</li>
       </ul>
     </div>
   </section>
