@@ -67,7 +67,7 @@
           npx playwright install chromium
           npm test
         </code></pre>
-        Les deux tests de comparaison échouent : votre page est vide. C'est normal, votre objectif est de les faire passer.
+        Les deux tests de comparaison échouent : votre page est vide. C'est normal : ils vous serviront de repère pour vous rapprocher de la maquette.
       </li>
       <li>Lancez le serveur local avec <code>npm run serve</code>, puis ouvrez <a href="http://localhost:4173" target="_blank">localhost:4173</a> dans Chrome.</li>
       <li>Créez un dépôt Git et faites un premier commit. Commitez à chaque étape.</li>
@@ -255,7 +255,7 @@
         </code></pre>
       </li>
       <li>Commencez par la <strong>hauteur totale</strong> : tant qu'elle diffère, toute la suite est décalée. Corrigez ensuite section par section, de haut en bas.</li>
-      <li>Le test tolère 3 % de pixels différents (réglé dans <code>playwright.config.js</code>), car les polices sont lissées différemment selon les systèmes. Visez le vert, mais une différence d'un pixel sur un texte n'est pas une erreur.</li>
+      <li>Le test tolère 3 % de pixels différents (réglé dans <code>playwright.config.js</code>), car les polices sont lissées différemment selon les systèmes. Le vert est un objectif exigeant : ne le cherchez pas à tout prix. Servez-vous du rapport pour repérer et corriger les plus gros écarts.</li>
     </ol>
     <div class="encadre marine">
       <span class="intitule">Ne lancez jamais <code>--update-snapshots</code> dans ce TP</span>
@@ -283,7 +283,7 @@
   <!-- ================================================================== -->
   <section class="defi" id="bonus">
     <h2><span class="num">+</span> Pour aller plus loin</h2>
-    <p>Ces défis sont facultatifs. Faites-les une fois la checklist validée, sans casser le test de comparaison visuelle : s'il échoue, c'est que votre défi a changé l'apparence de la page.</p>
+    <p>Ces défis sont facultatifs. Faites-les une fois la checklist validée, en gardant un œil sur le rapport de comparaison : un nouvel écart signale que votre défi a changé l'apparence de la page.</p>
     <h3>Défi 1 · Des cartes alignées avec subgrid <span class="etiquette ambre">Avancé</span></h3>
     <p>
       Allongez la description de l'un des cafés : les titres, les descriptions et les prix des cartes voisines ne sont plus alignés.
@@ -322,7 +322,7 @@
     <h2><span class="num">✓</span> Vérifier votre travail</h2>
     <ul class="checklist">
       <li><code>npm run lint</code> ne signale rien (Stylelint et html-validate).</li>
-      <li>Les trois tests de <code>npm test</code> passent.</li>
+      <li>Le test axe de <code>npm test</code> passe. Les deux tests de comparaison montrent des écarts faibles dans le rapport.</li>
       <li>La page se lit correctement sans CSS : titres hiérarchisés, listes, tableau, formulaire.</li>
       <li>Aucune couleur ni aucun espacement en dur hors de la couche <code>tokens</code>.</li>
       <li>Toute la page se parcourt au clavier avec un focus visible.</li>

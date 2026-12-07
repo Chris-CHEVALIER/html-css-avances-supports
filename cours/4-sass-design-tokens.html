@@ -524,9 +524,9 @@ body {
 }</code></pre>
         <div>
           <ul>
-            <li>Changer <code>--brand-hue</code> recalcule toute la palette : les variables sont résolues au moment du calcul, pas à l'écriture</li>
+            <li>Changer <code>--brand-hue</code> recalcule toute la palette, sans recompiler</li>
             <li><code>:root:has(#dark-mode:checked)</code> bascule le thème sans une ligne de JavaScript</li>
-            <li>Sans <code>@property</code>, <code>--angle</code> sauterait de 0 à 360deg sans transition</li>
+            <li>Sans <code>@property</code>, <code>--angle</code> ne s'animerait pas : elle sauterait d'un coup</li>
             <li>L'animation s'arrête si l'utilisateur a demandé moins de mouvement</li>
           </ul>
           <a class="lien-demo" href="../demos/cours4/colors/" target="_blank">Ouvrir la démo</a>
@@ -571,47 +571,6 @@ body {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Un format commun : DTCG</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/tokens.json" data-titre="framework/tokens.json"><code class="language-json" data-line-numbers="">{
-  "color": {
-    "palette": {
-      "teal-700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "oklch",
-          "components": [0.48, 0.1, 185]
-        }
-      }
-    },
-    "primary": {
-      "$type": "color",
-      "$value": "{color.palette.teal-700}",
-      "$description": "Liens et boutons principaux"
-    }
-  },
-  "space": {
-    "m": {
-      "$type": "dimension",
-      "$value": { "value": 1, "unit": "rem" }
-    }
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li>Le <a href="https://www.designtokens.org/" target="_blank">Design Tokens Community Group</a> du W3C a publié en 2025 la première version stable de son <strong>format JSON</strong></li>
-            <li><code>$type</code> et <code>$value</code> décrivent chaque token</li>
-            <li><code>{color.palette.teal-700}</code> est un <strong>alias</strong> : le token sémantique pointe vers le primitif</li>
-            <li>Des outils comme <a href="https://styledictionary.com/" target="_blank">Style Dictionary</a> le transforment en CSS, Sass, iOS ou Android</li>
-          </ul>
-          <div class="encadre neutre" style="margin-top: 8px;">Nous écrivons nos tokens en Sass. Ce fichier montre le format d'échange.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -875,7 +834,7 @@ $colors: (
         <div class="etape corail"><div class="date">Pages</div>Déploiement si tout est vert</div>
       </div>
       <div class="colonnes" style="margin-top: 30px;">
-        <div class="encadre">Une <strong>intégration continue</strong> (CI) lance ces contrôles sur un serveur à chaque push. Une pull request rouge ne se fusionne pas.</div>
+        <div class="encadre">Une <strong>intégration continue</strong> (CI) lance ces contrôles sur un serveur à chaque push. Une pull request rouge ne se fusionne pas. Le modèle du projet fournit déjà toute la chaîne : <code>npm run quality</code> la lance sur votre machine.</div>
         <div class="encadre corail">Les outils ne détectent qu'<strong>une partie</strong> des problèmes d'accessibilité. Le test au clavier et au lecteur d'écran reste indispensable.</div>
       </div>
     </div>
@@ -917,189 +876,9 @@ $colors: (
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Playwright : la configuration</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/playwright.config.js" data-titre="framework/playwright.config.js"><code class="language-javascript" data-line-numbers="">import { defineConfig, devices } from "@playwright/test";
 
-export default defineConfig({
-  testDir: "tests",
-  // Une seule capture de référence par test, quel que soit le
-  // système (sinon Playwright ajoute -darwin, -linux…)
-  snapshotPathTemplate: "{testDir}/snapshots/{arg}{ext}",
-  expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
-  },
-  use: { baseURL: "http://localhost:4173" },
-  projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
-  ],
-  // Lance un serveur local avant les tests, l'arrête après
-  webServer: {
-    command: "npm run serve",
-    url: "http://localhost:4173",
-    reuseExistingServer: !process.env.CI,
-  },
-});</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://playwright.dev/docs/test-snapshots" target="_blank">Playwright</a> pilote un vrai navigateur</li>
-            <li>Deux <strong>projets</strong> : chaque test tourne sur ordinateur et sur mobile</li>
-            <li><code>webServer</code> lance le site avant les tests</li>
-            <li><code>maxDiffPixelRatio</code> tolère 1 % de pixels différents</li>
-          </ul>
-          <div class="encadre corail" style="margin-top: 8px;">Le rendu des polices varie d'un système à l'autre. Générez les captures de référence là où tournent les tests (la CI Linux) avec <code>--update-snapshots</code>.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Playwright : les tests</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/tests/quality.spec.js" data-titre="framework/tests/quality.spec.js"><code class="language-javascript" data-line-numbers="">import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 
-test("la page n'a pas changé d'apparence", async ({ page }, info) =&gt; {
-  await page.goto("/");
-  // Une capture par projet : program-desktop.png…
-  await expect(page).toHaveScreenshot(
-    `program-${info.project.name}.png`,
-    { fullPage: true },
-  );
-});
-
-test("aucune erreur d'accessibilité détectée par axe", async ({
-  page,
-}) =&gt; {
-  await page.goto("/");
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(results.violations).toEqual([]);
-});</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-screenshot-1" target="_blank"><code>toHaveScreenshot</code></a> compare la page à une capture enregistrée. La première exécution la crée</li>
-            <li>Un token modifié par erreur ? Le test échoue et le rapport montre la différence</li>
-            <li><a href="https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright" target="_blank"><code>@axe-core/playwright</code></a> audite la page rendue selon WCAG 2.2 AA</li>
-          </ul>
-          <pre class="compact" data-titre="Terminal"><code class="language-bash">npx playwright install chromium
-npm test
-npx playwright show-report</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Lighthouse CI</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/lighthouserc.json" data-titre="framework/lighthouserc.json"><code class="language-json" data-line-numbers="">{
-  "ci": {
-    "collect": {
-      "staticDistDir": ".",
-      "url": ["http://localhost/index.html"],
-      "numberOfRuns": 1
-    },
-    "assert": {
-      "assertions": {
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["error", { "minScore": 0.9 }],
-        "categories:performance": ["warn", { "minScore": 0.9 }],
-        "categories:seo": ["warn", { "minScore": 0.9 }]
-      }
-    },
-    "upload": { "target": "filesystem", "outputDir": "lhci" }
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://github.com/GoogleChrome/lighthouse-ci" target="_blank">Lighthouse CI</a> lance l'audit Lighthouse de Chrome sans intervention</li>
-            <li><code>staticDistDir</code> : il sert lui-même les fichiers</li>
-            <li><code>error</code> fait échouer la CI, <code>warn</code> se contente d'un avertissement</li>
-            <li>Les rapports restent dans le dossier <code>lhci/</code> au lieu d'être publiés sur un stockage public</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le workflow GitHub Actions</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/.github/workflows/quality.yml" data-titre="framework/.github/workflows/quality.yml"><code class="language-yaml" data-line-numbers=""># Contrôle qualité à chaque push et pull request,
-# déploiement sur GitHub Pages depuis main
-name: Qualité et déploiement
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  quality:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run lint
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
-      - run: npx lhci autorun
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: reports
-          path: |
-            playwright-report/
-            lhci/
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: .
-
-  deploy:
-    needs: quality
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://docs.github.com/fr/actions" target="_blank">GitHub Actions</a> lit les fichiers de <code>.github/workflows/</code></li>
-            <li>Un <strong>job</strong> enchaîne des <strong>étapes</strong> sur une machine Ubuntu neuve</li>
-            <li>En cas d'échec, les rapports sont téléchargeables dans l'onglet <strong>Actions</strong></li>
-            <li>Sur <code>main</code>, le second job publie le site sur <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow" target="_blank">GitHub Pages</a></li>
-          </ul>
-          <div class="encadre neutre" style="margin-top: 8px;">Dans le dépôt : <strong>Settings → Pages → Source : GitHub Actions</strong>.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>

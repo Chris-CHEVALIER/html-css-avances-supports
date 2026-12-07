@@ -27,7 +27,7 @@
       Chris CHEVALIER · <a href="mailto:chevalier@chris-freelance.com" style="color: inherit;">chevalier@chris-freelance.com</a>
     </div>
     <aside class="notes">
-      Objectif : construire les composants interactifs du framework (modale, infobulle, onglets, composant réutilisable) avec le moins de JavaScript possible, puis vérifier que la page reste rapide.
+      Objectif : construire les composants interactifs du framework (modale, infobulle, composant réutilisable) avec le moins de JavaScript possible, puis vérifier que la page reste rapide.
     </aside>
   </section>
 
@@ -47,8 +47,7 @@
         <tr><td>Accordéon, FAQ</td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/details" target="_blank"><code>&lt;details&gt;</code></a> et <code>&lt;summary&gt;</code>, attribut <code>name</code> pour n'en ouvrir qu'un</td><td><span class="baseline">Baseline 2024</span> pour <code>name</code></td></tr>
         <tr><td>Fenêtre modale</td><td><a href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog" target="_blank"><code>&lt;dialog&gt;</code></a> et <code>showModal()</code></td><td><span class="baseline">Baseline</span> depuis 2022</td></tr>
         <tr><td>Menu déroulant, infobulle</td><td><a href="https://developer.mozilla.org/fr/docs/Web/API/Popover_API" target="_blank">Popover API</a> : attributs <code>popover</code> et <code>popovertarget</code></td><td><span class="baseline">Baseline 2025</span></td></tr>
-        <tr><td>Placer un élément contre un autre</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning" target="_blank">Anchor positioning</a> en CSS</td><td><span class="baseline">Baseline 2026</span> pour l'essentiel</td></tr>
-        <tr><td>Animer un changement d'état</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" target="_blank">View Transitions</a>, <a href="https://developer.mozilla.org/fr/docs/Web/CSS/@starting-style" target="_blank"><code>@starting-style</code></a></td><td><span class="baseline">Baseline 2025</span> dans une page, 2024 pour <code>@starting-style</code></td></tr>
+        <tr><td>Animer une ouverture et une fermeture</td><td><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@starting-style" target="_blank"><code>@starting-style</code></a> et <code>transition-behavior</code></td><td><span class="baseline">Baseline 2024</span></td></tr>
       </table>
       <div class="encadre" style="margin-top: 22px;">
         Un élément natif apporte gratuitement le clavier, le focus et l'annonce au lecteur d'écran. Votre JavaScript ne fait plus que le relier au reste de la page. <span class="petit muet"><a href="https://web.dev/baseline?hl=fr" target="_blank">Baseline</a> : fonctionnalité prise en charge par Chrome, Edge, Firefox et Safari.</span>
@@ -297,183 +296,8 @@ dialog[open]::backdrop {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Ancrer l'infobulle à son bouton</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/tooltip/css/style.css" data-titre="tooltip/css/style.css"><code class="language-css" data-line-numbers="">main {
-  padding-block-start: 6rem;
-}
 
-.hint-trigger {
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  border: 2px solid currentcolor;
-  border-radius: 50%;
-  font: inherit;
-  font-weight: 700;
-  background: none;
-  cursor: pointer;
-}
 
-/* Sans anchor positioning : popover centré (style par défaut) */
-.hint {
-  max-inline-size: 18rem;
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: var(--radius);
-  color: white;
-  background: var(--color-ink);
-}
-
-/* Avec anchor positioning : l'infobulle suit son bouton */
-@supports (anchor-name: --a) {
-  .hint-trigger {
-    anchor-name: --night-hint;
-  }
-
-  .hint {
-    position-anchor: --night-hint;
-    position-area: block-start;
-    position-try-fallbacks: flip-block;
-    inset: auto;
-    margin: 0.5rem;
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/anchor-name" target="_blank"><code>anchor-name</code></a> nomme l'ancre. <code>position-anchor</code> s'y accroche</li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/position-area" target="_blank"><code>position-area</code></a> : la zone autour de l'ancre (ici au-dessus)</li>
-            <li><code>position-try-fallbacks: flip-block</code> : pas de place en haut ? L'infobulle passe dessous</li>
-            <li><code>inset: auto</code> annule le centrage par défaut des popovers</li>
-            <li>Chrome et Edge 125, Safari 26, Firefox 147 : <span class="baseline">Baseline 2026</span>. <code>@supports</code> garde un popover centré dans les navigateurs plus anciens</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/tooltip/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>View Transitions : animer un changement</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/gallery/js/gallery.js" data-titre="gallery/js/gallery.js"><code class="language-javascript" data-line-numbers="">const stage = document.querySelector(".stage img");
-const caption = document.querySelector(".stage figcaption");
-const thumbs = document.querySelector(".thumbs");
-
-async function show(button) {
-  const thumb = button.querySelector("img");
-  stage.src = `https://picsum.photos/id/${button.dataset.id}/960/540`;
-  stage.alt = thumb.alt;
-  caption.textContent = button.dataset.caption;
-  thumbs
-    .querySelector("[aria-current]")
-    .removeAttribute("aria-current");
-  button.setAttribute("aria-current", "true");
-  // Attendre l'image : la capture « après » la montre chargée
-  await stage.decode().catch(() =&gt; {});
-}
-
-// Délégation : un seul écouteur pour toutes les miniatures
-thumbs.addEventListener("click", (event) =&gt; {
-  const button = event.target.closest("button");
-  if (!button) return;
-  // Repli : sans l'API, on change l'image sans animation
-  if (!document.startViewTransition) {
-    show(button);
-    return;
-  }
-  document.startViewTransition(() =&gt; show(button));
-});</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/API/Document/startViewTransition" target="_blank"><code>startViewTransition()</code></a> photographie la page, applique la modification puis anime de l'ancien état vers le nouveau</li>
-            <li>La fonction peut être <code>async</code> : ici on attend que la nouvelle image soit décodée</li>
-            <li><strong>Amélioration progressive</strong> : sans l'API, la galerie fonctionne sans animation</li>
-            <li><code>aria-current</code> signale la miniature active, au lecteur d'écran comme au CSS</li>
-          </ul>
-          <span class="baseline">Baseline 2025</span><br>
-          <a class="ouvrir" href="../demos/cours5/gallery/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>View Transitions : le CSS</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/gallery/css/style.css" data-titre="gallery/css/style.css"><code class="language-css" data-line-numbers="">/* Transition entre deux pages du même site (les deux l'activent) */
-@view-transition {
-  navigation: auto;
-}
-
-.stage {
-  margin: 0 0 1rem;
-}
-
-.stage img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: var(--radius);
-  view-transition-name: stage; /* animée à part du reste */
-}
-
-::view-transition-old(stage),
-::view-transition-new(stage) {
-  animation-duration: 0.4s;
-}
-
-.thumbs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.thumbs button {
-  padding: 0;
-  border: 3px solid transparent;
-  border-radius: var(--radius);
-  background: none;
-  cursor: pointer;
-}
-
-.thumbs button[aria-current="true"] {
-  border-color: var(--color-primary);
-}
-
-.thumbs img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: calc(var(--radius) - 3px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/view-transition-name" target="_blank"><code>view-transition-name</code></a> isole un élément : il est animé à part, d'une position à l'autre</li>
-            <li><code>::view-transition-old()</code> et <code>::view-transition-new()</code> : les deux captures, stylables comme des pseudo-éléments</li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition" target="_blank"><code>@view-transition</code></a> anime aussi la navigation entre deux pages du même site, sans JavaScript. Chrome et Safari 18.2 : <span class="baseline partiel">pas encore Firefox</span></li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/gallery/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -538,163 +362,7 @@ document.addEventListener("click", (event) =&gt; {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Des onglets accessibles : le HTML</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/program/index.html" data-titre="program/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8" /&gt;
-    &lt;meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    /&gt;
-    &lt;title&gt;Programme – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/base.css" /&gt;
-    &lt;link rel="stylesheet" href="css/style.css" /&gt;
-    &lt;script src="js/tabs.js" defer&gt;&lt;/script&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main&gt;
-      &lt;h1&gt;Programme&lt;/h1&gt;
-      &lt;div role="tablist" aria-label="Jours du festival"&gt;
-        &lt;button
-          id="tab-fri"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-fri"
-        &gt;
-          Vendredi
-        &lt;/button&gt;
-        &lt;button
-          id="tab-sat"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-sat"
-          tabindex="-1"
-        &gt;
-          Samedi
-        &lt;/button&gt;
-        &lt;button
-          id="tab-sun"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-sun"
-          tabindex="-1"
-        &gt;
-          Dimanche
-        &lt;/button&gt;
-      &lt;/div&gt;
-      &lt;div
-        id="panel-fri"
-        role="tabpanel"
-        aria-labelledby="tab-fri"
-        tabindex="0"
-      &gt;
-        &lt;ul&gt;
-          &lt;li&gt;19 h · Les Ondes Courtes&lt;/li&gt;
-          &lt;li&gt;21 h · Nadia Ferrant&lt;/li&gt;
-          &lt;li&gt;23 h · Kilomètre Zéro&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/div&gt;
-      &lt;div
-        id="panel-sat"
-        role="tabpanel"
-        aria-labelledby="tab-sat"
-        tabindex="0"
-        hidden
-      &gt;
-        &lt;ul&gt;
-          &lt;li&gt;18 h · Fanfare Bric-à-Brac&lt;/li&gt;
-          &lt;li&gt;20 h 30 · Solène et les Cordes&lt;/li&gt;
-          &lt;li&gt;23 h · DJ Marée Basse&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/div&gt;
-      &lt;div
-        id="panel-sun"
-        role="tabpanel"
-        aria-labelledby="tab-sun"
-        tabindex="0"
-        hidden
-      &gt;
-        &lt;ul&gt;
-          &lt;li&gt;15 h · Chorale du Canal&lt;/li&gt;
-          &lt;li&gt;17 h · Trio Lune Rousse&lt;/li&gt;
-          &lt;li&gt;19 h · Clôture : Les Ondes Courtes&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/div&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul class="dense">
-            <li>Pas d'élément natif pour des onglets. On suit le motif <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank">Tabs</a> de l'APG <span class="petit muet">(ARIA Authoring Practices Guide, recettes d'accessibilité du W3C)</span></li>
-            <li>Rôles <code>tablist</code>, <code>tab</code> et <code>tabpanel</code>, reliés par <code>aria-controls</code> et <code>aria-labelledby</code></li>
-            <li><code>aria-selected</code> indique l'onglet actif</li>
-            <li><code>tabindex="-1"</code> : un seul onglet dans l'ordre de tabulation</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/program/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Des onglets accessibles : le clavier</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/program/js/tabs.js" data-titre="program/js/tabs.js"><code class="language-javascript" data-line-numbers="">// Motif « Tabs » de l'APG du W3C : un seul onglet dans l'ordre
-// de tabulation, les flèches passent d'un onglet à l'autre
-const tablist = document.querySelector('[role="tablist"]');
-const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-
-function select(tab) {
-  for (const other of tabs) {
-    const selected = other === tab;
-    other.setAttribute("aria-selected", String(selected));
-    other.tabIndex = selected ? 0 : -1;
-    const panelId = other.getAttribute("aria-controls");
-    document.getElementById(panelId).hidden = !selected;
-  }
-  tab.focus();
-}
-
-tablist.addEventListener("click", (event) =&gt; {
-  const tab = event.target.closest('[role="tab"]');
-  if (tab) select(tab);
-});
-
-tablist.addEventListener("keydown", (event) =&gt; {
-  const index = tabs.indexOf(document.activeElement);
-  const targets = {
-    ArrowRight: index + 1,
-    ArrowLeft: index - 1,
-    Home: 0,
-    End: tabs.length - 1,
-  };
-  if (!(event.key in targets)) return;
-  event.preventDefault();
-  // at() accepte -1 (dernier) ; le modulo revient au premier
-  select(tabs.at(targets[event.key] % tabs.length));
-});</code></pre>
-        <div>
-          <ul class="dense">
-            <li><kbd>Tab</kbd> entre dans la liste puis passe au panneau. Les <strong>flèches</strong> changent d'onglet, <kbd>Début</kbd> et <kbd>Fin</kbd> vont aux extrémités</li>
-            <li>Technique du <em>roving tabindex</em> : l'onglet actif a <code>tabIndex = 0</code>, les autres <code>-1</code></li>
-            <li><code>tab.focus()</code> : le focus suit la sélection. Ne jamais le perdre</li>
-            <li>Testez-le au clavier puis avec <a href="https://support.apple.com/fr-fr/guide/voiceover/welcome/mac" target="_blank">VoiceOver</a> ou <a href="https://www.nvaccess.org/download/" target="_blank">NVDA</a></li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/program/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -865,45 +533,6 @@ customElements.define("cp-countdown", CpCountdown);</code></pre>
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Thématiser le composant depuis la page</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/component/css/style.css" data-titre="component/css/style.css"><code class="language-css" data-line-numbers="">main {
-  display: grid;
-  gap: 1.5rem;
-  justify-items: start;
-}
-
-/* Avant la définition du composant : rien ne clignote */
-cp-countdown:not(:defined) {
-  visibility: hidden;
-}
-
-/* ::part cible les éléments exposés par le composant */
-cp-countdown::part(label) {
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-}
-
-/* Les custom properties traversent le Shadow DOM : un thème */
-.countdown--light {
-  --cp-surface: oklch(93% 0.05 185deg);
-  --cp-on-surface: var(--color-ink);
-  --cp-radius: 999px;
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:defined" target="_blank"><code>:defined</code></a> : vrai une fois le composant enregistré. On évite l'affichage du contenu brut</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/::part" target="_blank"><code>::part(label)</code></a> stylise l'élément exposé. Rien d'autre n'est atteignable</li>
-            <li>Changer <code>--cp-surface</code> sur une classe suffit à créer une variante. C'est ainsi que les design tokens de votre framework entreront dans vos composants</li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/component/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -923,7 +552,7 @@ cp-countdown::part(label) {
           <ul class="dense">
             <li>Sans <code>attachShadow()</code> : le JS ajoute le comportement, vos classes CSS s'appliquent</li>
             <li>Le HTML reste lisible sans JS (amélioration progressive), indexable et stylable par vos tokens</li>
-            <li><strong>Pour votre framework</strong>, c'est souvent le bon choix : <code>&lt;cp-tabs&gt;</code> qui entoure des onglets en HTML ordinaire</li>
+            <li><strong>Pour votre framework</strong>, c'est souvent le bon choix : un composant qui enrichit un menu ou un accordéon écrit en HTML ordinaire</li>
           </ul>
         </div>
       </div>
@@ -1060,76 +689,6 @@ cp-countdown::part(label) {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Polices et rendu différé en CSS</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours5/performance/css/style.css" data-titre="performance/css/style.css"><code class="language-css" data-line-numbers="">/* La police web ; swap : le texte s'affiche tout de suite */
-@font-face {
-  font-family: Outfit;
-  src: url("../../../../assets/fonts/outfit-latin.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-/* Police de repli ajustée à Outfit : pas de saut au swap (CLS) */
-@font-face {
-  font-family: "Outfit fallback";
-  src: local("Arial");
-  size-adjust: 102%;
-  ascent-override: 98%;
-  descent-override: 26%;
-}
-
-body {
-  max-inline-size: 60rem;
-  margin: 0 auto;
-  font-family: Outfit, "Outfit fallback", sans-serif;
-}
-
-/* width et height du HTML donnent le ratio : la place est
-   réservée avant le chargement de l'image */
-img {
-  display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-}
-
-.hero h1 {
-  margin: 1rem;
-  font-size: clamp(2rem, 6vw, 4rem);
-}
-
-main {
-  padding: 1rem;
-}
-
-.lineup {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-/* Hors de l'écran : rendu différé, place estimée à 30rem */
-.archives {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 30rem;
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@font-face/font-display" target="_blank"><code>font-display: swap</code></a> : le texte s'affiche tout de suite dans la police de repli</li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust" target="_blank"><code>size-adjust</code></a> et les <code>*-override</code> calent Arial sur les dimensions d'Outfit : le texte ne bouge plus quand la vraie police arrive. Valeurs calculées avec un outil comme <a href="https://github.com/unjs/fontaine" target="_blank">Fontaine</a></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/content-visibility" target="_blank"><code>content-visibility: auto</code></a> : une section hors de l'écran n'est mise en page qu'à l'approche <span class="baseline">Baseline 2025</span></li>
-          </ul>
-          <a class="ouvrir" href="../demos/cours5/performance/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -1162,7 +721,7 @@ main {
     <div class="corps">
       <ul>
         <li><strong>HTML, puis CSS, puis JavaScript</strong> : <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> et la Popover API couvrent la plupart des composants, avec le clavier et l'accessibilité compris</li>
-        <li><strong>Amélioration progressive</strong> : anchor positioning et View Transitions embellissent, <code>@supports</code> et un test de l'API assurent le repli</li>
+        <li><strong>Amélioration progressive</strong> : l'animation d'ouverture embellit la modale, un navigateur plus ancien l'ouvre sans animation</li>
         <li><strong>JS natif</strong> : délégation d'événements et état porté par les attributs ARIA, que le CSS réutilise</li>
         <li><strong>Web Components</strong> : réutilisables partout. Shadow DOM pour un widget isolé, Light DOM pour enrichir le HTML de votre framework</li>
         <li><strong>Performance</strong> : dimensions des images, police de repli ajustée, image LCP prioritaire. Mesurez avec Lighthouse</li>

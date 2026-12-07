@@ -52,7 +52,6 @@
             <li><strong>Attribut <code>style</code></strong> dans le HTML</li>
             <li><strong>Couches</strong> (<code>@layer</code>)</li>
             <li><strong>Spécificité</strong> du sélecteur</li>
-            <li><strong>Proximité de portée</strong> (<code>@scope</code>)</li>
             <li><strong>Ordre d'apparition</strong> : la dernière déclaration gagne</li>
           </ol>
         </div>
@@ -363,90 +362,6 @@ main {
     </aside>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les portées avec <code>@scope</code> <span class="baseline recent">Baseline 2026</span></h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/scope/css/style.css" data-titre="scope/css/style.css"><code class="language-css" data-line-numbers="">body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-}
-
-.container {
-  display: grid;
-  gap: 2rem;
-  max-width: 40rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-/* Portée en « donut » : de .card jusqu'à .card__content,
-   sans entrer dans le contenu fourni par l'artiste */
-@scope (.card) to (.card__content) {
-  :scope {
-    overflow: hidden;
-    border: 2px solid #d9dcea;
-    border-radius: 1rem;
-  }
-
-  /* Touche l'image de la carte, pas le portrait de la bio */
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  h2 {
-    margin: 1rem 1rem 0;
-  }
-}
-
-.card__content {
-  padding: 0 1rem 1rem;
-}
-
-/* Proximité : le thème le plus proche du lien gagne,
-   quel que soit l'ordre des règles */
-@scope (.theme-light) {
-  :scope {
-    padding: 1rem;
-    color: #1b1e3c;
-    background: #fff;
-  }
-
-  a {
-    color: #0b7a70;
-  }
-}
-
-@scope (.theme-dark) {
-  :scope {
-    padding: 1rem;
-    color: #fff;
-    background: #1b1e3c;
-  }
-
-  a {
-    color: #7fe3d8;
-  }
-}</code></pre>
-        <div>
-          <ul>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@scope" target="_blank"><code>@scope (.card)</code></a> limite les règles aux descendants de <code>.card</code>, sans alourdir les sélecteurs</li>
-            <li><code>to (.card__content)</code> fixe une limite basse : le contenu de l'artiste n'est pas touché (portée en « donut »)</li>
-            <li>À spécificité égale, la <strong>racine la plus proche</strong> gagne : les thèmes imbriqués fonctionnent</li>
-            <li>Disponible partout seulement depuis mars 2026 (Safari 26.4) : prévoir un repli pour les navigateurs anciens</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours2/scope/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -582,7 +497,7 @@ button {
         <ul>
           <li>La cascade compare d'abord l'origine, puis les couches, puis seulement la spécificité</li>
           <li><code>@layer</code> range les styles du plus générique au plus spécifique. Plus besoin de gonfler un sélecteur</li>
-          <li><code>:where()</code> pour les styles par défaut, <code>@scope</code> pour les composants</li>
+          <li><code>:where()</code> ramène la spécificité à zéro : idéal pour les styles par défaut</li>
         </ul>
         <ul>
           <li><code>:has()</code> et <code>:user-invalid</code> remplacent beaucoup de JavaScript</li>
