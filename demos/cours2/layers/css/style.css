@@ -1,5 +1,6 @@
-/* 1. L'ordre des couches, déclaré une seule fois en tête :
-   en cas de conflit, la dernière couche gagne */
+/* 1. L'ordre des couches, déclaré une seule fois en tête.
+   Si deux couches donnent une valeur à la même propriété
+   d'un même élément, la dernière couche gagne */
 @layer reset, vendor, base, components, utilities;
 
 /* 2. La bibliothèque tierce est rangée dans sa couche */
@@ -9,6 +10,7 @@
   *,
   *::before,
   *::after {
+    /* width et height incluent le padding et la bordure */
     box-sizing: border-box;
   }
 

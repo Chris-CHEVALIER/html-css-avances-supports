@@ -30,7 +30,8 @@ body {
     border-block-end: 1px solid #d9dcea;
   }
 
-  /* Une tête d'affiche sur deux, comptée parmi elles seules */
+  /* Une tête d'affiche sur deux : seuls les .is-headliner
+     sont comptés, les autres concerts sont sautés */
   li:nth-child(2n of .is-headliner) {
     background: #e2f7f4;
   }
@@ -91,7 +92,9 @@ button {
   background: #2ec4b6;
 }
 
-/* Le bouton signale un formulaire incomplet */
+/* :invalid : un champ qui ne respecte pas ses contraintes
+   HTML (required, type="email"), même avant toute saisie.
+   Le bouton signale ainsi un formulaire incomplet */
 .newsletter:has(:invalid) button {
   opacity: 0.7;
 }

@@ -46,12 +46,7 @@ main {
   text-underline-offset: 0.3em;
 }
 
-/* (0,2,1) : :is() prend son argument le plus fort (.menu) */
-:is(.menu, .site-footer) a:hover {
-  text-decoration: underline;
-}
-
-/* (0,1,0) : gagne désormais contre :where(.menu) a */
+/* (0,1,0) : bat :where(.menu) a, qui ne pèse plus que (0,0,1) */
 .button {
   padding: 0.4em 1em;
   border-radius: 999px;

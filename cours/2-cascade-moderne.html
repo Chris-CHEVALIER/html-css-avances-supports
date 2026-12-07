@@ -41,21 +41,29 @@
 
   <!-- ================================================================== -->
   <section>
-    <h2>La cascade et la spécificité</h2>
+    <h2>L'ordre de la cascade</h2>
+    <div class="corps">
+      <p>Quand plusieurs déclarations CSS (une propriété et sa valeur, comme <code>color: red</code>) visent la même propriété d'un même élément, le navigateur compare ces critères <strong>dans l'ordre</strong>, jusqu'au premier qui les départage.</p>
+      <ol class="cascade">
+        <li><strong>Origine et importance</strong> : les styles du site battent ceux de l'utilisateur, qui battent ceux du navigateur. Pour les déclarations <code>!important</code>, cet ordre s'inverse : un <code>!important</code> de l'utilisateur bat celui du site</li>
+        <li><strong>Attribut <code>style</code></strong> dans le HTML</li>
+        <li><strong>Couches</strong> (<code>@layer</code>) : des groupes de règles nommés, rangés dans un ordre de priorité</li>
+        <li><strong>Spécificité</strong> du sélecteur</li>
+        <li><strong>Ordre d'apparition</strong> : la dernière déclaration gagne</li>
+      </ol>
+      <div class="encadre" style="margin-top: 8px;">
+        Les couches passent avant la spécificité : inutile d'allonger un sélecteur (<code>.menu a.button</code>) pour qu'il gagne.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>La spécificité</h2>
     <div class="corps">
       <div class="colonnes">
         <div>
-          <p>Quand plusieurs déclarations visent la même propriété, le navigateur compare ces critères <strong>dans l'ordre</strong>. Le premier qui les départage décide.</p>
-          <ol class="cascade dense">
-            <li><strong>Origine et importance</strong> : navigateur, utilisateur, auteur, puis les <code>!important</code> en sens inverse</li>
-            <li><strong>Attribut <code>style</code></strong> dans le HTML</li>
-            <li><strong>Couches</strong> (<code>@layer</code>)</li>
-            <li><strong>Spécificité</strong> du sélecteur</li>
-            <li><strong>Ordre d'apparition</strong> : la dernière déclaration gagne</li>
-          </ol>
-        </div>
-        <div>
-          <table class="serre">
+          <table>
             <tr><th>Sélecteur</th><th class="num">(id, classe, élément)</th></tr>
             <tr><td><code>a</code></td><td class="num">(0, 0, 1)</td></tr>
             <tr><td><code>.menu a</code></td><td class="num">(0, 1, 1)</td></tr>
@@ -64,11 +72,54 @@
             <tr><td><code>:is(#nav, .menu) a</code></td><td class="num">(1, 0, 1)</td></tr>
             <tr><td><code>:where(#nav, .menu) a</code></td><td class="num">(0, 0, 1)</td></tr>
           </table>
-          <ul class="dense" style="margin-top: 10px;">
-            <li>On compare colonne par colonne : un seul id bat cent classes</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:is" target="_blank"><code>:is()</code></a> prend la spécificité de son argument le plus fort, <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:where" target="_blank"><code>:where()</code></a> vaut toujours zéro</li>
-            <li>Les couches passent avant la spécificité : plus besoin de « gonfler » un sélecteur</li>
+        </div>
+        <ul>
+          <li>On compare colonne par colonne : un seul id bat cent classes</li>
+          <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:is" target="_blank"><code>:is()</code></a> et <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:where" target="_blank"><code>:where()</code></a> regroupent plusieurs sélecteurs : <code>:is(h1, h2) a</code> équivaut à <code>h1 a, h2 a</code></li>
+          <li><code>:is()</code> prend la spécificité de son argument le plus fort, <code>:where()</code> vaut toujours zéro</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>La page de la démo</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/specificity/index.html" data-titre="specificity/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Spécificité – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header class="site-header"&gt;
+      &lt;p class="logo"&gt;Contrepoint&lt;/p&gt;
+      &lt;nav class="menu" aria-label="Navigation principale"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="#program" aria-current="page"&gt;Programme&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#artists"&gt;Artistes&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#tickets" class="button"&gt;Billetterie&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;h1 id="program"&gt;Festival Contrepoint&lt;/h1&gt;
+      &lt;p&gt;Trois jours de musiques actuelles, du 3 au 5 juillet.&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Un en-tête avec un logo et un menu de trois liens</li>
+            <li>Le lien « Programme » porte <code>aria-current="page"</code> : c'est la page courante</li>
+            <li>Le lien « Billetterie » porte la classe <code>button</code></li>
+            <li>Ce HTML ne change plus : seule la feuille de styles évolue</li>
           </ul>
+          <a class="lien-demo" href="../demos/cours2/specificity/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -151,7 +202,7 @@ main {
     <h2>La correction avec <code>:where()</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/specificity/css/style.css" data-titre="specificity/css/style.css"><code class="language-css" data-line-numbers="1,37-38,43-44,49-52,54">/* APRÈS : :where() rend les styles du menu faciles à surcharger */
+        <pre class="mini" data-fichier="web/demos/cours2/specificity/css/style.css" data-titre="specificity/css/style.css"><code class="language-css" data-line-numbers="1,37-38,43-44,49">/* APRÈS : :where() rend les styles du menu faciles à surcharger */
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -199,12 +250,7 @@ main {
   text-underline-offset: 0.3em;
 }
 
-/* (0,2,1) : :is() prend son argument le plus fort (.menu) */
-:is(.menu, .site-footer) a:hover {
-  text-decoration: underline;
-}
-
-/* (0,1,0) : gagne désormais contre :where(.menu) a */
+/* (0,1,0) : bat :where(.menu) a, qui ne pèse plus que (0,0,1) */
 .button {
   padding: 0.4em 1em;
   border-radius: 999px;
@@ -215,7 +261,7 @@ main {
         <div>
           <ul>
             <li>Les styles du menu tombent à (0,0,1) : n'importe quelle classe les surcharge</li>
-            <li><code>:is(.menu, .site-footer)</code> factorise deux listes de sélecteurs</li>
+            <li><code>.button</code> (0,1,0) bat <code>:where(.menu) a</code> (0,0,1) : on compare d'abord la colonne des classes, où 1 bat 0</li>
             <li>Rien n'a changé dans le HTML</li>
           </ul>
           <a class="lien-demo" href="../demos/cours2/specificity/" target="_blank">Ouvrir la démo</a>
@@ -249,9 +295,10 @@ main {
           Pour les déclarations importantes, l'ordre s'inverse : <strong>la première couche gagne</strong>. Une règle d'accessibilité placée dans <code>reset</code> devient intouchable.
         </div>
       </div>
-      <ul style="margin-top: 26px;">
+      <ul style="margin-top: 14px;">
         <li>Une bibliothèque tierce s'importe dans sa couche : <code>@import url("vendor.css") layer(vendor);</code></li>
-        <li>On retrouve l'architecture <a href="https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/" target="_blank">ITCSS</a> (du plus générique au plus spécifique), garantie par le navigateur au lieu de la discipline de l'équipe</li>
+        <li>On retrouve l'architecture <a href="https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/" target="_blank">ITCSS</a> (<em>Inverted Triangle CSS</em> : du plus générique au plus spécifique), garantie par le navigateur</li>
+        <li><a href="https://web.dev/baseline" target="_blank">Baseline</a> 2022 : utilisable dans tous les navigateurs principaux (Chrome, Edge, Firefox, Safari) depuis 2022</li>
       </ul>
     </div>
     <aside class="notes">
@@ -264,8 +311,9 @@ main {
     <h2>Ranger chaque style dans sa couche</h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours2/layers/css/style.css" data-titre="layers/css/style.css"><code class="language-css" data-line-numbers="">/* 1. L'ordre des couches, déclaré une seule fois en tête :
-   en cas de conflit, la dernière couche gagne */
+        <pre class="mini" data-fichier="web/demos/cours2/layers/css/style.css" data-titre="layers/css/style.css"><code class="language-css" data-line-numbers="">/* 1. L'ordre des couches, déclaré une seule fois en tête.
+   Si deux couches donnent une valeur à la même propriété
+   d'un même élément, la dernière couche gagne */
 @layer reset, vendor, base, components, utilities;
 
 /* 2. La bibliothèque tierce est rangée dans sa couche */
@@ -275,6 +323,7 @@ main {
   *,
   *::before,
   *::after {
+    /* width et height incluent le padding et la bordure */
     box-sizing: border-box;
   }
 
@@ -371,6 +420,71 @@ main {
 
   <!-- ================================================================== -->
   <section>
+    <h2>Le programme et la newsletter</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours2/selectors/index.html" data-titre="selectors/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Sélecteurs avancés – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="container"&gt;
+      &lt;h1&gt;Programme du samedi&lt;/h1&gt;
+      &lt;ul class="lineup"&gt;
+        &lt;li class="is-headliner"&gt;Les Ondes&lt;/li&gt;
+        &lt;li&gt;Kiss Kiss Orchestra&lt;/li&gt;
+        &lt;li class="is-headliner"&gt;Nova Lune&lt;/li&gt;
+        &lt;li class="is-cancelled"&gt;Duo Brume (annulé)&lt;/li&gt;
+        &lt;li class="is-headliner"&gt;Malo Rive&lt;/li&gt;
+        &lt;li&gt;DJ Pollen&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h2&gt;Newsletter&lt;/h2&gt;
+      &lt;form class="newsletter" action="#" method="post"&gt;
+        &lt;div class="field"&gt;
+          &lt;label for="email"&gt;Adresse e-mail&lt;/label&gt;
+          &lt;input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          &gt;
+          &lt;p class="field__error" id="email-error"&gt;
+            Saisissez une adresse e-mail valide.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="field field--check"&gt;
+          &lt;input id="consent" name="consent" type="checkbox" required&gt;
+          &lt;label for="consent"&gt;
+            J'accepte de recevoir la newsletter
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;button type="submit"&gt;S'inscrire&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Les têtes d'affiche portent la classe <code>is-headliner</code>, le concert annulé <code>is-cancelled</code></li>
+            <li><code>type="email"</code> et <code>required</code> donnent au champ des contraintes que le navigateur vérifie seul</li>
+            <li>Tant qu'elles ne sont pas respectées, le champ est <a href="https://developer.mozilla.org/fr/docs/Web/CSS/:invalid" target="_blank"><code>:invalid</code></a>, même vide à l'ouverture de la page</li>
+            <li><code>:user-invalid</code> attend en plus que l'utilisateur ait modifié le champ puis l'ait quitté</li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours2/selectors/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
     <h2><code>:has()</code>, <code>:user-invalid</code> et <code>:nth-child(… of S)</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
@@ -406,7 +520,8 @@ main {
     border-block-end: 1px solid #d9dcea;
   }
 
-  /* Une tête d'affiche sur deux, comptée parmi elles seules */
+  /* Une tête d'affiche sur deux : seuls les .is-headliner
+     sont comptés, les autres concerts sont sautés */
   li:nth-child(2n of .is-headliner) {
     background: #e2f7f4;
   }
@@ -467,17 +582,19 @@ button {
   background: #2ec4b6;
 }
 
-/* Le bouton signale un formulaire incomplet */
+/* :invalid : un champ qui ne respecte pas ses contraintes
+   HTML (required, type="email"), même avant toute saisie.
+   Le bouton signale ainsi un formulaire incomplet */
 .newsletter:has(:invalid) button {
   opacity: 0.7;
 }</code></pre>
         <div>
           <ul>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:has" target="_blank"><code>:has()</code></a> sélectionne un parent selon ses enfants <span class="baseline">2023</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:user-invalid" target="_blank"><code>:user-invalid</code></a> attend une saisie de l'utilisateur <span class="baseline">2023</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:nth-child" target="_blank"><code>:nth-child(2n of .is-headliner)</code></a> compte parmi les seules têtes d'affiche <span class="baseline">2023</span></li>
-            <li><code>:not()</code> accepte une liste de sélecteurs</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:focus-visible" target="_blank"><code>:focus-visible</code></a> : un contour au clavier, jamais un <code>outline: none</code> sans remplacement</li>
+            <li><code>:not()</code> accepte une liste de sélecteurs</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:nth-child" target="_blank"><code>:nth-child(2n of .is-headliner)</code></a> colore une tête d'affiche sur deux, sans compter les autres concerts <span class="baseline">Baseline 2023</span></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:user-invalid" target="_blank"><code>:user-invalid</code></a> : comme <code>:invalid</code>, mais seulement après une saisie <span class="baseline">Baseline 2023</span></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/:has" target="_blank"><code>:has()</code></a> sélectionne un parent selon ses enfants <span class="baseline">Baseline 2023</span></li>
           </ul>
           <a class="lien-demo" href="../demos/cours2/selectors/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -495,7 +612,7 @@ button {
       <div class="colonnes">
         <ul>
           <li>La cascade compare d'abord l'origine, puis les couches, puis seulement la spécificité</li>
-          <li><code>@layer</code> range les styles du plus générique au plus spécifique. Plus besoin de gonfler un sélecteur</li>
+          <li><code>@layer</code> range les styles du plus générique au plus spécifique. Inutile d'allonger un sélecteur ou d'ajouter <code>!important</code> pour qu'il gagne</li>
           <li><code>:where()</code> ramène la spécificité à zéro : idéal pour les styles par défaut</li>
         </ul>
         <ul>
