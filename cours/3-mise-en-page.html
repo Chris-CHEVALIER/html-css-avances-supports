@@ -29,7 +29,7 @@
       Chris CHEVALIER
     </div>
     <aside class="notes">
-      Mercredi vers 8h40, après le cours 2 (créneaux S4 et début de S5). Environ 1h de théorie et deux mini-exercices dans les DevTools.
+      Mercredi vers 10h10, après le cours 2 (créneau S5, la journée commence à 9h45). Environ 1h de théorie et un mini-exercice dans les DevTools.
     </aside>
   </section>
 
@@ -127,112 +127,6 @@
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Trois usages de Flexbox</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/flex/css/style.css" data-titre="flex/css/style.css"><code class="language-css" data-line-numbers="">body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-}
-
-a {
-  color: inherit;
-}
-
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  align-items: center;
-  padding: 1rem 2rem;
-  color: #fff;
-  background: #1b1e3c;
-}
-
-.logo {
-  font-weight: 800;
-  text-decoration: none;
-}
-
-/* La marge automatique pousse le bouton tout à droite */
-.button {
-  margin-inline-start: auto;
-  padding: 0.4em 1em;
-  border-radius: 999px;
-  font-weight: 700;
-  color: #1b1e3c;
-  text-decoration: none;
-  background: #2ec4b6;
-}
-
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.container {
-  max-width: 48rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-/* Des étiquettes qui passent à la ligne, espacées par gap */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.tags li {
-  padding: 0.2em 0.8em;
-  border-radius: 999px;
-  background: #e2f7f4;
-}
-
-/* L'image garde sa taille, le texte prend la place restante
-   et passe dessous quand il dispose de moins de 15rem */
-.media {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-
-.media img {
-  flex: 0 0 10rem;
-  max-width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-}
-
-.media p {
-  flex: 1 1 15rem;
-  margin: 0;
-}</code></pre>
-        <div>
-          <ul>
-            <li>L'en-tête passe à la ligne sur un écran étroit au lieu de déborder</li>
-            <li><code>flex: 0 0 10rem</code> fige l'image, <code>flex: 1 1 15rem</code> laisse le texte s'étirer puis passer dessous</li>
-            <li>Aucune media query dans tout le fichier</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours3/flex/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      Redimensionner la fenêtre devant les étudiants. Montrer l'inspecteur Flexbox de Chrome (badge « flex » dans l'onglet Éléments).
-    </aside>
-  </section>
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -266,171 +160,8 @@ a {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>La page d'infos pratiques</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/layout/index.html" data-titre="layout/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Grid et zones nommées – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body class="page"&gt;
-    &lt;header class="page__header"&gt;Contrepoint · Infos pratiques&lt;/header&gt;
-    &lt;main class="page__main"&gt;
-      &lt;h1&gt;Venir au festival&lt;/h1&gt;
-      &lt;p&gt;
-        Le site ouvre à 16h. Les navettes partent de la gare toutes
-        les vingt minutes.
-      &lt;/p&gt;
-      &lt;figure class="full-bleed"&gt;
-        &lt;img
-          src="https://picsum.photos/id/1015/1600/500"
-          alt="La rivière qui borde le site du festival"
-          width="1600"
-          height="500"
-        &gt;
-      &lt;/figure&gt;
-      &lt;p&gt;
-        Le parking vélo se trouve à l'entrée nord. Le site est
-        accessible en fauteuil roulant.
-      &lt;/p&gt;
-    &lt;/main&gt;
-    &lt;aside class="page__aside"&gt;
-      &lt;h2&gt;En bref&lt;/h2&gt;
-      &lt;p&gt;3 au 5 juillet · Parc des Rives&lt;/p&gt;
-    &lt;/aside&gt;
-    &lt;footer class="page__footer"&gt;© Contrepoint, festival fictif&lt;/footer&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Les zones suivent l'ordre logique de lecture : en-tête, contenu, encart, pied</li>
-            <li>Le CSS seul les place à l'écran</li>
-            <li>Gardez l'ordre visuel proche de l'ordre du HTML : le clavier et le lecteur d'écran suivent le HTML (<a href="https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence" target="_blank">WCAG 1.3.2</a>)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Zones nommées et lignes nommées</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/layout/css/style.css" data-titre="layout/css/style.css"><code class="language-css" data-line-numbers="">body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-}
 
-/* Mobile d'abord : une colonne, zones empilées.
-   Chaque ligne du dessin est suivie de sa hauteur. */
-.page {
-  display: grid;
-  grid-template:
-    "header" auto
-    "main" 1fr
-    "aside" auto
-    "footer" auto;
-  min-height: 100vh;
-}
-
-.page__header {
-  grid-area: header;
-  padding: 1rem 2rem;
-  color: #fff;
-  background: #1b1e3c;
-}
-
-.page__aside {
-  grid-area: aside;
-  padding: 1rem 2rem;
-  background: #e2f7f4;
-}
-
-.page__footer {
-  grid-area: footer;
-  padding: 1rem 2rem;
-  background: #f2f3f9;
-}
-
-/* Sur grand écran, on redessine les zones sans toucher au HTML */
-@media (width &gt;= 60rem) {
-  .page {
-    grid-template:
-      "header header" auto
-      "main   aside" 1fr
-      "footer footer" auto
-      / 1fr 18rem;
-  }
-}
-
-/* Lignes nommées : une colonne de lecture centrée et
-   une zone pleine largeur, dans la même grille */
-.page__main {
-  display: grid;
-  grid-area: main;
-  align-content: start;
-  grid-template-columns:
-    [full-start] minmax(1rem, 1fr)
-    [content-start] minmax(0, 40rem)
-    [content-end] minmax(1rem, 1fr)
-    [full-end];
-}
-
-.page__main &gt; * {
-  grid-column: content;
-}
-
-.page__main &gt; .full-bleed {
-  grid-column: full;
-  margin: 0;
-}
-
-.full-bleed img {
-  display: block;
-  width: 100%;
-  height: auto;
-}</code></pre>
-        <div>
-          <ul>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-template" target="_blank"><code>grid-template</code></a> dessine les zones, la hauteur de chaque rangée puis, après <code>/</code>, les colonnes</li>
-            <li>Sur grand écran, on redessine les zones sans toucher au HTML</li>
-            <li>Les <strong>lignes nommées</strong> <code>[content-start]</code>… créent une colonne de lecture et une image pleine largeur dans la même grille</li>
-            <li><code>grid-column: content</code> vise les lignes <code>content-start</code> à <code>content-end</code></li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours3/layout/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Mini-exercice : inspecter une grille</h2>
-    <div class="corps">
-      <div class="exercice">
-        <h3>Dans la démo « infos pratiques »</h3>
-        <ol class="dense">
-          <li>Ouvrez les DevTools de Chrome, onglet <strong>Éléments</strong>, et cliquez sur le badge <code>grid</code> de <code>&lt;body&gt;</code>. Activez « Afficher les noms des zones »</li>
-          <li>Faites de même sur <code>&lt;main&gt;</code> et activez « Afficher les noms des lignes ». Repérez <code>full-start</code> et <code>content-start</code></li>
-          <li>Dans le panneau Styles, modifiez le <code>grid-template</code> du grand écran pour placer l'encart <strong>à gauche</strong> du contenu</li>
-          <li>Passez la fenêtre sous 60rem : où l'encart se place-t-il ? Pourquoi ?</li>
-        </ol>
-      </div>
-      <p class="petit muet" style="margin-top: 16px;">Documentation : <a href="https://developer.chrome.com/docs/devtools/css/grid" target="_blank">inspecter une grille dans Chrome</a>. Firefox propose un inspecteur équivalent.</p>
-    </div>
-    <aside class="notes">
-      Réponse : "aside main" sur la 2e ligne, colonnes inversées (18rem 1fr). Sous 60rem, la media query ne s'applique plus : l'encart repasse sous le contenu, ordre de la grille mobile.
-    </aside>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -797,133 +528,7 @@ a {
     </div>
   </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le bandeau d'accueil</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/fluid/index.html" data-titre="fluid/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Typographie fluide – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;header class="hero"&gt;
-      &lt;img
-        class="hero__image"
-        src="https://picsum.photos/id/1057/1600/900"
-        alt=""
-        width="1600"
-        height="900"
-      &gt;
-      &lt;div class="hero__content"&gt;
-        &lt;p class="hero__dates"&gt;3 – 5 juillet · Parc des Rives&lt;/p&gt;
-        &lt;h1&gt;Contrepoint, le festival qui fait vibrer la ville&lt;/h1&gt;
-        &lt;a class="hero__cta" href="#tickets"&gt;Prendre mon pass&lt;/a&gt;
-      &lt;/div&gt;
-    &lt;/header&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>L'image de fond est décorative : <code>alt=""</code> la fait ignorer par le lecteur d'écran</li>
-            <li>Le titre long met la typographie fluide à l'épreuve de 320 à 1600 px</li>
-            <li>L'image est dans le HTML, pas en <code>background-image</code> : elle garde ses dimensions et se charge comme une image de contenu</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================================================================== -->
-  <section>
-    <h2>Un bandeau fluide</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/fluid/css/style.css" data-titre="fluid/css/style.css"><code class="language-css" data-line-numbers="">/* Échelle fluide : minimum, valeur préférée, maximum.
-   La partie en rem garde le zoom du navigateur efficace. */
-:root {
-  --step-0: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
-  --step-3: clamp(2rem, 1.2rem + 4vw, 4.5rem);
-  --space-m: clamp(1rem, 0.6rem + 2vw, 2.5rem);
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: var(--step-0);
-  line-height: 1.5;
-}
-
-/* Un bandeau au ratio fixe, image en fond qui ne se
-   déforme jamais */
-.hero {
-  position: relative;
-  display: grid;
-  align-items: end;
-  aspect-ratio: 16 / 9;
-  max-block-size: 90vh;
-  color: #fff;
-}
-
-.hero__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Propriétés logiques : « inline » suit le sens de lecture,
-   « block » l'empilement. Elles s'adaptent à l'arabe ou
-   au japonais vertical sans rien réécrire. */
-.hero__content {
-  position: relative;
-  max-inline-size: 40rem;
-  padding-block: var(--space-m);
-  padding-inline: var(--space-m);
-  background: linear-gradient(to top, #1b1e3ccc, transparent);
-}
-
-.hero h1 {
-  margin-block: 0 var(--space-m);
-  font-size: var(--step-3);
-  line-height: 1.1;
-}
-
-.hero__dates {
-  margin-block: 0 0.5rem;
-  font-weight: 700;
-}
-
-.hero__cta {
-  display: inline-block;
-  padding-block: 0.6em;
-  padding-inline: 1.2em;
-  border-radius: 999px;
-  font-weight: 700;
-  color: #1b1e3c;
-  text-decoration: none;
-  background: #2ec4b6;
-}</code></pre>
-        <div>
-          <ul>
-            <li>Trois variables d'échelle, réutilisées partout</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/aspect-ratio" target="_blank"><code>aspect-ratio</code></a> réserve la place du bandeau avant le chargement de l'image <span class="baseline">2021</span></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/object-fit" target="_blank"><code>object-fit: cover</code></a> recadre l'image au lieu de la déformer</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Logical_properties_and_values" target="_blank">Propriétés logiques</a> : <code>inset</code>, <code>padding-inline</code>, <code>max-inline-size</code></li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours3/fluid/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-    <aside class="notes">
-      L'image décorative a un alt vide : le titre suffit. Zoomer à 200 % pour montrer que le texte grossit.
-    </aside>
-  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -1083,7 +688,7 @@ body {
       <table class="serre">
         <tr><th>Besoin</th><th>Outil</th></tr>
         <tr><td>Aligner des éléments sur une ligne, passer à la ligne</td><td>Flexbox, <code>flex-wrap</code>, <code>gap</code></td></tr>
-        <tr><td>Découper une page en zones</td><td>Grid, <code>grid-template</code> et zones nommées</td></tr>
+        <tr><td>Découper une page en zones</td><td>Grid et <code>grid-template-columns</code></td></tr>
         <tr><td>Une galerie qui remplit la largeur</td><td>Grid, <code>repeat(auto-fill, minmax())</code></td></tr>
         <tr><td>Aligner l'intérieur de cartes voisines</td><td><code>subgrid</code></td></tr>
         <tr><td>Un composant qui dépend de sa place</td><td>container query, unités <code>cqi</code></td></tr>
@@ -1101,7 +706,7 @@ body {
       <div class="colonnes">
         <ul>
           <li>Flexbox pour une dimension, Grid pour deux. Les deux se combinent</li>
-          <li>Les zones nommées rendent la mise en page lisible et facile à redessiner</li>
+          <li><code>repeat(auto-fill, minmax())</code> remplit la largeur sans media query</li>
           <li><code>subgrid</code> aligne le contenu de cartes voisines</li>
         </ul>
         <ul>
