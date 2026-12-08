@@ -1,37 +1,3 @@
-@layer reset, tokens, base, layout, components, utilities;
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-  * {
-    margin: 0;
-  }
-  img,
-  picture,
-  svg,
-  video {
-    display: block;
-    max-inline-size: 100%;
-  }
-  input,
-  button,
-  textarea,
-  select {
-    font: inherit;
-  }
-  /* stylelint-disable declaration-no-important */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  /* stylelint-enable declaration-no-important */
-}
 @layer tokens {
   :root {
     color-scheme: light dark;
@@ -85,62 +51,33 @@
     --radius-s: 0.25rem;
     --radius-m: 0.5rem;
     --radius-l: 1rem;
-    --font-family: "Outfit", system-ui, sans-serif;
   }
 }
 @layer base {
-  @font-face {
-    font-family: Outfit;
-    src: url("../assets/fonts/outfit-latin.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-  }
   body {
-    font-family: var(--font-family);
+    max-inline-size: 40rem;
+    margin: var(--space-xl) auto;
+    padding-inline: var(--space-m);
+    font-family: system-ui, sans-serif;
     font-size: var(--font-size-m);
     line-height: 1.6;
     color: var(--color-text);
     background: var(--color-surface);
   }
-  h1,
-  h2,
-  h3 {
-    line-height: 1.2;
-  }
   h1 {
     font-size: var(--font-size-xl);
+    line-height: 1.2;
   }
-  h2 {
-    font-size: var(--font-size-l);
-  }
-  a {
-    color: var(--color-primary);
-  }
-}
-@layer layout {
-  .container {
-    inline-size: min(100% - 2 * var(--space-m), 72rem);
-    margin-inline: auto;
-  }
-  .stack {
+  .actions {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-l);
+    flex-wrap: wrap;
+    gap: var(--space-s);
   }
 }
 @layer components {
   .button {
     --button-background: var(--color-primary);
     --button-text: var(--color-primary-contrast);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
     inline-size: 100%;
     min-block-size: 2.75rem;
     padding: var(--space-s) var(--space-l);
@@ -148,8 +85,8 @@
     border-radius: var(--radius-m);
     background: var(--button-background);
     color: var(--button-text);
+    font: inherit;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
   }
   .button:focus-visible {
@@ -174,38 +111,5 @@
   }
   .button--ghost:hover {
     --button-background: var(--color-surface-alt);
-  }
-}
-@layer components {
-  .card {
-    container-type: inline-size;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-l);
-    background: var(--color-surface-alt);
-    overflow: hidden;
-  }
-  .card__body {
-    display: grid;
-    gap: var(--space-s);
-    padding: var(--space-l);
-  }
-  .card__title {
-    font-size: var(--font-size-l);
-  }
-  @container (width > 32rem) {
-    .card__body {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-    }
-  }
-}
-@layer utilities {
-  .visually-hidden {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }

@@ -1,0 +1,6 @@
+// Point d'entrée, le seul fichier compilé. Les couches
+// suivent l'ordre des @use : tokens, base, components.
+// La dernière l'emporte, quelle que soit la spécificité.
+@use "layers/tokens";
+@use "layers/base";
+@use "components/button";

@@ -1,0 +1,25 @@
+// Les éléments HTML nus et la mise en page de la démo,
+// écrits avec les custom properties des tokens.
+@layer base {
+  body {
+    max-inline-size: 40rem;
+    margin: var(--space-xl) auto;
+    padding-inline: var(--space-m);
+    font-family: system-ui, sans-serif;
+    font-size: var(--font-size-m);
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  h1 {
+    font-size: var(--font-size-xl);
+    line-height: 1.2;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+}

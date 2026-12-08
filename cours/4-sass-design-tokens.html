@@ -53,6 +53,15 @@
     .reveal .vues { display: grid; gap: 28px; align-items: start; }
     .reveal pre.sortie code { max-height: 330px; }
     .reveal .corps pre.court code { max-height: 270px; }
+    .reveal .direct { margin: 12px 0 0; padding: 8px 14px; border-radius: 10px; background: var(--corail-clair); border-left: 5px solid var(--corail); font-size: 16px; line-height: 1.4; }
+    .reveal pre.minifie code { white-space: pre-wrap; word-break: break-all; max-height: 150px; }
+    .reveal .roue-bloc { display: grid; grid-template-columns: 210px 30px; gap: 14px 56px; align-items: center; justify-content: center; padding-top: 26px; }
+    .reveal .roue { position: relative; aspect-ratio: 1; border-radius: 50%; }
+    .reveal .barre-l { position: relative; height: 100%; border-radius: 8px; }
+    .reveal .roue-bloc .repere { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #1B1E3C; background: oklch(55% 0.17 265deg); }
+    .reveal .roue .angle { position: absolute; font: 13px var(--police-code); }
+    .reveal .legende-roue { grid-column: 1 / -1; margin: 6px 0 0; font-size: 14px; line-height: 1.35; }
+    .reveal kbd { padding: 1px 6px; border: 1px solid var(--bordure); border-radius: 4px; font: 14px var(--police-code); }
   </style>
 </head>
 <body data-pied="HTML &amp; CSS avancés · Cours 4 · Sass, design tokens et qualité">
@@ -82,7 +91,7 @@
       <div class="chaine">
         <div><strong>main.scss</strong><span>et ses partials</span></div>
         <div class="fleche-h">→</div>
-        <div class="outil"><strong>Compilateur Sass</strong><span><code>npm run dev</code></span></div>
+        <div class="outil"><strong>Compilateur Sass</strong><span><code>npx sass</code></span></div>
         <div class="fleche-h">→</div>
         <div><strong>main.css</strong><span>un seul fichier</span></div>
         <div class="fleche-h">→</div>
@@ -92,17 +101,18 @@
         <div class="boite scss">
           <h3>Disparaît à la compilation <span class="langue scss">SCSS</span></h3>
           <ul class="serre">
-            <li>Variables Sass : <code>$space-m</code></li>
-            <li>Maps : des listes de clés et de valeurs</li>
-            <li>Boucles <code>@each</code>, fonctions et mixins</li>
-            <li>Imbrication des règles (<em>nesting</em>)</li>
+            <li><a href="https://sass-lang.com/documentation/variables/" target="_blank">Variables Sass</a> : <code>$primary</code></li>
+            <li><a href="https://sass-lang.com/documentation/values/maps/" target="_blank">Maps</a> : des listes de clés et de valeurs</li>
+            <li>Boucles <a href="https://sass-lang.com/documentation/at-rules/control/each/" target="_blank"><code>@each</code></a>, fonctions et mixins</li>
+            <li><a href="https://sass-lang.com/documentation/style-rules/#nesting" target="_blank">Imbrication</a> des règles (<em>nesting</em>)</li>
           </ul>
         </div>
         <div class="boite css">
           <h3>Reste dans le navigateur <span class="langue css">CSS</span></h3>
           <ul class="serre">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Custom properties</a> : <code>--space-m</code>, les variables natives du CSS, modifiables pendant la visite</li>
-            <li><code>@layer</code>, <code>light-dark()</code>, media queries</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Custom properties</a> : <code>--space-m</code>, les variables du CSS</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@layer" target="_blank"><code>@layer</code></a> et les media queries</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/light-dark" target="_blank"><code>light-dark(clair, sombre)</code></a> : l'une des deux couleurs, selon le thème du système</li>
           </ul>
         </div>
       </div>
@@ -111,31 +121,147 @@
   </section>
   <!-- ================================================================== -->
   <section>
-    <h2>Le modèle du projet</h2>
+    <h2>La démo du cours : la billetterie</h2>
     <div class="corps">
       <div class="colonnes" style="grid-template-columns: 1.05fr 1fr; gap: 30px;">
-        <pre class="mini sortie" data-titre="Arborescence du modèle"><code class="language-plaintext">src/scss/
-├── main.scss          ← le seul fichier compilé
-├── _layer-order.scss
-├── abstracts/         ← outils Sass
-│   ├── _index.scss
-│   ├── _mixins.scss
-│   └── _tokens.scss
-├── layers/            ← une couche @layer par fichier
-│   ├── _reset.scss
-│   ├── _tokens.scss
-│   ├── _base.scss
-│   ├── _layout.scss
-│   └── _utilities.scss
-└── components/        ← un fichier par composant
-    ├── _index.scss
-    ├── _button.scss
-    └── _card.scss</code></pre>
+        <pre class="mini sortie" data-titre="Arborescence finale de la démo"><code class="language-plaintext">contrepoint/
+├── package.json       ← créé par npm init
+├── index.html
+├── css/
+│   └── main.css       ← produit par Sass
+└── scss/
+    ├── main.scss      ← le seul fichier compilé
+    ├── tokens/
+    │   ├── _index.scss
+    │   ├── _primitives.scss
+    │   └── _semantic.scss
+    ├── abstracts/
+    │   └── _tools.scss
+    ├── layers/
+    │   ├── _tokens.scss
+    │   └── _base.scss
+    └── components/
+        └── _button.scss</code></pre>
         <ul class="serre">
+          <li>Je pars d'un dossier vide. Chaque diapo de code donne un fichier complet, à coller dans l'ordre : la page évolue à chaque étape</li>
           <li><strong>Partial</strong> : un fichier dont le nom commence par <code>_</code>. Il n'est jamais compilé seul, un autre fichier le charge</li>
           <li>⚠️ <code>main.scss</code> n'a pas de <code>_</code> : c'est <strong>le seul fichier compilé</strong>. Il charge tous les autres</li>
-          <li>La démo de ce cours part de ce modèle et le fait évoluer. Vous pourrez refaire chaque étape dans votre dépôt</li>
+          <li>Le modèle de votre projet suit la même organisation, avec plus de fichiers (reset, mise en page, cartes…)</li>
         </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Installer Sass</h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1.1fr 1fr; gap: 28px;">
+        <pre class="mini sortie" data-titre="Terminal"><code class="language-plaintext">$ mkdir contrepoint &amp;&amp; cd contrepoint
+$ npm init -y
+Wrote to /Users/chris/contrepoint/package.json:
+{
+  &quot;name&quot;: &quot;contrepoint&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  …
+}
+
+$ npm install --save-dev sass
+added 12 packages, and audited 13 packages in 759ms
+found 0 vulnerabilities</code></pre>
+        <ul class="serre">
+          <li><code>npm init -y</code> crée le <code>package.json</code> : la carte d'identité du projet (nom, dépendances, scripts). <code>-y</code> accepte les réponses par défaut</li>
+          <li><code>npm install --save-dev sass</code> installe le compilateur dans <code>node_modules/</code> et l'ajoute aux <code>devDependencies</code> : un outil de développement, absent du site en ligne</li>
+          <li>Ajoutez <code>node_modules/</code> au <code>.gitignore</code> : <code>npm install</code> le recrée à partir du <code>package.json</code></li>
+          <li>Dans le projet de votre groupe, le <code>package.json</code> existe déjà : <code>npm install</code> suffit</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>La page <span class="langue html">HTML</span></h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1.5fr 1fr; gap: 28px;">
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/index.html" data-titre="contrepoint/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Billetterie – Contrepoint&lt;/title&gt;
+    &lt;meta name="description" content="Démo du cours 4 : le bouton du framework, du token au CSS compilé."&gt;
+    &lt;link rel="stylesheet" href="css/main.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Contrepoint, du 12 au 14 juin&lt;/h1&gt;
+      &lt;p&gt;Trois jours de musiques actuelles au bord du canal.&lt;/p&gt;
+      &lt;div class="actions"&gt;
+        &lt;button class="button" type="button"&gt;Acheter un billet&lt;/button&gt;
+        &lt;button class="button button--ghost" type="button"&gt;
+          Voir le programme
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <ul class="serre">
+          <li>Le HTML ne changera plus : seul le SCSS évolue</li>
+          <li>La page charge <code>css/main.css</code>, le fichier que Sass produira. Jamais un <code>.scss</code> : le navigateur ne sait pas le lire</li>
+          <li><code>button--ghost</code> : une variante du bouton, transparente, nommée selon BEM</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Étape 1 : un bouton en SCSS <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="demos-etapes/cours4/1-nesting/contrepoint/scss/main.scss" data-titre="contrepoint/scss/main.scss"><code class="language-scss" data-line-numbers="">// Étape 1 : un bouton écrit en SCSS, sans autre fichier.
+// Variable Sass : remplacée par sa valeur à la compilation.
+$primary: #4f46e5;
+
+body {
+  max-inline-size: 40rem;
+  margin: 2rem auto;
+  padding-inline: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid $primary;
+  border-radius: 0.5rem;
+  background: $primary;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  // Imbrication : &amp; reprend le sélecteur parent (.button)
+  &amp;:hover {
+    background: #3730a3;
+  }
+
+  &amp;--ghost {
+    background: transparent;
+    color: $primary;
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li><a href="https://sass-lang.com/documentation/variables/" target="_blank">Variable Sass</a> : <code>$primary</code> est remplacée par sa valeur à la compilation</li>
+            <li><a href="https://sass-lang.com/documentation/style-rules/#nesting" target="_blank">Imbrication</a> (<em>nesting</em>) : une règle écrite dans une autre. <code>&amp;</code> reprend le sélecteur parent</li>
+            <li><code>&amp;:hover</code> donnera <code>.button:hover</code> et <code>&amp;--ghost</code> donnera <code>.button--ghost</code></li>
+          </ul>
+          <p class="direct">✏️ <strong>En direct</strong> : changez la valeur de <code>$primary</code> : la bordure, le fond et le texte du bouton fantôme suivent</p>
+        </div>
       </div>
     </div>
   </section>
@@ -143,102 +269,76 @@
   <section>
     <h2>Compiler</h2>
     <div class="corps">
-      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 28px;">
+      <div class="colonnes" style="grid-template-columns: 1.15fr 1fr; gap: 28px;">
         <div>
-          <pre class="mini sortie" data-titre="Terminal"><code class="language-plaintext">$ npm install
-$ npm run dev
-
-&gt; my-framework@0.1.0 dev
-&gt; node scripts/build.mjs --watch
-
-Site construit dans dist/ (17:46:24)
-Site servi sur http://localhost:4173
-Site construit dans dist/ (17:46:28)</code></pre>
-          <pre class="mini sortie" data-titre="Terminal : une faute de frappe"><code class="language-plaintext">Undefined mixin.
+          <pre class="mini sortie" data-titre="Terminal"><code class="language-plaintext">$ npx sass --watch scss/main.scss css/main.css
+[2026-12-08 20:31] Compiled scss/main.scss to css/main.css.
+Sass is watching for changes. Press Ctrl-C to stop.</code></pre>
+          <pre class="mini sortie" data-titre="Terminal : une faute de frappe"><code class="language-plaintext">Error: Undefined variable.
    ╷
-17 │     @include focus-rng;
-   │     ^^^^^^^^^^^^^^^^^^
+20 │   border: 2px solid $primay;
+   │                     ^^^^^^^
    ╵
-  src/scss/components/_button.scss 17:5  @forward
-  src/scss/components/_index.scss 1:1    @use
-  src/scss/main.scss 8:1                 root stylesheet</code></pre>
+  scss/main.scss 20:21  root stylesheet</code></pre>
         </div>
         <ul class="serre">
-          <li><code>npm install</code>, une seule fois après le clonage : il installe Sass et les outils listés dans le <code>package.json</code> du modèle. Pas besoin de <code>npm init</code>, le fichier existe déjà</li>
-          <li><code>npm run dev</code> compile <code>src/scss/main.scss</code> vers <code>dist/css/main.css</code> et sert le site sur <code>localhost:4173</code></li>
-          <li>Il recompile à chaque enregistrement : c'est la seconde ligne « Site construit »</li>
-          <li>Une faute de frappe arrête la compilation et donne le fichier et la ligne. L'erreur est trouvée avant la mise en ligne</li>
-          <li>Ne modifiez jamais <code>dist/</code> : il est recréé à chaque compilation</li>
-          <li>Le CSS produit est <strong>minifié</strong> : tout sur une ligne, sans espaces ni commentaires, pour un fichier plus léger. Il commence par <code>@layer reset,tokens,…</code></li>
+          <li><code>npx sass</code> lance le Sass installé dans le projet : fichier source, puis fichier produit (<a href="https://sass-lang.com/documentation/cli/dart-sass/" target="_blank">options de la commande</a>)</li>
+          <li><code>--watch</code> recompile à chaque enregistrement. Laissez ce terminal ouvert et rechargez la page</li>
+          <li>Une faute de frappe arrête la compilation et donne le fichier et la ligne</li>
+          <li>Sass produit deux fichiers : <code>main.css</code> et <code>main.css.map</code>. Ne les modifiez jamais à la main</li>
+          <li>Le <strong>.map</strong> (<a href="https://developer.mozilla.org/en-US/docs/Glossary/Source_map" target="_blank">source map</a>) relie chaque ligne du CSS à sa ligne d'origine dans le SCSS : les DevTools affichent <code>main.scss:20</code> au lieu de <code>main.css</code></li>
+          <li>Dans le projet de votre groupe, <code>npm run dev</code> lance cette compilation</li>
         </ul>
       </div>
     </div>
   </section>
   <!-- ================================================================== -->
   <section>
-    <h2>Du SCSS au CSS <span class="langue scss">SCSS</span></h2>
+    <h2>Du SCSS au CSS <span class="langue css">CSS</span></h2>
     <div class="corps">
-      <p class="dense" style="font-size: .8em;">À gauche, le bouton fourni par le modèle. À droite, le CSS que Sass en produit, ici sans minification pour être lisible.</p>
       <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 24px;">
-        <pre class="mini court" data-fichier="demos-etapes/cours4/depart/framework/scss/components/_button.scss" data-titre="framework/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts" as *;
+        <pre class="mini sortie court" data-titre="css/main.css (CSS produit)"><code class="language-css">body {
+  max-inline-size: 40rem;
+  margin: 2rem auto;
+  padding-inline: 1rem;
+  font-family: system-ui, sans-serif;
+}
 
-@layer components {
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-s) var(--space-l);
-    border: 2px solid var(--color-primary);
-    border-radius: var(--radius-m);
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 
-    @include focus-ring;
+.button {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #4f46e5;
+  border-radius: 0.5rem;
+  background: #4f46e5;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover {
+  background: #3730a3;
+}
+.button--ghost {
+  background: transparent;
+  color: #4f46e5;
+}
 
-    &amp;:hover {
-      background: color-mix(in oklch, var(--color-primary), black 15%);
-    }
-
-    &amp;--ghost {
-      background: transparent;
-      color: var(--color-primary);
-    }
-  }
-}</code></pre>
-        <pre class="mini sortie court" data-titre="dist/css/main.css (extrait, CSS produit)"><code class="language-css">@layer components {
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-s) var(--space-l);
-    border: 2px solid var(--color-primary);
-    border-radius: var(--radius-m);
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .button:focus-visible {
-    outline: 3px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-  .button:hover {
-    background: color-mix(in oklch, var(--color-primary), black 15%);
-  }
-  .button--ghost {
-    background: transparent;
-    color: var(--color-primary);
-  }
-}</code></pre>
+/*# sourceMappingURL=main.css.map */</code></pre>
+        <div>
+          <ul class="serre">
+            <li>La variable a disparu : <code>$primary</code> est remplacée par <code>#4f46e5</code></li>
+            <li>L'imbrication est dépliée : <code>.button:hover</code> et <code>.button--ghost</code></li>
+            <li>La dernière ligne indique au navigateur où trouver le <code>.map</code></li>
+            <li>Pour la mise en ligne, le CSS est <strong>minifié</strong> : tout sur une ligne, sans espaces ni commentaires, pour un fichier plus léger. Commande : <code>npx sass --style=compressed scss/main.scss css/main.css</code></li>
+          </ul>
+          <pre class="mini sortie minifie" data-titre="css/main.css (minifié)"><code class="language-css">body{max-inline-size:40rem;margin:2rem auto;padding-inline:1rem;font-family:system-ui,sans-serif}.actions{display:flex;flex-wrap:wrap;gap:.75rem}.button{padding:.75rem 1.5rem;border:2px solid #4f46e5;border-radius:.5rem;background:#4f46e5;color:#fff;font:inherit;font-weight:600;cursor:pointer}.button:hover{background:#3730a3}.button--ghost{background:rgba(0,0,0,0);color:#4f46e5}</code></pre>
+        </div>
       </div>
-      <ul class="serre" style="margin-top: 4px;">
-        <li><strong>Imbrication</strong> (<em>nesting</em>) : <code>&amp;</code> reprend le sélecteur parent. <code>&amp;:hover</code> devient <code>.button:hover</code> et <code>&amp;--ghost</code> devient <code>.button--ghost</code></li>
-        <li><code>@include focus-ring</code> est remplacé par les déclarations du mixin</li>
-      </ul>
     </div>
   </section>
   <!-- ================================================================== -->
@@ -282,8 +382,8 @@ Site construit dans dist/ (17:46:28)</code></pre>
         </div>
       </div>
       <ul class="serre" style="margin-top: 16px;">
-        <li>Règle : un composant n'utilise jamais un primitif. En thème sombre, <code>--color-primary</code> pointe vers <code>indigo-300</code> <span class="pastille mini" style="background: oklch(78% 0.1 265deg);"></span> et le bouton suit sans qu'on le touche</li>
-        <li>Dans le modèle, <code>abstracts/_tokens.scss</code> mélange les deux premiers niveaux : des rôles avec des valeurs en dur. La démo le découpe en deux fichiers</li>
+        <li>Dans <code>indigo-600</code>, le nombre est le palier de luminosité : de 50 (très clair) à 950 (très foncé). <code>indigo-300</code> <span class="pastille mini" style="background: oklch(78% 0.1 265deg);"></span> est donc un indigo plus clair</li>
+        <li>Règle : un composant n'utilise jamais un primitif. En thème sombre, <code>--color-primary</code> pointe vers <code>indigo-300</code> et le bouton suit sans qu'on le touche</li>
       </ul>
     </div>
   </section>
@@ -291,14 +391,31 @@ Site construit dans dist/ (17:46:28)</code></pre>
   <section>
     <h2><code>oklch()</code> : une couleur comme on la voit</h2>
     <div class="corps">
-      <p class="dense"><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch()</code></a> décrit une couleur par trois nombres. Son nom vient de l'espace de couleurs Oklab et de LCH : <em>Lightness, Chroma, Hue</em>, soit luminosité, chroma et teinte.</p>
+      <p class="dense"><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch()</code></a> décrit une couleur par trois nombres : <em>Lightness, Chroma, Hue</em>, soit luminosité, chroma et teinte. Oklab est l'espace de couleurs dont elle vient : conçu pour que deux écarts égaux de nombres se voient comme deux écarts égaux de couleur.</p>
+      <div class="colonnes" style="grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: start;">
+        <div>
         <div class="gamme"><p><strong>L : luminosité</strong><br>en %, de 0 (noir) à 100 (blanc)</p><div><span class="pastille" style="background: oklch(30% 0.17 265deg);"></span><code>30%</code></div><div><span class="pastille" style="background: oklch(45% 0.17 265deg);"></span><code>45%</code></div><div><span class="pastille" style="background: oklch(60% 0.17 265deg);"></span><code>60%</code></div><div><span class="pastille" style="background: oklch(75% 0.17 265deg);"></span><code>75%</code></div><div><span class="pastille" style="background: oklch(90% 0.17 265deg);"></span><code>90%</code></div></div>
-        <div class="gamme"><p><strong>C : chroma</strong><br>l'intensité, de 0 (gris) à environ 0,37</p><div><span class="pastille" style="background: oklch(60% 0 265deg);"></span><code>0</code></div><div><span class="pastille" style="background: oklch(60% 0.05 265deg);"></span><code>0.05</code></div><div><span class="pastille" style="background: oklch(60% 0.1 265deg);"></span><code>0.1</code></div><div><span class="pastille" style="background: oklch(60% 0.15 265deg);"></span><code>0.15</code></div><div><span class="pastille" style="background: oklch(60% 0.2 265deg);"></span><code>0.2</code></div></div>
+        <div class="gamme"><p><strong>C : chroma</strong><br>l'intensité, à partir de 0 (gris)</p><div><span class="pastille" style="background: oklch(60% 0 265deg);"></span><code>0</code></div><div><span class="pastille" style="background: oklch(60% 0.05 265deg);"></span><code>0.05</code></div><div><span class="pastille" style="background: oklch(60% 0.1 265deg);"></span><code>0.1</code></div><div><span class="pastille" style="background: oklch(60% 0.15 265deg);"></span><code>0.15</code></div><div><span class="pastille" style="background: oklch(60% 0.2 265deg);"></span><code>0.2</code></div></div>
         <div class="gamme"><p><strong>H : teinte</strong><br>un angle en degrés sur le cercle des couleurs</p><div><span class="pastille" style="background: oklch(65% 0.15 25deg);"></span><code>25deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 85deg);"></span><code>85deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 145deg);"></span><code>145deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 205deg);"></span><code>205deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 265deg);"></span><code>265deg</code></div></div>
-      <ul class="serre" style="margin-top: 10px;">
-        <li>Exemple : <code>oklch(55% 0.17 265deg)</code> est un bleu indigo de luminosité moyenne, assez intense</li>
-        <li>L'intérêt : à luminosité égale, deux teintes ont le même contraste perçu. Une gamme se décline en ne changeant que L</li>
-      </ul>
+          <ul class="serre" style="margin-top: 10px;">
+            <li>La chroma n'a pas de maximum. Au-delà de ce que l'écran peut afficher (vers 0,37 pour les couleurs les plus vives), le navigateur prend la couleur affichable la plus proche</li>
+            <li>À luminosité égale, deux teintes ont le même contraste perçu. Une gamme se décline en ne changeant que la luminosité</li>
+          </ul>
+        </div>
+        <div class="roue-bloc">
+          <div class="roue" style="background: radial-gradient(closest-side, oklch(68% 0 0deg), transparent), conic-gradient(oklch(68% 0.15 0deg) 0deg, oklch(68% 0.15 15deg) 15deg, oklch(68% 0.15 30deg) 30deg, oklch(68% 0.15 45deg) 45deg, oklch(68% 0.15 60deg) 60deg, oklch(68% 0.15 75deg) 75deg, oklch(68% 0.15 90deg) 90deg, oklch(68% 0.15 105deg) 105deg, oklch(68% 0.15 120deg) 120deg, oklch(68% 0.15 135deg) 135deg, oklch(68% 0.15 150deg) 150deg, oklch(68% 0.15 165deg) 165deg, oklch(68% 0.15 180deg) 180deg, oklch(68% 0.15 195deg) 195deg, oklch(68% 0.15 210deg) 210deg, oklch(68% 0.15 225deg) 225deg, oklch(68% 0.15 240deg) 240deg, oklch(68% 0.15 255deg) 255deg, oklch(68% 0.15 270deg) 270deg, oklch(68% 0.15 285deg) 285deg, oklch(68% 0.15 300deg) 300deg, oklch(68% 0.15 315deg) 315deg, oklch(68% 0.15 330deg) 330deg, oklch(68% 0.15 345deg) 345deg, oklch(68% 0.15 360deg) 360deg);">
+            <span class="repere" style="left: calc(50% + 42% * sin(265deg)); top: calc(50% - 42% * cos(265deg));"></span>
+            <span class="angle" style="top: -22px; left: 50%; transform: translateX(-50%);">0°</span>
+            <span class="angle" style="top: 50%; right: -40px; transform: translateY(-50%);">90°</span>
+            <span class="angle" style="bottom: -22px; left: 50%; transform: translateX(-50%);">180°</span>
+            <span class="angle" style="top: 50%; left: -46px; transform: translateY(-50%);">270°</span>
+          </div>
+          <div class="barre-l" style="background: linear-gradient(oklch(98% 0.03 265deg), oklch(55% 0.17 265deg), oklch(15% 0.05 265deg));">
+            <span class="repere" style="top: 50%; left: 50%;"></span>
+          </div>
+          <p class="legende-roue"><strong>H</strong> : l'angle · <strong>C</strong> : la distance au centre · <strong>L</strong> : la barre</p>
+        </div>
+      </div>
     </div>
   </section>
   <!-- ================================================================== -->
@@ -306,10 +423,10 @@ Site construit dans dist/ (17:46:28)</code></pre>
     <h2>Les primitifs <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_primitives.scss" data-titre="framework/scss/tokens/_primitives.scss"><code class="language-scss" data-line-numbers="">// Primitifs : les valeurs brutes de la charte. Leur nom dit
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/tokens/_primitives.scss" data-titre="contrepoint/scss/tokens/_primitives.scss"><code class="language-scss" data-line-numbers="">// Primitifs : les valeurs brutes de la charte. Leur nom dit
 // ce qu'elles sont, jamais à quoi elles servent.
-// Couleurs : teinte puis intensité, de 0 (très clair) à 950
-// (très foncé), comme dans la plupart des frameworks.
+// Couleurs : teinte puis palier de luminosité, de 50 (très
+// clair) à 950 (très foncé), comme dans Tailwind.
 $palette: (
   "indigo-300": oklch(78% 0.1 265deg),
   "indigo-600": oklch(55% 0.17 265deg),
@@ -346,12 +463,11 @@ $radius: (
 );</code></pre>
         <div>
           <ul class="serre">
-            <li>Une <strong>map</strong> associe des clés à des valeurs : <code>("clé": valeur, …)</code>. C'est l'équivalent d'un objet JavaScript, entre parenthèses</li>
-            <li>Son intérêt : toute une famille de tokens sous un seul nom, qu'une boucle pourra parcourir</li>
-            <li><code>indigo-600</code> : la teinte puis l'intensité, de 0 (très clair) à 950 (très foncé). C'est la convention de la plupart des frameworks</li>
+            <li>Chaque ligne est un <strong>token</strong> : un nom (<code>indigo-600</code>) associé à une valeur de la charte</li>
+            <li>Une <a href="https://sass-lang.com/documentation/values/maps/" target="_blank">map</a> associe des clés à des valeurs : <code>("clé": valeur, …)</code>. C'est l'équivalent d'un objet JavaScript, entre parenthèses. Une boucle pourra la parcourir</li>
+            <li>Pas de calcul imposé pour les paliers : je fixe la luminosité de chacun (78 % pour 300, 55 % pour 600) et je garde la même teinte. L'échelle de 50 à 950 vient de Tailwind</li>
             <li>Les noms <code>_primitives.scss</code> et <code>_semantic.scss</code> sont une convention, pas une obligation. Le <code>_</code> en fait des partials</li>
           </ul>
-          <a class="demo" href="../demos/cours4/framework/" target="_blank">↗ Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -361,7 +477,7 @@ $radius: (
     <h2>Les sémantiques <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_semantic.scss" data-titre="framework/scss/tokens/_semantic.scss"><code class="language-scss" data-line-numbers="">// Sémantiques : le rôle de chaque couleur dans l'interface.
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/tokens/_semantic.scss" data-titre="contrepoint/scss/tokens/_semantic.scss"><code class="language-scss" data-line-numbers="">// Sémantiques : le rôle de chaque couleur dans l'interface.
 // La valeur est le nom d'un primitif, une clé de $palette.
 $colors: (
   "primary": "indigo-600",
@@ -385,7 +501,7 @@ $colors-dark: (
 );</code></pre>
         <div>
           <ul class="serre">
-            <li>Chaque rôle désigne un primitif par son nom, entre guillemets : c'est une clé de <code>$palette</code>, pas encore une couleur</li>
+            <li>Chaque rôle désigne un primitif par son nom, entre guillemets : c'est une clé de <code>$palette</code></li>
             <li><code>$colors-dark</code> reprend exactement les mêmes rôles avec d'autres primitifs. C'est tout ce qu'il faut écrire pour le thème sombre</li>
             <li><code>primary-contrast</code> : la couleur du texte posé sur la couleur principale. Vérifiez son contraste : 4,5:1 pour du texte (<a href="https://www.w3.org/WAI/WCAG22/quickref/#contrast-minimum" target="_blank">critère 1.4.3</a>)</li>
           </ul>
@@ -399,47 +515,44 @@ $colors-dark: (
     <div class="corps">
       <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 30px;">
         <div>
-          <svg class="schema-modules" viewBox="0 0 560 330" role="img" aria-label="components/_button.scss charge abstracts/_index.scss avec @use. abstracts/_index.scss transmet tokens/_index.scss et _tools.scss avec @forward. tokens/_index.scss transmet _primitives.scss et _semantic.scss avec @forward.">
+          <svg class="schema-modules" viewBox="0 0 560 330" role="img" aria-label="components/_button.scss charge abstracts/_tools.scss avec @use. layers/_tokens.scss charge tokens/_index.scss avec @use. tokens/_index.scss transmet _primitives.scss et _semantic.scss avec @forward.">
   <defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1E3C"/></marker></defs>
   <g font-family="JetBrains Mono, Menlo, monospace" font-size="13" fill="#1B1E3C">
-    <rect x="160" y="6" width="240" height="40" rx="8" fill="#FFEDE6" stroke="#FF7A59" stroke-width="2"/>
-    <text x="280" y="31" text-anchor="middle">components/_button.scss</text>
-    <rect x="160" y="106" width="240" height="40" rx="8" fill="#E2F7F4" stroke="#2EC4B6" stroke-width="2"/>
-    <text x="280" y="131" text-anchor="middle">abstracts/_index.scss</text>
-    <rect x="20" y="206" width="220" height="40" rx="8" fill="#E2F7F4" stroke="#2EC4B6" stroke-width="2"/>
-    <text x="130" y="231" text-anchor="middle">tokens/_index.scss</text>
-    <rect x="340" y="206" width="200" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
-    <text x="440" y="231" text-anchor="middle">abstracts/_tools.scss</text>
+    <rect x="10" y="6" width="230" height="40" rx="8" fill="#FFEDE6" stroke="#FF7A59" stroke-width="2"/>
+    <text x="125" y="31" text-anchor="middle">layers/_tokens.scss</text>
+    <rect x="320" y="6" width="230" height="40" rx="8" fill="#FFEDE6" stroke="#FF7A59" stroke-width="2"/>
+    <text x="435" y="31" text-anchor="middle">components/_button.scss</text>
+    <rect x="10" y="146" width="230" height="40" rx="8" fill="#E2F7F4" stroke="#2EC4B6" stroke-width="2"/>
+    <text x="125" y="171" text-anchor="middle">tokens/_index.scss</text>
+    <rect x="320" y="146" width="230" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
+    <text x="435" y="171" text-anchor="middle">abstracts/_tools.scss</text>
     <rect x="0" y="284" width="150" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
     <text x="75" y="309" text-anchor="middle">_primitives</text>
     <rect x="170" y="284" width="150" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
     <text x="245" y="309" text-anchor="middle">_semantic</text>
   </g>
   <g stroke="#1B1E3C" stroke-width="2" fill="none" marker-end="url(#pointe)">
-    <path d="M280 46 V102"/>
-    <path d="M230 146 L150 202"/>
-    <path d="M330 146 L420 202"/>
-    <path d="M110 246 L80 280"/>
-    <path d="M150 246 L230 280"/>
+    <path d="M125 46 V142"/>
+    <path d="M435 46 V142"/>
+    <path d="M100 186 L80 280"/>
+    <path d="M150 186 L230 280"/>
   </g>
   <g font-family="Outfit, Arial, sans-serif" font-size="14" font-weight="700">
-    <text x="292" y="80" fill="#C2410C">@use "../abstracts" as *</text>
-    <text x="118" y="178" fill="#0B7A70">@forward</text>
-    <text x="388" y="178" fill="#0B7A70">@forward</text>
-    <text x="150" y="272" fill="#0B7A70">@forward</text>
+    <text x="140" y="100" fill="#C2410C">@use "../tokens" as *</text>
+    <text x="445" y="100" fill="#C2410C">@use</text>
+    <text x="196" y="236" fill="#0B7A70">@forward</text>
   </g>
 </svg>
-          <pre class="mini" data-fichier="web/demos/cours4/framework/scss/abstracts/_index.scss" data-titre="framework/scss/abstracts/_index.scss"><code class="language-scss" data-line-numbers="">// Un seul @use "../abstracts" donne accès aux tokens et aux
-// outils : @forward transmet sans rien utiliser lui-même.
-@forward "../tokens";
-@forward "tools";</code></pre>
+          <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/tokens/_index.scss" data-titre="contrepoint/scss/tokens/_index.scss"><code class="language-scss" data-line-numbers="">// Le sommaire du dossier : @use "../tokens" chargera
+// ce fichier, qui transmet les membres des deux partials.
+@forward "primitives";
+@forward "semantic";</code></pre>
         </div>
         <ul class="serre">
-          <li><code>@use</code> charge un fichier pour <strong>s'en servir</strong>. Ses membres sont rangés sous un <strong>espace de noms</strong>, le nom du fichier : <code>abstracts.rem(24px)</code>, <code>abstracts.$colors</code></li>
-          <li><code>as *</code> retire ce préfixe : on écrit simplement <code>rem(24px)</code></li>
-          <li><code>@forward</code> ne s'en sert pas : il <strong>transmet</strong> les membres d'un autre fichier à celui qui le chargera. Un <code>_index.scss</code> sert ainsi de sommaire à son dossier</li>
+          <li><a href="https://sass-lang.com/documentation/at-rules/use/" target="_blank"><code>@use</code></a> charge un fichier pour <strong>s'en servir</strong>. Ses membres sont rangés sous un <strong>espace de noms</strong>, le nom du fichier : <code>tokens.$palette</code></li>
+          <li><code>as *</code> retire ce préfixe : on écrit simplement <code>$palette</code></li>
+          <li><a href="https://sass-lang.com/documentation/at-rules/forward/" target="_blank"><code>@forward</code></a> ne s'en sert pas : il <strong>transmet</strong> les membres d'un autre fichier à celui qui le chargera. Un <code>_index.scss</code> sert ainsi de sommaire à son dossier</li>
           <li><code>@use "../tokens"</code> chargera <code>tokens/_index.scss</code> : Sass cherche ce fichier quand on lui donne un dossier</li>
-          <li><code>@import</code> est obsolète et sera supprimé : utilisez toujours <code>@use</code></li>
         </ul>
       </div>
     </div>
@@ -449,8 +562,8 @@ $colors-dark: (
     <h2>Publier les tokens en custom properties <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/layers/_tokens.scss" data-titre="framework/scss/layers/_tokens.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
-@use "../abstracts" as *;
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/layers/_tokens.scss" data-titre="contrepoint/scss/layers/_tokens.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
+@use "../tokens" as *;
 
 // Les maps Sass disparaissent à la compilation : on les
 // publie en custom properties, que le navigateur conserve.
@@ -486,13 +599,11 @@ $colors-dark: (
     @each $name, $value in $radius {
       --radius-#{$name}: #{$value};
     }
-
-    --font-family: "Outfit", system-ui, sans-serif;
   }
 }</code></pre>
         <div>
           <ul class="serre">
-            <li><code>@each $name, $value in $palette</code> parcourt la map : une custom property par clé. La map fournit les données, la boucle répète la ligne</li>
+            <li><a href="https://sass-lang.com/documentation/at-rules/control/each/" target="_blank"><code>@each</code></a> <code>$name, $value in $palette</code> parcourt la map : une custom property par clé. La map fournit les données, la boucle répète la ligne</li>
             <li><code>#{…}</code> (interpolation) insère une variable Sass dans un nom ou un texte : <code>--palette-#{$name}</code> devient <code>--palette-indigo-600</code></li>
             <li><code>map.get($colors-dark, $role)</code> lit une valeur dans une map, grâce au module intégré <code>sass:map</code></li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color-scheme" target="_blank"><code>color-scheme</code></a><code>: light dark</code> annonce que la page accepte les deux thèmes</li>
@@ -504,10 +615,93 @@ $colors-dark: (
   </section>
   <!-- ================================================================== -->
   <section>
+    <h2>La base de la page <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/layers/_base.scss" data-titre="contrepoint/scss/layers/_base.scss"><code class="language-scss" data-line-numbers="">// Les éléments HTML nus et la mise en page de la démo,
+// écrits avec les custom properties des tokens.
+@layer base {
+  body {
+    max-inline-size: 40rem;
+    margin: var(--space-xl) auto;
+    padding-inline: var(--space-m);
+    font-family: system-ui, sans-serif;
+    font-size: var(--font-size-m);
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  h1 {
+    font-size: var(--font-size-xl);
+    line-height: 1.2;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li>Les styles du <code>body</code> et de <code>.actions</code> quittent <code>main.scss</code> pour leur couche</li>
+            <li>Plus aucune valeur en dur : chaque valeur est une custom property publiée par <code>layers/_tokens.scss</code></li>
+            <li>Ce fichier n'utilise aucun outil Sass : il n'a besoin d'aucun <code>@use</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Étape 2 : brancher les tokens <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="demos-etapes/cours4/2-tokens/contrepoint/scss/main.scss" data-titre="contrepoint/scss/main.scss"><code class="language-scss" data-line-numbers="1-4">// Étape 2 : les tokens. Les couches suivent l'ordre des
+// @use : tokens, puis base. Le bouton viendra ensuite.
+@use "layers/tokens";
+@use "layers/base";
+
+// Variable Sass : remplacée par sa valeur à la compilation.
+$primary: #4f46e5;
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid $primary;
+  border-radius: 0.5rem;
+  background: $primary;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  // Imbrication : &amp; reprend le sélecteur parent (.button)
+  &amp;:hover {
+    background: #3730a3;
+  }
+
+  &amp;--ghost {
+    background: transparent;
+    color: $primary;
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li><code>main.scss</code> charge les deux couches. Le bouton ne change pas encore</li>
+            <li>Les couches suivent l'ordre des <code>@use</code> : <code>tokens</code>, puis <code>base</code></li>
+          </ul>
+          <p class="direct">✏️ <strong>En direct</strong> : passez le système en thème sombre. Le fond et le texte changent, le bouton reste identique : ses couleurs sont encore en dur</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
     <h2>Le CSS produit <span class="langue css">CSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini sortie court" data-titre="dist/css/main.css (extrait, CSS produit)"><code class="language-css">@layer tokens {
+        <pre class="mini sortie court" data-titre="css/main.css (extrait, CSS produit)"><code class="language-css">@layer tokens {
   :root {
     color-scheme: light dark;
     --palette-indigo-300: oklch(78% 0.1 265deg);
@@ -536,10 +730,10 @@ $colors-dark: (
         <div>
           <ul class="serre">
             <li>Les maps et les boucles ont disparu : il ne reste que des <strong>custom properties</strong>, que le navigateur conserve</li>
-            <li>Le sémantique pointe vers le primitif avec <code>var()</code>. Changer <code>--palette-indigo-600</code> dans les DevTools met à jour <code>--color-primary</code> et tout ce qui l'utilise</li>
-            <li>Pour les voir : DevTools, onglet <strong>Éléments</strong>, sélectionnez <code>&lt;html&gt;</code></li>
+            <li>Chaque sémantique pointe vers son primitif avec <code>var()</code>, dans <code>light-dark()</code></li>
           </ul>
-          <a class="demo" href="../demos/cours4/framework/css/main.css" target="_blank">↗ Voir tout le CSS compilé</a>
+          <p class="direct">✏️ <strong>En direct</strong> : dans les DevTools, onglet Éléments, sélectionnez <code>&lt;html&gt;</code> et changez <code>--palette-gray-0</code> : le fond de la page suit</p>
+          <a class="demo" href="../demos/cours4/contrepoint/css/main.css" target="_blank">↗ Voir tout le CSS compilé</a>
         </div>
       </div>
     </div>
@@ -555,7 +749,7 @@ $colors-dark: (
     <h2>Fonctions et mixins <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/abstracts/_tools.scss" data-titre="framework/scss/abstracts/_tools.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/abstracts/_tools.scss" data-titre="contrepoint/scss/abstracts/_tools.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
 @use "sass:math";
 
 // Fonction : calcule une valeur et la renvoie avec @return.
@@ -594,10 +788,10 @@ $breakpoints: (
 }</code></pre>
         <div>
           <ul class="serre">
-            <li><code>@function</code> calcule une <strong>valeur</strong> et la renvoie avec <code>@return</code> : <code>rem(44px)</code> donne <code>2.75rem</code>. <code>math.div</code> divise, car <code>/</code> sert déjà de séparateur en CSS</li>
-            <li><code>@mixin</code> insère des <strong>déclarations</strong> là où on écrit <code>@include</code>. Le bloc écrit entre accolades à l'appel prend la place de <code>@content</code></li>
-            <li><code>$breakpoints</code> est une map : le mixin retrouve la largeur par son nom. Les largeurs sont écrites en px, la fonction les convertit en rem</li>
-            <li><code>@error</code> arrête la compilation sur un nom inconnu : <code>from("md")</code> échoue avec un message clair</li>
+            <li><a href="https://sass-lang.com/documentation/at-rules/function/" target="_blank"><code>@function</code></a> calcule une <strong>valeur</strong> et la renvoie avec <code>@return</code> : <code>rem(44px)</code> donne <code>2.75rem</code>. <code>math.div</code> divise, car <code>/</code> sert déjà de séparateur en CSS</li>
+            <li>Un <a href="https://sass-lang.com/documentation/at-rules/mixin/" target="_blank"><strong>mixin</strong></a> est un bloc de déclarations réutilisable : on l'écrit une fois, <code>@include</code> le recopie partout où il sert. Un copier-coller automatique</li>
+            <li><code>@content</code> : la place réservée au bloc écrit entre accolades à l'appel</li>
+            <li><code>$breakpoints</code> est une map : le mixin retrouve la largeur par son nom. <code>@error</code> arrête la compilation sur un nom inconnu</li>
           </ul>
         </div>
       </div>
@@ -608,7 +802,7 @@ $breakpoints: (
     <h2>Le composant bouton <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/components/_button.scss" data-titre="framework/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts" as *;
+        <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/components/_button.scss" data-titre="contrepoint/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts/tools" as *;
 
 @layer components {
   .button {
@@ -616,10 +810,6 @@ $breakpoints: (
     --button-background: var(--color-primary);
     --button-text: var(--color-primary-contrast);
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
     inline-size: 100%;
     min-block-size: rem(44px);
     padding: var(--space-s) var(--space-l);
@@ -627,8 +817,8 @@ $breakpoints: (
     border-radius: var(--radius-m);
     background: var(--button-background);
     color: var(--button-text);
+    font: inherit;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
 
     @include focus-ring;
@@ -662,8 +852,8 @@ $breakpoints: (
           <ul class="serre">
             <li>Les tokens de composant <code>--button-*</code> : la variante <code>--ghost</code> ne change que ces deux valeurs</li>
             <li><code>rem(44px)</code> : une cible tactile de 44 px au moins</li>
-            <li><code>@include from("s") { inline-size: auto; }</code> devient <code>@media (width &gt;= 30rem) { .button { inline-size: auto; } }</code>. Le bloc a pris la place de <code>@content</code></li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> produit une <strong>couleur dérivée</strong> : un mélange de deux couleurs, calculé par le navigateur. Ce n'est pas un dégradé</li>
+            <li><code>@include from("s") { inline-size: auto; }</code> devient <code>@media (width &gt;= 30rem) { .button { inline-size: auto; } }</code></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> produit une <strong>couleur dérivée</strong> : un mélange de deux couleurs, calculé par le navigateur</li>
             <li><code>@layer components { … }</code> range les règles du partial dans sa couche</li>
           </ul>
         </div>
@@ -672,104 +862,58 @@ $breakpoints: (
   </section>
   <!-- ================================================================== -->
   <section>
-    <h2>Le bouton dans la page <span class="langue html">HTML</span></h2>
-    <div class="corps">
-      <div class="colonnes" style="grid-template-columns: 1.6fr 1fr; gap: 28px;">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/index.html" data-titre="framework/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Billetterie – Contrepoint&lt;/title&gt;
-    &lt;meta name="description" content="Démo du cours 4 : le bouton du framework, du token au CSS compilé."&gt;
-    &lt;link rel="stylesheet" href="css/main.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main id="content" class="container stack"&gt;
-      &lt;h1&gt;Contrepoint, du 12 au 14 juin&lt;/h1&gt;
-      &lt;p&gt;Trois jours de musiques actuelles au bord du canal.&lt;/p&gt;
-      &lt;p&gt;&lt;a class="button" href="#passes"&gt;Acheter un billet&lt;/a&gt;&lt;/p&gt;
-
-      &lt;section class="stack" aria-labelledby="passes"&gt;
-        &lt;h2 id="passes"&gt;Les pass&lt;/h2&gt;
-        &lt;div class="grid"&gt;
-          &lt;article class="card"&gt;
-            &lt;div class="card__body"&gt;
-              &lt;h3 class="card__title"&gt;Pass journée&lt;/h3&gt;
-              &lt;a class="button button--ghost" href="#passes"&gt;Choisir&lt;/a&gt;
-            &lt;/div&gt;
-          &lt;/article&gt;
-          &lt;article class="card"&gt;
-            &lt;div class="card__body"&gt;
-              &lt;h3 class="card__title"&gt;Pass 3 jours&lt;/h3&gt;
-              &lt;a class="button button--ghost" href="#passes"&gt;Choisir&lt;/a&gt;
-            &lt;/div&gt;
-          &lt;/article&gt;
-        &lt;/div&gt;
-      &lt;/section&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <figure class="vue">
-          <img src="../assets/img/cours4/button-375.png" alt="La page de démo sur un écran de 375 pixels : le bouton Acheter un billet occupe toute la largeur, les deux cartes Pass journée et Pass 3 jours sont empilées avec un bouton Choisir sur toute la largeur.">
-          <figcaption>Sur 375 px : les boutons prennent toute la largeur. <a href="../demos/cours4/framework/" target="_blank">Ouvrir la démo</a></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-  <!-- ================================================================== -->
-  <section>
-    <h2>Clair ou sombre, sans une ligne de plus</h2>
-    <div class="corps">
-      <div class="vues" style="grid-template-columns: 1fr 1fr;">
-        <figure class="vue">
-          <img src="../assets/img/cours4/button-light.png" alt="La démo en thème clair sur 1 200 pixels : fond blanc, bouton indigo à texte blanc, deux cartes gris clair avec un bouton Choisir bordé d'indigo.">
-          <figcaption><strong>Thème clair</strong> : <code>--color-primary</code> vaut <code>indigo-600</code>. Dès 480 px, le bouton reprend sa largeur.</figcaption>
-        </figure>
-        <figure class="vue">
-          <img src="../assets/img/cours4/button-dark.png" alt="La même page en thème sombre : fond presque noir, bouton indigo clair à texte foncé, cartes gris foncé.">
-          <figcaption><strong>Thème sombre</strong> : <code>--color-primary</code> vaut <code>indigo-300</code>. Le composant n'a pas changé.</figcaption>
-        </figure>
-      </div>
-      <ul class="serre" style="margin-top: 14px;">
-        <li>Le thème suit le réglage du système de l'utilisateur, grâce à <code>color-scheme</code> et <code>light-dark()</code></li>
-        <li>Pour tester sans changer de réglage : DevTools, menu ⋮ → <em>More tools</em> → <em>Rendering</em> → <em>Emulate CSS media feature prefers-color-scheme</em></li>
-      </ul>
-    </div>
-  </section>
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les couches et le point d'entrée <span class="langue scss">SCSS</span></h2>
+    <h2>Étape 3 : le point d'entrée final <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes" style="grid-template-columns: 0.8fr 1.2fr; gap: 30px;">
         <div>
           <p class="rappel">Rappel</p>
           <div class="couches">
-            <div><strong>reset</strong> · remise à zéro des styles</div>
             <div><strong>tokens</strong> · custom properties</div>
             <div><strong>base</strong> · éléments HTML nus</div>
-            <div><strong>layout</strong> · conteneurs, piles, grilles</div>
-            <div><strong>components</strong> · bouton, carte…</div>
-            <div><strong>utilities</strong> · classes d'appoint</div>
+            <div><strong>components</strong> · le bouton</div>
           </div>
+          <p class="note" style="margin-top: 10px;">Le modèle de votre projet en a six (reset, tokens, base, layout, components, utilities), déclarées une fois pour toutes dans <code>_layer-order.scss</code>.</p>
         </div>
         <div>
-          <pre class="mini" data-fichier="web/demos/cours4/framework/scss/main.scss" data-titre="framework/scss/main.scss"><code class="language-scss" data-line-numbers="">// Point d'entrée : l'ordre des @use donne l'ordre de sortie.
-// L'ordre de priorité, lui, est fixé par _layer-order.scss.
-@use "layer-order";
-@use "layers/reset";
+          <pre class="mini" data-fichier="web/demos/cours4/contrepoint/scss/main.scss" data-titre="contrepoint/scss/main.scss"><code class="language-scss" data-line-numbers="">// Point d'entrée, le seul fichier compilé. Les couches
+// suivent l'ordre des @use : tokens, base, components.
+// La dernière l'emporte, quelle que soit la spécificité.
 @use "layers/tokens";
 @use "layers/base";
-@use "layers/layout";
-@use "components";
-@use "layers/utilities";</code></pre>
+@use "components/button";</code></pre>
           <ul class="serre">
-            <li><code>@layer</code> range les règles dans des couches, de manière ordonnée. <code>_layer-order.scss</code> fixe cet ordre</li>
-            <li>Entre deux couches, la dernière déclarée l'emporte, quelle que soit la spécificité</li>
-            <li>⚠️ <code>main.scss</code> charge les couches, pas les outils : tokens, fonctions et mixins sont chargés là où on les utilise, avec <code>@use "../abstracts"</code></li>
+            <li>Le bouton a quitté <code>main.scss</code> pour <code>components/_button.scss</code></li>
+            <li>Entre deux couches, la dernière l'emporte, quelle que soit la spécificité</li>
+            <li>⚠️ <code>main.scss</code> charge les couches, pas les outils : fonctions et mixins sont chargés là où on les utilise</li>
           </ul>
+          <p class="direct">✏️ <strong>En direct</strong> : dans <code>_primitives.scss</code>, remplacez <code>265deg</code> par <code>25deg</code> : toute la page passe au rouge</p>
         </div>
       </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le résultat, en clair et en sombre</h2>
+    <div class="corps">
+      <div class="vues" style="grid-template-columns: 1fr 1fr 0.42fr;">
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-light.png" alt="La démo en thème clair sur 1 200 pixels : fond blanc, titre, texte, bouton indigo Acheter un billet et bouton fantôme Voir le programme bordé d'indigo.">
+          <figcaption><strong>Clair</strong> : <code>--color-primary</code> vaut <code>indigo-600</code>.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-dark.png" alt="La même page en thème sombre : fond presque noir, texte clair, bouton indigo clair à texte foncé.">
+          <figcaption><strong>Sombre</strong> : <code>--color-primary</code> vaut <code>indigo-300</code>. Le composant n'a pas changé.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-375.png" alt="La page sur un écran de 375 pixels : les deux boutons occupent toute la largeur, l'un sous l'autre.">
+          <figcaption><strong>375 px</strong> : toute la largeur.</figcaption>
+        </figure>
+      </div>
+      <ul class="serre" style="margin-top: 14px;">
+        <li>Le thème suit le réglage du système, grâce à <code>color-scheme</code> et <code>light-dark()</code>. Pour tester : macOS, <em>Réglages Système → Apparence</em> ; Windows, <em>Paramètres → Personnalisation → Couleurs</em></li>
+        <li>Dans Chrome, sans changer de réglage : DevTools ouverts, <kbd>Cmd</kbd> + <kbd>Maj</kbd> + <kbd>P</kbd> (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>P</kbd> sous Windows), tapez <code>dark</code>, puis choisissez <em>prefers-color-scheme: dark</em></li>
+      </ul>
+      <a class="demo" href="../demos/cours4/contrepoint/" target="_blank">↗ Ouvrir la démo</a>
     </div>
   </section>
   <!-- ================================================================== -->
@@ -782,10 +926,10 @@ $breakpoints: (
         <div class="outil large">
           <strong>Intégration continue (CI)</strong><span>GitHub Actions lance, sur un serveur :</span>
           <ol>
-            <li><b>Stylelint</b> : erreurs et conventions du SCSS (nommage BEM)</li>
-            <li><b>html-validate</b> : HTML valide, règles d'accessibilité</li>
-            <li><b>Playwright</b> : un navigateur piloté par du code. Il ouvre vos pages, compare des captures et lance axe, le moteur d'axe DevTools</li>
-            <li><b>Lighthouse</b> : performance, accessibilité, bonnes pratiques, SEO</li>
+            <li><b><a href="https://stylelint.io/" target="_blank">Stylelint</a></b> : erreurs et conventions du SCSS (nommage BEM)</li>
+            <li><b><a href="https://html-validate.org/" target="_blank">html-validate</a></b> : HTML valide, règles d'accessibilité</li>
+            <li><b><a href="https://playwright.dev/" target="_blank">Playwright</a></b> : un navigateur piloté par du code. Il ouvre vos pages, compare des captures et lance axe, le moteur d'axe DevTools</li>
+            <li><b><a href="https://developer.chrome.com/docs/lighthouse" target="_blank">Lighthouse</a></b> : performance, accessibilité, bonnes pratiques, SEO</li>
           </ol>
         </div>
         <div class="fleche-h">→</div>
@@ -800,7 +944,7 @@ $breakpoints: (
 &gt; my-framework@0.1.0 lint:html
 &gt; html-validate &quot;src/**/*.html&quot;</code></pre>
         <ul class="serre">
-          <li>Le modèle fournit déjà toute la chaîne. Une pull request rouge ne se fusionne pas</li>
+          <li>Le modèle de votre projet fournit déjà toute la chaîne, et cette commande. Une pull request rouge ne se fusionne pas</li>
           <li><code>npm run quality</code> lance les mêmes contrôles sur votre machine, dans l'ordre : lint, build, tests Playwright, Lighthouse</li>
           <li>Les outils ne trouvent qu'une partie des problèmes d'accessibilité : testez aussi au clavier et au lecteur d'écran</li>
         </ul>
@@ -812,8 +956,8 @@ $breakpoints: (
     <h2>À retenir</h2>
     <div class="corps">
       <ul>
-        <li>Sass prépare le code (maps, boucles, fonctions, mixins), le navigateur applique les custom properties</li>
-        <li><code>main.scss</code> est le seul fichier compilé. Les partials (<code>_</code>) sont chargés avec <code>@use</code> et transmis avec <code>@forward</code>. <code>@import</code> est obsolète</li>
+        <li>Sass prépare le code (variables, maps, boucles, fonctions, mixins), le navigateur applique les custom properties</li>
+        <li><code>main.scss</code> est le seul fichier compilé, avec <code>npx sass</code> (ou <code>npm run dev</code> dans le projet). Les partials (<code>_</code>) sont chargés avec <code>@use</code> et transmis avec <code>@forward</code></li>
         <li>Tokens en trois niveaux : primitifs → sémantiques → composants. Un composant n'utilise jamais un primitif</li>
         <li>Une palette en <code>oklch()</code>, publiée en custom properties, passe en thème sombre avec <code>light-dark()</code></li>
         <li><code>@function</code> renvoie une valeur, <code>@mixin</code> insère des déclarations</li>

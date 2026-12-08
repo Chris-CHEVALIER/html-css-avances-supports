@@ -1,5 +1,5 @@
 @use "sass:map";
-@use "../abstracts" as *;
+@use "../tokens" as *;
 
 // Les maps Sass disparaissent à la compilation : on les
 // publie en custom properties, que le navigateur conserve.
@@ -35,7 +35,5 @@
     @each $name, $value in $radius {
       --radius-#{$name}: #{$value};
     }
-
-    --font-family: "Outfit", system-ui, sans-serif;
   }
 }

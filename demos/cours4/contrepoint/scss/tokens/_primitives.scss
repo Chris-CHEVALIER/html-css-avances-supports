@@ -1,7 +1,7 @@
 // Primitifs : les valeurs brutes de la charte. Leur nom dit
 // ce qu'elles sont, jamais à quoi elles servent.
-// Couleurs : teinte puis intensité, de 0 (très clair) à 950
-// (très foncé), comme dans la plupart des frameworks.
+// Couleurs : teinte puis palier de luminosité, de 50 (très
+// clair) à 950 (très foncé), comme dans Tailwind.
 $palette: (
   "indigo-300": oklch(78% 0.1 265deg),
   "indigo-600": oklch(55% 0.17 265deg),

@@ -1,4 +1,4 @@
-@use "../abstracts" as *;
+@use "../abstracts/tools" as *;
 
 @layer components {
   .button {
@@ -6,10 +6,6 @@
     --button-background: var(--color-primary);
     --button-text: var(--color-primary-contrast);
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
     inline-size: 100%;
     min-block-size: rem(44px);
     padding: var(--space-s) var(--space-l);
@@ -17,8 +13,8 @@
     border-radius: var(--radius-m);
     background: var(--button-background);
     color: var(--button-text);
+    font: inherit;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
 
     @include focus-ring;
