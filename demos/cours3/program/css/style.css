@@ -41,6 +41,17 @@ body {
   margin: 0;
 }
 
+/* Chaque nom est un lien : Tab les parcourt dans l'ordre du
+   HTML, quel que soit l'ordre visuel */
+.concert a {
+  color: inherit;
+}
+
+.concert a:focus-visible {
+  outline: 3px solid #e63946;
+  outline-offset: 4px;
+}
+
 .concert__meta {
   align-self: end;
   font-weight: 700;

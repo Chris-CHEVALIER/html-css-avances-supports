@@ -63,6 +63,7 @@
             <tr><td><code>flex: 0 0 10rem</code></td><td>0</td><td>0</td><td>10rem</td><td>10rem, ni plus ni moins</td></tr>
             <tr><td><code>flex: 1 1 15rem</code></td><td>1</td><td>1</td><td>15rem</td><td>15rem au moins, sinon à la ligne</td></tr>
           </table>
+          <p class="note"><a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Styling_basics/Values_and_units#unités_de_longueur_relative" target="_blank"><code>rem</code></a> : 1rem vaut la taille de police de la page, soit 16 px par défaut. 10rem font donc 160 px et 15rem font 240 px.</p>
           <p class="ressources" style="font-size: .62em;">Pour approfondir : le <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">guide complet de Flexbox</a> (CSS-Tricks, en anglais). Pour vous entraîner : <a href="https://flexboxfroggy.com/#fr" target="_blank">Flexbox Froggy</a>, un jeu en français.</p>
         </div>
         <figure class="vue">
@@ -231,8 +232,8 @@ a {
           <ul>
             <li><code>display: flex</code> sur l'en-tête, le menu, les étiquettes et le bloc média : chacun aligne ses enfants sur une ligne</li>
             <li><code>flex-wrap: wrap</code> fait passer à la ligne ce qui ne tient pas. <a href="https://developer.mozilla.org/fr/docs/Web/CSS/gap" target="_blank"><code>gap</code></a> espace les éléments entre eux, sans marge sur les bords</li>
-            <li><code>margin-inline-start: auto</code> : la marge du bouton absorbe toute la place libre et le pousse au bout de la ligne</li>
-            <li><code>align-items</code> aligne sur l'axe secondaire (ici vertical), <code>justify-content</code> sur l'axe principal</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/margin-inline-start" target="_blank"><code>margin-inline-start</code></a><code>: auto</code> : la marge du bouton absorbe toute la place libre et le pousse au bout de la ligne</li>
+            <li><code>align-items: center</code> centre verticalement le logo, le menu et le bouton</li>
             <li>L'image garde <code>flex: 0 0 15rem</code>, le texte prend le reste avec <code>flex: 1 1 15rem</code></li>
           </ul>
           <a class="lien-demo" href="../demos/cours3/flex/" target="_blank">Ouvrir la démo</a>
@@ -247,12 +248,22 @@ a {
     <div class="corps">
       <div class="vues" style="grid-template-columns: auto auto; justify-content: start;">
         <figure class="vue">
-          <img src="../assets/img/cours3/flex-wide.png" alt="La fiche sur un écran de 1000 pixels : logo, menu et bouton Billetterie sur une ligne, le bouton tout à droite. Les cinq étiquettes tiennent sur une ligne. Le texte est à droite de l'image.">
+          <img style="max-height: 300px;" src="../assets/img/cours3/flex-wide.png" alt="La fiche sur un écran de 1000 pixels : logo, menu et bouton Billetterie sur une ligne, le bouton tout à droite. Les cinq étiquettes tiennent sur une ligne. Le texte est à droite de l'image.">
           <figcaption>Sur 1 000 px : tout tient sur une ligne. La marge automatique pousse le bouton à droite et le texte se place à côté de l'image.</figcaption>
         </figure>
         <figure class="vue">
-          <img src="../assets/img/cours3/flex-narrow.png" alt="La même fiche sur un écran de 375 pixels : le menu passe sous le logo, le bouton sur une troisième ligne, deux étiquettes passent à la ligne et le texte passe sous l'image.">
+          <img style="max-height: 300px;" src="../assets/img/cours3/flex-narrow.png" alt="La même fiche sur un écran de 375 pixels : le menu passe sous le logo, le bouton sur une troisième ligne, deux étiquettes passent à la ligne et le texte passe sous l'image.">
           <figcaption>Sur 375 px : le menu, le bouton, deux étiquettes et le texte passent à la ligne.</figcaption>
+        </figure>
+      </div>
+      <div class="vues" style="grid-template-columns: 1fr 1fr; margin-top: 18px;">
+        <figure class="vue">
+          <img src="../assets/img/cours3/header-stretch.png" alt="L'en-tête sans align-items : Contrepoint et les liens du menu sont plus hauts que le texte du bouton Billetterie.">
+          <figcaption>Sans <code>align-items</code> : le logo et le menu remontent, plus haut que le texte du bouton.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img src="../assets/img/cours3/header-center.png" alt="L'en-tête avec align-items: center : Contrepoint, les liens du menu et Billetterie sont alignés.">
+          <figcaption>Avec <code>align-items: center</code> : tout est centré verticalement.</figcaption>
         </figure>
       </div>
     </div>
@@ -272,8 +283,9 @@ a {
       <div class="colonnes" style="grid-template-columns: 1.15fr 1fr; gap: 30px;">
         <ul class="serre">
           <li><strong>Piste</strong> : une colonne ou une rangée</li>
-          <li><strong>Ligne</strong> : le trait qui sépare deux pistes. Les lignes sont numérotées à partir de 1 depuis le début et à partir de -1 depuis la fin : -1 est toujours la dernière. <code>grid-column: 1 / -1</code> couvre donc toute la largeur</li>
-          <li><strong>Zone</strong> : un rectangle de cellules, nommé avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-template-areas" target="_blank"><code>grid-template-areas</code></a></li>
+          <li><strong>Ligne</strong> (<em>grid line</em>) : le trait qui sépare deux pistes, et non une rangée. Elle est verticale entre deux colonnes et horizontale entre deux rangées</li>
+          <li><strong>Numéros de ligne</strong> : 1, 2, 3… depuis le début, -1, -2, -3… depuis la fin. -1 est toujours la dernière ligne, quel que soit le nombre de colonnes (pas 12 imposées comme dans Bootstrap). <code>grid-column: 1 / -1</code> couvre donc toute la largeur</li>
+          <li><strong>Zone</strong> : des cellules nommées avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-template-areas" target="_blank"><code>grid-template-areas</code></a></li>
           <li><strong><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex_value" target="_blank"><code>fr</code></a></strong> (fraction) : une part de la place restante. Avec <code>1fr 2fr</code>, la deuxième colonne est deux fois plus large que la première</li>
           <li><strong>Grille explicite</strong> : les pistes que vous déclarez. <strong>Implicite</strong> : les rangées que le navigateur ajoute quand les éléments ne tiennent plus. Leur hauteur se règle avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-auto-rows" target="_blank"><code>grid-auto-rows</code></a></li>
         </ul>
@@ -319,33 +331,33 @@ a {
     &lt;main class="container"&gt;
       &lt;h1&gt;Programme&lt;/h1&gt;
       &lt;ul class="program"&gt;
-        &lt;li class="concert concert--featured"&gt;
-          &lt;h2&gt;Les Ondes&lt;/h2&gt;
+        &lt;li class="concert concert--featured" id="les-ondes"&gt;
+          &lt;h2&gt;&lt;a href="#les-ondes"&gt;Les Ondes&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;Rock post-punk nantais pour clore le samedi.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Samedi 22h · Grande scène&lt;/p&gt;
         &lt;/li&gt;
-        &lt;li class="concert"&gt;
-          &lt;h2&gt;Malo Rive&lt;/h2&gt;
+        &lt;li class="concert" id="malo-rive"&gt;
+          &lt;h2&gt;&lt;a href="#malo-rive"&gt;Malo Rive&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;Piano jazz.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Dimanche 18h · Parc&lt;/p&gt;
         &lt;/li&gt;
-        &lt;li class="concert"&gt;
-          &lt;h2&gt;Kiss Kiss Orchestra&lt;/h2&gt;
+        &lt;li class="concert" id="kiss-kiss-orchestra"&gt;
+          &lt;h2&gt;&lt;a href="#kiss-kiss-orchestra"&gt;Kiss Kiss Orchestra&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;Fanfare électro qui déambule entre les scènes.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Samedi 17h · Allées&lt;/p&gt;
         &lt;/li&gt;
-        &lt;li class="concert"&gt;
-          &lt;h2&gt;DJ Pollen&lt;/h2&gt;
+        &lt;li class="concert" id="dj-pollen"&gt;
+          &lt;h2&gt;&lt;a href="#dj-pollen"&gt;DJ Pollen&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;House.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Vendredi 23h · Club&lt;/p&gt;
         &lt;/li&gt;
-        &lt;li class="concert concert--featured"&gt;
-          &lt;h2&gt;Nova Lune&lt;/h2&gt;
+        &lt;li class="concert concert--featured" id="nova-lune"&gt;
+          &lt;h2&gt;&lt;a href="#nova-lune"&gt;Nova Lune&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;Pop électronique.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Vendredi 21h · Grande scène&lt;/p&gt;
         &lt;/li&gt;
-        &lt;li class="concert"&gt;
-          &lt;h2&gt;Duo Brume&lt;/h2&gt;
+        &lt;li class="concert" id="duo-brume"&gt;
+          &lt;h2&gt;&lt;a href="#duo-brume"&gt;Duo Brume&lt;/a&gt;&lt;/h2&gt;
           &lt;p&gt;Folk à deux voix, harpe et violoncelle.&lt;/p&gt;
           &lt;p class="concert__meta"&gt;Dimanche 15h · Chapiteau&lt;/p&gt;
         &lt;/li&gt;
@@ -363,7 +375,7 @@ a {
             <strong>Des classes nommées avec <a href="https://en.bem.info/methodology/naming-convention/" target="_blank">BEM</a></strong> (bloc, élément, modificateur) :
             <ul style="margin: 8px 0 0;">
               <li><code>concert</code> : le bloc, un composant autonome</li>
-              <li><code>concert__meta</code> : un élément du bloc (deux soulignés)</li>
+              <li><code>concert__meta</code> : un élément du bloc (deux <em>underscores</em>)</li>
               <li><code>concert--featured</code> : une variante du bloc (deux tirets)</li>
             </ul>
           </div>
@@ -421,6 +433,17 @@ a {
   margin: 0;
 }
 
+/* Chaque nom est un lien : Tab les parcourt dans l'ordre du
+   HTML, quel que soit l'ordre visuel */
+.concert a {
+  color: inherit;
+}
+
+.concert a:focus-visible {
+  outline: 3px solid #e63946;
+  outline-offset: 4px;
+}
+
 .concert__meta {
   align-self: end;
   font-weight: 700;
@@ -465,16 +488,16 @@ a {
     <div class="corps">
       <div class="vues" style="grid-template-columns: 1fr 1fr;">
         <figure class="vue">
-          <img style="max-height: 300px;" src="../assets/img/cours3/program-no-dense.png" alt="Programme sur trois colonnes sans dense : Nova Lune, qui occupe deux colonnes, ne tient pas à côté de DJ Pollen. Elle passe à la rangée suivante et laisse une case vide à droite de DJ Pollen.">
+          <img style="max-height: 300px;" src="../assets/img/cours3/program-no-dense.png" alt="Programme sur trois colonnes sans dense : Nova Lune, qui occupe deux colonnes, ne tient pas à côté de DJ Pollen. Elle passe à la rangée suivante et laisse une case vide à droite de DJ Pollen. Les pastilles Tab 1 à Tab 6 se suivent dans l'ordre de lecture.">
           <figcaption><strong>Sans <code>dense</code></strong> : Nova Lune, sur deux colonnes, ne tient pas à côté de DJ Pollen. Elle passe à la rangée suivante et laisse un trou.</figcaption>
         </figure>
         <figure class="vue">
-          <img style="max-height: 300px;" src="../assets/img/cours3/program-dense.png" alt="Le même programme avec dense : Duo Brume, dernier concert du HTML, remonte dans la case vide à droite de DJ Pollen, avant Nova Lune.">
-          <figcaption><strong>Avec <code>dense</code></strong> : Duo Brume, dernier du HTML, remonte dans le trou. Il s'affiche donc avant Nova Lune.</figcaption>
+          <img style="max-height: 300px;" src="../assets/img/cours3/program-dense.png" alt="Le même programme avec dense : Duo Brume, dernier concert du HTML, remonte dans la case vide à droite de DJ Pollen, avant Nova Lune. Sa pastille indique Tab 6, celle de Nova Lune, placée dessous, Tab 5.">
+          <figcaption><strong>Avec <code>dense</code></strong> : Duo Brume, dernier du HTML, remonte dans le trou. Pourtant, la touche Tab passe par Nova Lune (5) avant de remonter à Duo Brume (6).</figcaption>
         </figure>
       </div>
       <ul class="serre" style="margin-top: 14px;">
-        <li>L'ordre visuel ne suit plus celui du HTML. Le clavier et le lecteur d'écran, eux, suivent toujours le HTML</li>
+        <li>L'ordre visuel ne suit plus celui du HTML. Le clavier et le lecteur d'écran, eux, suivent toujours le HTML. Sur les captures, les pastilles « Tab » donnent l'ordre du focus. Essayez avec Tab dans la <a href="../demos/cours3/program/" target="_blank">démo</a></li>
         <li>À réserver aux contenus sans ordre de lecture : ici, les concerts ne sont pas triés par horaire</li>
       </ul>
     </div>
@@ -567,11 +590,40 @@ a {
 &lt;/html&gt;</code></pre>
         <div>
           <ul>
-            <li>Quatre classes de mise en page : <code>stack</code>, <code>cluster</code>, <code>with-sidebar</code> et <code>switcher</code></li>
+            <li>Quatre classes de mise en page : <code>stack</code>, <code>cluster</code>, <code>with-sidebar</code> et <code>switcher</code>. On les appelle des <strong>motifs</strong> (<em>layout patterns</em>) : des dispositions qui reviennent sur tous les sites</li>
             <li>Leurs noms viennent du site <a href="https://every-layout.dev/" target="_blank">Every Layout</a>. Rien n'oblige à les reprendre : l'important est qu'une classe corresponde à un motif de mise en page, réutilisable sur n'importe quel contenu</li>
             <li>Les deux navigations ont chacune un <code>aria-label</code> distinct : le lecteur d'écran les différencie</li>
           </ul>
           <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Quatre motifs, quatre besoins</h2>
+    <div class="corps">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;">
+        <div>
+          <svg viewBox="0 0 240 320" role="img" aria-label="Stack : trois blocs empilés avec le même espace, en large comme en étroit." style="width: 100%; height: auto; display: block;"><text x="0" y="16" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place large</text><rect x="0" y="24" width="240" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="12" y="36" width="216" height="26" rx="5" fill="#2ec4b6"/><rect x="12" y="72" width="216" height="26" rx="5" fill="#2ec4b6"/><rect x="12" y="108" width="216" height="26" rx="5" fill="#2ec4b6"/><text x="0" y="186" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place étroite</text><rect x="0" y="194" width="130" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="10" y="206" width="110" height="26" rx="5" fill="#2ec4b6"/><rect x="10" y="242" width="110" height="26" rx="5" fill="#2ec4b6"/><rect x="10" y="278" width="110" height="26" rx="5" fill="#2ec4b6"/></svg>
+          <p style="margin: 10px 0 4px; font-size: .8em;"><strong>Stack</strong></p>
+          <p style="margin: 0; font-size: .62em; line-height: 1.35;">Empiler des blocs avec le même espace entre eux. Le contenu d'une page, un formulaire, une carte.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 320" role="img" aria-label="Cluster : des pastilles de largeurs variées sur une ligne en large, sur deux lignes en étroit." style="width: 100%; height: auto; display: block;"><text x="0" y="16" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place large</text><rect x="0" y="24" width="240" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="12" y="75" width="40" height="22" rx="11" fill="#2ec4b6"/><rect x="60" y="75" width="60" height="22" rx="11" fill="#2ec4b6"/><rect x="128" y="75" width="34" height="22" rx="11" fill="#2ec4b6"/><rect x="170" y="75" width="50" height="22" rx="11" fill="#2ec4b6"/><text x="0" y="186" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place étroite</text><rect x="0" y="194" width="130" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="10" y="212" width="40" height="22" rx="11" fill="#2ec4b6"/><rect x="58" y="212" width="60" height="22" rx="11" fill="#2ec4b6"/><rect x="10" y="244" width="34" height="22" rx="11" fill="#2ec4b6"/><rect x="52" y="244" width="50" height="22" rx="11" fill="#2ec4b6"/></svg>
+          <p style="margin: 10px 0 4px; font-size: .8em;"><strong>Cluster</strong></p>
+          <p style="margin: 0; font-size: .62em; line-height: 1.35;">Aligner des éléments de largeurs différentes qui passent à la ligne. Des étiquettes, des boutons, un menu.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 320" role="img" aria-label="Sidebar : en large, une barre étroite à gauche et le contenu à droite ; en étroit, la barre au-dessus du contenu." style="width: 100%; height: auto; display: block;"><text x="0" y="16" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place large</text><rect x="0" y="24" width="240" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="12" y="36" width="60" height="100" rx="5" fill="#e2f7f4"/><rect x="12" y="36" width="60" height="100" rx="5" fill="none" stroke="#2ec4b6" stroke-width="2"/><rect x="82" y="36" width="146" height="100" rx="5" fill="#2ec4b6"/><text x="0" y="186" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place étroite</text><rect x="0" y="194" width="130" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="10" y="206" width="110" height="26" rx="5" fill="#e2f7f4"/><rect x="10" y="206" width="110" height="26" rx="5" fill="none" stroke="#2ec4b6" stroke-width="2"/><rect x="10" y="240" width="110" height="66" rx="5" fill="#2ec4b6"/></svg>
+          <p style="margin: 10px 0 4px; font-size: .8em;"><strong>Sidebar</strong></p>
+          <p style="margin: 0; font-size: .62em; line-height: 1.35;">Une colonne étroite à côté du contenu, qui passe au-dessus quand la place manque. Une navigation, des filtres.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 240 320" role="img" aria-label="Switcher : en large, trois blocs égaux sur une ligne ; en étroit, les trois empilés sur toute la largeur." style="width: 100%; height: auto; display: block;"><text x="0" y="16" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place large</text><rect x="0" y="24" width="240" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="12" y="61" width="68" height="50" rx="5" fill="#2ec4b6"/><rect x="86" y="61" width="68" height="50" rx="5" fill="#2ec4b6"/><rect x="160" y="61" width="68" height="50" rx="5" fill="#2ec4b6"/><text x="0" y="186" font-size="14" fill="#8a8fae" font-family="system-ui, sans-serif">Place étroite</text><rect x="0" y="194" width="130" height="124" rx="8" fill="none" stroke="#8a8fae" stroke-width="2" stroke-dasharray="6 4"/><rect x="10" y="206" width="110" height="26" rx="5" fill="#2ec4b6"/><rect x="10" y="242" width="110" height="26" rx="5" fill="#2ec4b6"/><rect x="10" y="278" width="110" height="26" rx="5" fill="#2ec4b6"/></svg>
+          <p style="margin: 10px 0 4px; font-size: .8em;"><strong>Switcher</strong></p>
+          <p style="margin: 0; font-size: .62em; line-height: 1.35;">Des blocs égaux sur une ligne, ou tous empilés, jamais à moitié. Des horaires, des tarifs, des chiffres clés.</p>
         </div>
       </div>
     </div>
@@ -661,12 +713,22 @@ body {
   border-radius: 0.75rem;
 }</code></pre>
         <div>
-          <ul>
+          <ul style="font-size: .9em;">
             <li><strong>Intrinsèque</strong> : c'est le contenu et la place disponible qui décident, pas la largeur de l'écran. Aucune media query</li>
-            <li><strong>Stack</strong> : un empilement vertical régulier. <code>.stack &gt; *</code> cible tous les enfants directs (<code>&gt;</code> : enfant direct, <code>*</code> : n'importe quel élément) pour retirer leurs marges : seul <code>gap</code> espace. Le modèle du projet fournit déjà une classe <code>.stack</code></li>
-            <li><strong>Cluster</strong> : les étiquettes de la fiche artiste, sous un nom réutilisable</li>
-            <li><strong>Sidebar</strong> et <strong>Switcher</strong> font basculer une mise en page sans media query : ce sont eux qui méritent qu'on s'y arrête</li>
+            <li><strong>Stack</strong> : un empilement régulier. <code>.stack &gt; *</code> retire les marges des enfants directs (<code>&gt;</code> : enfant direct, <code>*</code> : tout élément), seul <code>gap</code> espace</li>
+            <li><strong>Cluster</strong> : des éléments côte à côte qui passent à la ligne</li>
           </ul>
+          <div class="vues" style="grid-template-columns: auto 1fr; gap: 20px; margin-top: 10px;">
+            <figure class="vue">
+              <img src="../assets/img/cours3/stack.png" alt="La barre Navettes, Vélo, Parking : trois liens encadrés en pointillés, empilés avec le même espace entre chacun." style="height: 110px; box-shadow: none;">
+              <figcaption><strong>Stack</strong> : même <code>gap</code> partout</figcaption>
+            </figure>
+            <figure class="vue">
+              <img src="../assets/img/cours3/cluster-960.png" alt="Sur 960 px : Horaires, Accès, Accessibilité et FAQ sur une ligne." style="height: 34px; box-shadow: none;">
+              <img src="../assets/img/cours3/cluster-320.png" alt="Sur 320 px : Horaires, Accès et Accessibilité sur la première ligne, FAQ passe à la ligne." style="height: 56px; box-shadow: none; margin-top: 8px;">
+              <figcaption><strong>Cluster</strong> sur 960 px, puis 320 px</figcaption>
+            </figure>
+          </div>
           <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
