@@ -1,0 +1,41 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// Les maps Sass disparaissent à la compilation : on les
+// publie en custom properties, que le navigateur conserve.
+@layer tokens {
+  :root {
+    // La page accepte les thèmes clair et sombre
+    color-scheme: light dark;
+
+    // --palette-indigo-600, --palette-gray-0…
+    @each $name, $value in $palette {
+      --palette-#{$name}: #{$value};
+    }
+
+    // --color-primary… light-dark() prend le primitif clair
+    // ou sombre selon le thème choisi par l'utilisateur
+    @each $role, $light in $colors {
+      $dark: map.get($colors-dark, $role);
+
+      --color-#{$role}: light-dark(
+        var(--palette-#{$light}),
+        var(--palette-#{$dark})
+      );
+    }
+
+    @each $name, $value in $spaces {
+      --space-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $font-sizes {
+      --font-size-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $radius {
+      --radius-#{$name}: #{$value};
+    }
+
+    --font-family: "Outfit", system-ui, sans-serif;
+  }
+}

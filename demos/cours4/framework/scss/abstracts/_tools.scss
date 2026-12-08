@@ -1,19 +1,23 @@
-// Outils Sass : ils ne produisent aucun CSS tant qu'on ne
-// les appelle pas
 @use "sass:map";
 @use "sass:math";
 
-$breakpoints: (
-  "m": 48rem,
-  "l": 64rem,
-);
-
-// Convertit une mesure de maquette en rem (16 px = 1 rem)
-@function rem($px) {
-  @return math.div($px, 16px) * 1rem;
+// Fonction : calcule une valeur et la renvoie avec @return.
+// rem(24px) donne 1.5rem (1rem = 16 px par défaut).
+@function rem($pixels) {
+  @return math.div($pixels, 16px) * 1rem;
 }
 
-// Requête média à partir du nom d'un point de rupture
+// Points de rupture : un nom associé à une largeur
+$breakpoints: (
+  "s": rem(480px),
+  "m": rem(768px),
+  "l": rem(1024px),
+  "xl": rem(1280px),
+);
+
+// Mixin : insère des déclarations là où on l'inclut.
+// @content est remplacé par le bloc écrit entre accolades
+// à l'appel : @include from("m") { … }
 @mixin from($name) {
   @if not map.has-key($breakpoints, $name) {
     @error "Point de rupture inconnu : #{$name}";
@@ -24,8 +28,10 @@ $breakpoints: (
   }
 }
 
-// Anneau de focus visible et contrasté (critère WCAG 2.4.7)
-@mixin focus-ring($color: var(--color-focus)) {
-  outline: 3px solid $color;
-  outline-offset: 2px;
+// Anneau de focus commun à tous les éléments interactifs
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
 }

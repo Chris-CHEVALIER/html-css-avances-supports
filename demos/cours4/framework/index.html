@@ -3,42 +3,33 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Programme – Contrepoint</title>
-    <link rel="stylesheet" href="dist/ui.css">
+    <title>Billetterie – Contrepoint</title>
+    <meta name="description" content="Démo du cours 4 : le bouton du framework, du token au CSS compilé.">
+    <link rel="stylesheet" href="css/main.css">
   </head>
   <body>
-    <header class="container cluster mt-l">
-      <p><strong>Contrepoint</strong> · festival de musiques actuelles</p>
-      <a class="button button--ghost" href="#tickets">Billetterie</a>
-    </header>
+    <main id="content" class="container stack">
+      <h1>Contrepoint, du 12 au 14 juin</h1>
+      <p>Trois jours de musiques actuelles au bord du canal.</p>
+      <p><a class="button" href="#passes">Acheter un billet</a></p>
 
-    <main class="container stack mt-xl">
-      <h1>Le programme du samedi</h1>
-      <p class="card__meta">Trois scènes, de 16 h à 2 h du matin.</p>
-
-      <section class="grid-auto mt-l" aria-labelledby="stages">
-        <h2 id="stages" class="visually-hidden">Les scènes</h2>
-        <article class="card">
-          <h3 class="card__title">Scène du Canal</h3>
-          <p class="card__meta">18 h 30 · électro</p>
-          <p>Nina Arpège ouvre la soirée avec son nouvel album.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Chapiteau</h3>
-          <p class="card__meta">20 h · rock</p>
-          <p>Les Ondes Courtes, quatre guitares et un orgue.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Jardin</h3>
-          <p class="card__meta">22 h · jazz</p>
-          <p>Le trio Basse Continue joue jusqu'au bout de la nuit.</p>
-        </article>
+      <section class="stack" aria-labelledby="passes">
+        <h2 id="passes">Les pass</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">Pass journée</h3>
+              <a class="button button--ghost" href="#passes">Choisir</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">Pass 3 jours</h3>
+              <a class="button button--ghost" href="#passes">Choisir</a>
+            </div>
+          </article>
+        </div>
       </section>
-
-      <div id="tickets" class="cluster mt-l">
-        <a class="button" href="#tickets">Acheter un billet</a>
-        <a class="button button--accent" href="#tickets">Pass 3 jours</a>
-      </div>
     </main>
   </body>
 </html>

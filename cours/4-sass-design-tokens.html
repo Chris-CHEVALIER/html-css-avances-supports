@@ -9,130 +9,572 @@
   <link rel="stylesheet" href="../assets/css/theme.css">
   <style>
     .reveal .demo { display: inline-block; margin-top: 10px; font-size: 18px; font-weight: 700; }
+    .reveal .langue { display: inline-block; vertical-align: middle; margin-left: 12px; padding: 3px 12px; border-radius: 999px; font: 700 15px var(--police-code); letter-spacing: .04em; }
+    .reveal h3 .langue { font-size: 12px; padding: 2px 9px; margin-left: 8px; }
+    .reveal .langue.scss { background: #FCE7F3; color: #9D174D; }
+    .reveal .langue.css { background: #DBEAFE; color: #1E40AF; }
+    .reveal .langue.html { background: #FFEDD5; color: #9A3412; }
+    .reveal .note { font-size: 15px; line-height: 1.35; opacity: .75; margin: 4px 0 0; }
+    .reveal ul.serre > li { font-size: .74em; margin-bottom: 8px; }
+    .reveal .chaine { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
+    .reveal .chaine > div:not(.fleche-h) { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 14px; border-radius: 10px; background: var(--clair); border: 2px solid var(--bordure); font-size: 18px; text-align: center; }
+    .reveal .chaine > div span { font-size: 15px; opacity: .8; }
+    .reveal .chaine .outil { background: var(--accent-clair); border-color: var(--accent); }
+    .reveal .chaine.qualite .large { flex: 3; text-align: left; }
+    .reveal .chaine.qualite ol { margin: 6px 0 0 18px; font-size: 15px; line-height: 1.35; }
+    .reveal .chaine.qualite ol li { margin-bottom: 3px; }
+    .reveal .fleche-h { align-self: center; font-size: 28px; color: var(--accent-texte); font-weight: 700; }
+    .reveal .boite { padding: 12px 18px; border-radius: 10px; border: 2px solid var(--bordure); }
+    .reveal .boite h3 { font-size: 19px; margin-bottom: 10px; }
+    .reveal .boite.scss { border-color: #F9A8D4; }
+    .reveal .boite.css { border-color: #93C5FD; }
+    .reveal .niveaux { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
+    .reveal .niveau { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; border-radius: 10px; background: var(--clair); border: 2px solid var(--bordure); font-size: 16px; text-align: center; }
+    .reveal .niveau code { font-size: 15px; }
+    .reveal .niveau .etiquette { font-weight: 700; font-size: 18px; color: var(--accent-texte); }
+    .reveal .niveau .question { font-style: italic; }
+    .reveal .niveau .ou { font: 12px var(--police-code); opacity: .7; }
+    .reveal .niveau.rendu { justify-content: center; background: var(--blanc); }
+    .reveal .faux-bouton { display: inline-block; padding: 10px 18px; border-radius: 8px; background: oklch(55% 0.17 265deg); color: #fff; font-weight: 600; }
+    .reveal .pastille { display: inline-block; width: 46px; height: 30px; border-radius: 6px; vertical-align: middle; }
+    .reveal .pastille.mini { width: 26px; height: 18px; }
+    .reveal .gamme { display: grid; grid-template-columns: 280px repeat(5, 1fr); align-items: center; gap: 10px; margin-top: 12px; }
+    .reveal .gamme p { margin: 0; font-size: 16px; line-height: 1.3; }
+    .reveal .gamme div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+    .reveal .gamme .pastille { width: 100%; height: 40px; }
     .reveal .couches { display: flex; flex-direction: column; gap: 6px; }
-    .reveal .couches div { padding: 7px 16px; border-radius: 8px; font-size: 19px; background: var(--clair); border-left: 6px solid var(--accent); }
+    .reveal .couches div { padding: 7px 14px; border-radius: 8px; font-size: 17px; background: var(--clair); border-left: 6px solid var(--accent); }
     .reveal .couches div:last-child { border-left-color: var(--corail); background: var(--corail-clair); }
-    .reveal .fleche { text-align: center; font-size: 30px; color: var(--accent-texte); line-height: 1; padding-top: 50px; }
+    .reveal .rappel { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent-clair); color: var(--accent-texte); font-size: 14px; font-weight: 700; }
+    .reveal .schema-modules { display: block; width: 100%; max-height: 250px; margin-bottom: 10px; }
+    .reveal figure.vue { margin: 0; }
+    .reveal figure.vue img { display: block; width: auto; max-width: 100%; height: auto; max-height: 400px; border-radius: 10px; box-shadow: 0 6px 18px rgba(27, 30, 60, .25); margin: 0; }
+    .reveal figure.vue figcaption { font-size: 16px; line-height: 1.35; margin-top: 10px; opacity: .85; }
+    .reveal .vues { display: grid; gap: 28px; align-items: start; }
+    .reveal pre.sortie code { max-height: 330px; }
+    .reveal .corps pre.court code { max-height: 270px; }
   </style>
 </head>
 <body data-pied="HTML &amp; CSS avancés · Cours 4 · Sass, design tokens et qualité">
 <div class="reveal">
 <div class="slides">
 
-    <!-- ================================================================== -->
+  <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>Sass, design tokens et chaîne qualité</h1>
     <div class="sous-titre">
       <span class="code-module">HTML &amp; CSS avancés</span> – Cours 4<br>
       Chris CHEVALIER · chevalier@chris-freelance.com
     </div>
-    <aside class="notes">
-      Mercredi 14h, après la matinée de projet sur la structure des pages. Le cours prépare directement la suite de l'après-midi : chaque groupe démarre son framework avec cette architecture et cette chaîne qualité.
-    </aside>
   </section>
-
   <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">01</div>
-    <h2>Sass moderne</h2>
-    <div class="sous-titre">Ce que le préprocesseur apporte encore en 2026</div>
+    <h2>Sass</h2>
+    <div class="sous-titre">Écrire le CSS avec des outils de développeur</div>
   </section>
-
   <!-- ================================================================== -->
   <section>
-    <h2>Sass a-t-il encore sa place ?</h2>
+    <h2>Sass en une diapo</h2>
     <div class="corps">
-      <p><a href="https://sass-lang.com/documentation/" target="_blank">Sass</a> est un <strong>préprocesseur</strong> : on écrit du SCSS, un compilateur produit le CSS que lit le navigateur. Depuis, le CSS natif a rattrapé une partie de son retard.</p>
-      <div class="colonnes" style="margin-top: 18px;">
-        <div class="carte accent">
-          <h3>Devenu natif</h3>
-          <ul class="dense">
-            <li>Variables : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">custom properties</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting" target="_blank">Imbrication</a> des règles <span class="petit muet">(Baseline 2023)</span></li>
-            <li>Calculs : <code>calc()</code>, <code>clamp()</code>, <code>min()</code></li>
-            <li>Couleurs dérivées : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a></li>
+      <p class="dense"><strong>Sass</strong> est un préprocesseur. J'écris des fichiers <code>.scss</code>, un compilateur les transforme en un fichier <code>.css</code> : c'est le seul que lit le navigateur.</p>
+      <p class="note">SCSS signifie <em>Sassy CSS</em> (« CSS qui a du style ») : la syntaxe de Sass la plus proche du CSS. Sass : <em>Syntactically Awesome Style Sheets</em>.</p>
+      <div class="chaine">
+        <div><strong>main.scss</strong><span>et ses partials</span></div>
+        <div class="fleche-h">→</div>
+        <div class="outil"><strong>Compilateur Sass</strong><span><code>npm run dev</code></span></div>
+        <div class="fleche-h">→</div>
+        <div><strong>main.css</strong><span>un seul fichier</span></div>
+        <div class="fleche-h">→</div>
+        <div><strong>Navigateur</strong><span>applique le CSS</span></div>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 12px;">
+        <div class="boite scss">
+          <h3>Disparaît à la compilation <span class="langue scss">SCSS</span></h3>
+          <ul class="serre">
+            <li>Variables Sass : <code>$space-m</code></li>
+            <li>Maps : des listes de clés et de valeurs</li>
+            <li>Boucles <code>@each</code>, fonctions et mixins</li>
+            <li>Imbrication des règles (<em>nesting</em>)</li>
           </ul>
         </div>
-        <div class="carte corail">
-          <h3>Propre à Sass</h3>
-          <ul class="dense">
-            <li><strong>Modules</strong> : un fichier par composant, des noms isolés</li>
-            <li><strong>Maps</strong> et <strong>boucles</strong> pour générer des classes</li>
-            <li><strong>Fonctions</strong> et <strong>mixins</strong> réutilisables</li>
-            <li>Erreurs <strong>à la compilation</strong>, avant la mise en ligne</li>
+        <div class="boite css">
+          <h3>Reste dans le navigateur <span class="langue css">CSS</span></h3>
+          <ul class="serre">
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Custom properties</a> : <code>--space-m</code>, les variables natives du CSS, modifiables pendant la visite</li>
+            <li><code>@layer</code>, <code>light-dark()</code>, media queries</li>
           </ul>
         </div>
       </div>
-      <div class="encadre" style="margin-top: 20px;">
-        Notre règle : ce qui doit vivre dans le navigateur (thème, valeurs modifiables en JS) passe par le CSS natif. Ce qui sert à <strong>écrire</strong> le CSS passe par Sass.
+      <p class="encadre" style="margin-top: 12px; font-size: .78em; padding-top: 10px; padding-bottom: 10px;">Ma règle : Sass prépare le code, le navigateur applique les valeurs. Ce qui doit changer pendant la visite (le thème sombre) devient une custom property.</p>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le modèle du projet</h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1.05fr 1fr; gap: 30px;">
+        <pre class="mini sortie" data-titre="Arborescence du modèle"><code class="language-plaintext">src/scss/
+├── main.scss          ← le seul fichier compilé
+├── _layer-order.scss
+├── abstracts/         ← outils Sass
+│   ├── _index.scss
+│   ├── _mixins.scss
+│   └── _tokens.scss
+├── layers/            ← une couche @layer par fichier
+│   ├── _reset.scss
+│   ├── _tokens.scss
+│   ├── _base.scss
+│   ├── _layout.scss
+│   └── _utilities.scss
+└── components/        ← un fichier par composant
+    ├── _index.scss
+    ├── _button.scss
+    └── _card.scss</code></pre>
+        <ul class="serre">
+          <li><strong>Partial</strong> : un fichier dont le nom commence par <code>_</code>. Il n'est jamais compilé seul, un autre fichier le charge</li>
+          <li>⚠️ <code>main.scss</code> n'a pas de <code>_</code> : c'est <strong>le seul fichier compilé</strong>. Il charge tous les autres</li>
+          <li>La démo de ce cours part de ce modèle et le fait évoluer. Vous pourrez refaire chaque étape dans votre dépôt</li>
+        </ul>
       </div>
     </div>
   </section>
-
   <!-- ================================================================== -->
   <section>
-    <h2>Variable Sass ou custom property ?</h2>
+    <h2>Compiler</h2>
     <div class="corps">
-      <table>
-        <tr><th></th><th>Variable Sass <code style="background:none;color:#fff">$space-m</code></th><th>Custom property <code style="background:none;color:#fff">--space-m</code></th></tr>
-        <tr><td><strong>Existe</strong></td><td>À la compilation, puis disparaît</td><td>Dans le navigateur, à l'exécution</td></tr>
-        <tr><td><strong>Cascade</strong></td><td>Aucune : une valeur par portée Sass</td><td>Héritée et redéfinissable par sélecteur ou media query</td></tr>
-        <tr><td><strong>JavaScript</strong></td><td>Inaccessible</td><td>Lisible et modifiable (<code>style.setProperty</code>)</td></tr>
-        <tr><td><strong>Dans <code>@media</code></strong></td><td>Oui : <code>(width &gt;= $bp-m)</code></td><td>Non : <code>var()</code> est refusé dans une condition</td></tr>
-        <tr><td><strong>Idéale pour</strong></td><td>Points de rupture, listes à parcourir</td><td>Couleurs, espaces, thèmes clair et sombre</td></tr>
-      </table>
-      <div class="encadre neutre" style="margin-top: 20px;">
-        Les deux se complètent : nos tokens sont <strong>déclarés en Sass</strong> (maps) puis <strong>publiés en custom properties</strong> par une boucle.
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les modules : <code>@use</code> et <code>@forward</code></h2>
-    <div class="corps">
-      <div class="colonnes">
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 28px;">
         <div>
-          <ul>
-            <li><a href="https://sass-lang.com/documentation/at-rules/use/" target="_blank"><code>@use "chemin"</code></a> charge un fichier <strong>une seule fois</strong> et range ses membres sous un <strong>espace de noms</strong> : <code>tools.rem()</code></li>
-            <li><a href="https://sass-lang.com/documentation/at-rules/forward/" target="_blank"><code>@forward</code></a> réexporte les membres d'un fichier, par exemple depuis un <code>_index.scss</code></li>
-            <li>Un <strong>partial</strong> commence par <code>_</code> : il n'est jamais compilé seul, seulement chargé</li>
-            <li>Modules intégrés : <code>sass:map</code>, <code>sass:math</code>, <code>sass:color</code>…</li>
-          </ul>
+          <pre class="mini sortie" data-titre="Terminal"><code class="language-plaintext">$ npm install
+$ npm run dev
+
+&gt; my-framework@0.1.0 dev
+&gt; node scripts/build.mjs --watch
+
+Site construit dans dist/ (17:46:24)
+Site servi sur http://localhost:4173
+Site construit dans dist/ (17:46:28)</code></pre>
+          <pre class="mini sortie" data-titre="Terminal : une faute de frappe"><code class="language-plaintext">Undefined mixin.
+   ╷
+17 │     @include focus-rng;
+   │     ^^^^^^^^^^^^^^^^^^
+   ╵
+  src/scss/components/_button.scss 17:5  @forward
+  src/scss/components/_index.scss 1:1    @use
+  src/scss/main.scss 8:1                 root stylesheet</code></pre>
         </div>
-        <div>
-          <div class="encadre corail">
-            <strong><code>@import</code> est déprécié</strong> dans <a href="https://sass-lang.com/documentation/breaking-changes/import/" target="_blank">Dart Sass</a> et disparaîtra en version 3. Il chargeait tout dans un espace global : collisions de noms, CSS dupliqué, ordre fragile.
-          </div>
-          <div class="encadre neutre" style="margin-top: 14px;">
-            Pour migrer un ancien projet : <a href="https://sass-lang.com/documentation/cli/migrator/" target="_blank"><code>npx sass-migrator module</code></a>. LibSass et node-sass sont abandonnés : seul <strong>Dart Sass</strong> (paquet <code>sass</code>) est maintenu.
-          </div>
-        </div>
+        <ul class="serre">
+          <li><code>npm install</code>, une seule fois après le clonage : il installe Sass et les outils listés dans le <code>package.json</code> du modèle. Pas besoin de <code>npm init</code>, le fichier existe déjà</li>
+          <li><code>npm run dev</code> compile <code>src/scss/main.scss</code> vers <code>dist/css/main.css</code> et sert le site sur <code>localhost:4173</code></li>
+          <li>Il recompile à chaque enregistrement : c'est la seconde ligne « Site construit »</li>
+          <li>Une faute de frappe arrête la compilation et donne le fichier et la ligne. L'erreur est trouvée avant la mise en ligne</li>
+          <li>Ne modifiez jamais <code>dist/</code> : il est recréé à chaque compilation</li>
+          <li>Le CSS produit est <strong>minifié</strong> : tout sur une ligne, sans espaces ni commentaires, pour un fichier plus léger. Il commence par <code>@layer reset,tokens,…</code></li>
+        </ul>
       </div>
     </div>
   </section>
-
   <!-- ================================================================== -->
   <section>
-    <h2>Fonctions et mixins</h2>
+    <h2>Du SCSS au CSS <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <p class="dense" style="font-size: .8em;">À gauche, le bouton fourni par le modèle. À droite, le CSS que Sass en produit, ici sans minification pour être lisible.</p>
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+        <pre class="mini court" data-fichier="demos-etapes/cours4/depart/framework/scss/components/_button.scss" data-titre="framework/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts" as *;
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-m);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    @include focus-ring;
+
+    &amp;:hover {
+      background: color-mix(in oklch, var(--color-primary), black 15%);
+    }
+
+    &amp;--ghost {
+      background: transparent;
+      color: var(--color-primary);
+    }
+  }
+}</code></pre>
+        <pre class="mini sortie court" data-titre="dist/css/main.css (extrait, CSS produit)"><code class="language-css">@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-m);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  .button:hover {
+    background: color-mix(in oklch, var(--color-primary), black 15%);
+  }
+  .button--ghost {
+    background: transparent;
+    color: var(--color-primary);
+  }
+}</code></pre>
+      </div>
+      <ul class="serre" style="margin-top: 4px;">
+        <li><strong>Imbrication</strong> (<em>nesting</em>) : <code>&amp;</code> reprend le sélecteur parent. <code>&amp;:hover</code> devient <code>.button:hover</code> et <code>&amp;--ghost</code> devient <code>.button--ghost</code></li>
+        <li><code>@include focus-ring</code> est remplacé par les déclarations du mixin</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">02</div>
+    <h2>Design tokens</h2>
+    <div class="sous-titre">Des décisions de design nommées</div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Trois niveaux de tokens</h2>
+    <div class="corps">
+      <p class="dense">Un <strong>design token</strong> est une décision de design nommée : une couleur, un espace, un rayon. Designers et développeurs utilisent le même nom. Dans Figma, ce sont les variables.</p>
+      <div class="niveaux">
+        <div class="niveau">
+          <span class="etiquette">Primitif</span>
+          <code>indigo-600</code>
+          <span class="pastille" style="background: oklch(55% 0.17 265deg);"></span>
+          <span class="question">Quelle valeur ?</span>
+          <span class="ou">tokens/_primitives.scss</span>
+        </div>
+        <div class="fleche-h">→</div>
+        <div class="niveau">
+          <span class="etiquette">Sémantique</span>
+          <code>--color-primary</code>
+          <span class="role">la couleur principale</span>
+          <span class="question">À quoi sert-elle ?</span>
+          <span class="ou">tokens/_semantic.scss</span>
+        </div>
+        <div class="fleche-h">→</div>
+        <div class="niveau">
+          <span class="etiquette">Composant</span>
+          <code>--button-background</code>
+          <span class="role">le fond du bouton</span>
+          <span class="question">Où l'utilise-t-on ?</span>
+          <span class="ou">components/_button.scss</span>
+        </div>
+        <div class="fleche-h">→</div>
+        <div class="niveau rendu">
+          <span class="faux-bouton">Acheter un billet</span>
+        </div>
+      </div>
+      <ul class="serre" style="margin-top: 16px;">
+        <li>Règle : un composant n'utilise jamais un primitif. En thème sombre, <code>--color-primary</code> pointe vers <code>indigo-300</code> <span class="pastille mini" style="background: oklch(78% 0.1 265deg);"></span> et le bouton suit sans qu'on le touche</li>
+        <li>Dans le modèle, <code>abstracts/_tokens.scss</code> mélange les deux premiers niveaux : des rôles avec des valeurs en dur. La démo le découpe en deux fichiers</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2><code>oklch()</code> : une couleur comme on la voit</h2>
+    <div class="corps">
+      <p class="dense"><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch()</code></a> décrit une couleur par trois nombres. Son nom vient de l'espace de couleurs Oklab et de LCH : <em>Lightness, Chroma, Hue</em>, soit luminosité, chroma et teinte.</p>
+        <div class="gamme"><p><strong>L : luminosité</strong><br>en %, de 0 (noir) à 100 (blanc)</p><div><span class="pastille" style="background: oklch(30% 0.17 265deg);"></span><code>30%</code></div><div><span class="pastille" style="background: oklch(45% 0.17 265deg);"></span><code>45%</code></div><div><span class="pastille" style="background: oklch(60% 0.17 265deg);"></span><code>60%</code></div><div><span class="pastille" style="background: oklch(75% 0.17 265deg);"></span><code>75%</code></div><div><span class="pastille" style="background: oklch(90% 0.17 265deg);"></span><code>90%</code></div></div>
+        <div class="gamme"><p><strong>C : chroma</strong><br>l'intensité, de 0 (gris) à environ 0,37</p><div><span class="pastille" style="background: oklch(60% 0 265deg);"></span><code>0</code></div><div><span class="pastille" style="background: oklch(60% 0.05 265deg);"></span><code>0.05</code></div><div><span class="pastille" style="background: oklch(60% 0.1 265deg);"></span><code>0.1</code></div><div><span class="pastille" style="background: oklch(60% 0.15 265deg);"></span><code>0.15</code></div><div><span class="pastille" style="background: oklch(60% 0.2 265deg);"></span><code>0.2</code></div></div>
+        <div class="gamme"><p><strong>H : teinte</strong><br>un angle en degrés sur le cercle des couleurs</p><div><span class="pastille" style="background: oklch(65% 0.15 25deg);"></span><code>25deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 85deg);"></span><code>85deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 145deg);"></span><code>145deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 205deg);"></span><code>205deg</code></div><div><span class="pastille" style="background: oklch(65% 0.15 265deg);"></span><code>265deg</code></div></div>
+      <ul class="serre" style="margin-top: 10px;">
+        <li>Exemple : <code>oklch(55% 0.17 265deg)</code> est un bleu indigo de luminosité moyenne, assez intense</li>
+        <li>L'intérêt : à luminosité égale, deux teintes ont le même contraste perçu. Une gamme se décline en ne changeant que L</li>
+      </ul>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Les primitifs <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/abstracts/_tools.scss" data-titre="framework/scss/abstracts/_tools.scss"><code class="language-scss" data-line-numbers="">// Outils Sass : ils ne produisent aucun CSS tant qu'on ne
-// les appelle pas
-@use "sass:map";
-@use "sass:math";
-
-$breakpoints: (
-  "m": 48rem,
-  "l": 64rem,
+        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_primitives.scss" data-titre="framework/scss/tokens/_primitives.scss"><code class="language-scss" data-line-numbers="">// Primitifs : les valeurs brutes de la charte. Leur nom dit
+// ce qu'elles sont, jamais à quoi elles servent.
+// Couleurs : teinte puis intensité, de 0 (très clair) à 950
+// (très foncé), comme dans la plupart des frameworks.
+$palette: (
+  "indigo-300": oklch(78% 0.1 265deg),
+  "indigo-600": oklch(55% 0.17 265deg),
+  "gray-0": oklch(99% 0 0deg),
+  "gray-100": oklch(96% 0.01 265deg),
+  "gray-300": oklch(88% 0.01 265deg),
+  "gray-600": oklch(45% 0.02 265deg),
+  "gray-800": oklch(25% 0.02 265deg),
+  "gray-950": oklch(16% 0.02 265deg),
 );
 
-// Convertit une mesure de maquette en rem (16 px = 1 rem)
-@function rem($px) {
-  @return math.div($px, 16px) * 1rem;
+$spaces: (
+  "2xs": 0.25rem,
+  "xs": 0.5rem,
+  "s": 0.75rem,
+  "m": 1rem,
+  "l": 1.5rem,
+  "xl": 2.5rem,
+  "2xl": 4rem,
+);
+
+// Tailles fluides : minimum, valeur préférée, maximum
+$font-sizes: (
+  "s": clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem),
+  "m": clamp(1rem, 0.95rem + 0.25vw, 1.125rem),
+  "l": clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem),
+  "xl": clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem),
+);
+
+$radius: (
+  "s": 0.25rem,
+  "m": 0.5rem,
+  "l": 1rem,
+);</code></pre>
+        <div>
+          <ul class="serre">
+            <li>Une <strong>map</strong> associe des clés à des valeurs : <code>("clé": valeur, …)</code>. C'est l'équivalent d'un objet JavaScript, entre parenthèses</li>
+            <li>Son intérêt : toute une famille de tokens sous un seul nom, qu'une boucle pourra parcourir</li>
+            <li><code>indigo-600</code> : la teinte puis l'intensité, de 0 (très clair) à 950 (très foncé). C'est la convention de la plupart des frameworks</li>
+            <li>Les noms <code>_primitives.scss</code> et <code>_semantic.scss</code> sont une convention, pas une obligation. Le <code>_</code> en fait des partials</li>
+          </ul>
+          <a class="demo" href="../demos/cours4/framework/" target="_blank">↗ Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Les sémantiques <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_semantic.scss" data-titre="framework/scss/tokens/_semantic.scss"><code class="language-scss" data-line-numbers="">// Sémantiques : le rôle de chaque couleur dans l'interface.
+// La valeur est le nom d'un primitif, une clé de $palette.
+$colors: (
+  "primary": "indigo-600",
+  "primary-contrast": "gray-0",
+  "text": "gray-800",
+  "text-muted": "gray-600",
+  "surface": "gray-0",
+  "surface-alt": "gray-100",
+  "border": "gray-300",
+);
+
+// Thème sombre : les mêmes rôles, d'autres primitifs
+$colors-dark: (
+  "primary": "indigo-300",
+  "primary-contrast": "gray-950",
+  "text": "gray-100",
+  "text-muted": "gray-300",
+  "surface": "gray-950",
+  "surface-alt": "gray-800",
+  "border": "gray-600",
+);</code></pre>
+        <div>
+          <ul class="serre">
+            <li>Chaque rôle désigne un primitif par son nom, entre guillemets : c'est une clé de <code>$palette</code>, pas encore une couleur</li>
+            <li><code>$colors-dark</code> reprend exactement les mêmes rôles avec d'autres primitifs. C'est tout ce qu'il faut écrire pour le thème sombre</li>
+            <li><code>primary-contrast</code> : la couleur du texte posé sur la couleur principale. Vérifiez son contraste : 4,5:1 pour du texte (<a href="https://www.w3.org/WAI/WCAG22/quickref/#contrast-minimum" target="_blank">critère 1.4.3</a>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Les modules Sass : <code>@use</code> et <code>@forward</code> <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+          <svg class="schema-modules" viewBox="0 0 560 330" role="img" aria-label="components/_button.scss charge abstracts/_index.scss avec @use. abstracts/_index.scss transmet tokens/_index.scss et _tools.scss avec @forward. tokens/_index.scss transmet _primitives.scss et _semantic.scss avec @forward.">
+  <defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B1E3C"/></marker></defs>
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="13" fill="#1B1E3C">
+    <rect x="160" y="6" width="240" height="40" rx="8" fill="#FFEDE6" stroke="#FF7A59" stroke-width="2"/>
+    <text x="280" y="31" text-anchor="middle">components/_button.scss</text>
+    <rect x="160" y="106" width="240" height="40" rx="8" fill="#E2F7F4" stroke="#2EC4B6" stroke-width="2"/>
+    <text x="280" y="131" text-anchor="middle">abstracts/_index.scss</text>
+    <rect x="20" y="206" width="220" height="40" rx="8" fill="#E2F7F4" stroke="#2EC4B6" stroke-width="2"/>
+    <text x="130" y="231" text-anchor="middle">tokens/_index.scss</text>
+    <rect x="340" y="206" width="200" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
+    <text x="440" y="231" text-anchor="middle">abstracts/_tools.scss</text>
+    <rect x="0" y="284" width="150" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
+    <text x="75" y="309" text-anchor="middle">_primitives</text>
+    <rect x="170" y="284" width="150" height="40" rx="8" fill="#F2F3F9" stroke="#8A90B8" stroke-width="2"/>
+    <text x="245" y="309" text-anchor="middle">_semantic</text>
+  </g>
+  <g stroke="#1B1E3C" stroke-width="2" fill="none" marker-end="url(#pointe)">
+    <path d="M280 46 V102"/>
+    <path d="M230 146 L150 202"/>
+    <path d="M330 146 L420 202"/>
+    <path d="M110 246 L80 280"/>
+    <path d="M150 246 L230 280"/>
+  </g>
+  <g font-family="Outfit, Arial, sans-serif" font-size="14" font-weight="700">
+    <text x="292" y="80" fill="#C2410C">@use "../abstracts" as *</text>
+    <text x="118" y="178" fill="#0B7A70">@forward</text>
+    <text x="388" y="178" fill="#0B7A70">@forward</text>
+    <text x="150" y="272" fill="#0B7A70">@forward</text>
+  </g>
+</svg>
+          <pre class="mini" data-fichier="web/demos/cours4/framework/scss/abstracts/_index.scss" data-titre="framework/scss/abstracts/_index.scss"><code class="language-scss" data-line-numbers="">// Un seul @use "../abstracts" donne accès aux tokens et aux
+// outils : @forward transmet sans rien utiliser lui-même.
+@forward "../tokens";
+@forward "tools";</code></pre>
+        </div>
+        <ul class="serre">
+          <li><code>@use</code> charge un fichier pour <strong>s'en servir</strong>. Ses membres sont rangés sous un <strong>espace de noms</strong>, le nom du fichier : <code>abstracts.rem(24px)</code>, <code>abstracts.$colors</code></li>
+          <li><code>as *</code> retire ce préfixe : on écrit simplement <code>rem(24px)</code></li>
+          <li><code>@forward</code> ne s'en sert pas : il <strong>transmet</strong> les membres d'un autre fichier à celui qui le chargera. Un <code>_index.scss</code> sert ainsi de sommaire à son dossier</li>
+          <li><code>@use "../tokens"</code> chargera <code>tokens/_index.scss</code> : Sass cherche ce fichier quand on lui donne un dossier</li>
+          <li><code>@import</code> est obsolète et sera supprimé : utilisez toujours <code>@use</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Publier les tokens en custom properties <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/layers/_tokens.scss" data-titre="framework/scss/layers/_tokens.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
+@use "../abstracts" as *;
+
+// Les maps Sass disparaissent à la compilation : on les
+// publie en custom properties, que le navigateur conserve.
+@layer tokens {
+  :root {
+    // La page accepte les thèmes clair et sombre
+    color-scheme: light dark;
+
+    // --palette-indigo-600, --palette-gray-0…
+    @each $name, $value in $palette {
+      --palette-#{$name}: #{$value};
+    }
+
+    // --color-primary… light-dark() prend le primitif clair
+    // ou sombre selon le thème choisi par l'utilisateur
+    @each $role, $light in $colors {
+      $dark: map.get($colors-dark, $role);
+
+      --color-#{$role}: light-dark(
+        var(--palette-#{$light}),
+        var(--palette-#{$dark})
+      );
+    }
+
+    @each $name, $value in $spaces {
+      --space-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $font-sizes {
+      --font-size-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $radius {
+      --radius-#{$name}: #{$value};
+    }
+
+    --font-family: "Outfit", system-ui, sans-serif;
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li><code>@each $name, $value in $palette</code> parcourt la map : une custom property par clé. La map fournit les données, la boucle répète la ligne</li>
+            <li><code>#{…}</code> (interpolation) insère une variable Sass dans un nom ou un texte : <code>--palette-#{$name}</code> devient <code>--palette-indigo-600</code></li>
+            <li><code>map.get($colors-dark, $role)</code> lit une valeur dans une map, grâce au module intégré <code>sass:map</code></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color-scheme" target="_blank"><code>color-scheme</code></a><code>: light dark</code> annonce que la page accepte les deux thèmes</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/light-dark" target="_blank"><code>light-dark(a, b)</code></a> renvoie <code>a</code> en thème clair et <code>b</code> en thème sombre, selon le réglage du système de l'utilisateur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le CSS produit <span class="langue css">CSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini sortie court" data-titre="dist/css/main.css (extrait, CSS produit)"><code class="language-css">@layer tokens {
+  :root {
+    color-scheme: light dark;
+    --palette-indigo-300: oklch(78% 0.1 265deg);
+    --palette-indigo-600: oklch(55% 0.17 265deg);
+    --palette-gray-0: oklch(99% 0 0deg);
+    --palette-gray-100: oklch(96% 0.01 265deg);
+    --palette-gray-300: oklch(88% 0.01 265deg);
+    --palette-gray-600: oklch(45% 0.02 265deg);
+    --palette-gray-800: oklch(25% 0.02 265deg);
+    --palette-gray-950: oklch(16% 0.02 265deg);
+    --color-primary: light-dark(
+      var(--palette-indigo-600),
+      var(--palette-indigo-300)
+    );
+    --color-primary-contrast: light-dark(
+      var(--palette-gray-0),
+      var(--palette-gray-950)
+    );
+    --color-text: light-dark(
+      var(--palette-gray-800),
+      var(--palette-gray-100)
+    );
+    /* … */
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li>Les maps et les boucles ont disparu : il ne reste que des <strong>custom properties</strong>, que le navigateur conserve</li>
+            <li>Le sémantique pointe vers le primitif avec <code>var()</code>. Changer <code>--palette-indigo-600</code> dans les DevTools met à jour <code>--color-primary</code> et tout ce qui l'utilise</li>
+            <li>Pour les voir : DevTools, onglet <strong>Éléments</strong>, sélectionnez <code>&lt;html&gt;</code></li>
+          </ul>
+          <a class="demo" href="../demos/cours4/framework/css/main.css" target="_blank">↗ Voir tout le CSS compilé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">03</div>
+    <h2>Le bouton du framework</h2>
+    <div class="sous-titre">Fonctions, mixins et composant</div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Fonctions et mixins <span class="langue scss">SCSS</span></h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/abstracts/_tools.scss" data-titre="framework/scss/abstracts/_tools.scss"><code class="language-scss" data-line-numbers="">@use "sass:map";
+@use "sass:math";
+
+// Fonction : calcule une valeur et la renvoie avec @return.
+// rem(24px) donne 1.5rem (1rem = 16 px par défaut).
+@function rem($pixels) {
+  @return math.div($pixels, 16px) * 1rem;
 }
 
-// Requête média à partir du nom d'un point de rupture
+// Points de rupture : un nom associé à une largeur
+$breakpoints: (
+  "s": rem(480px),
+  "m": rem(768px),
+  "l": rem(1024px),
+  "xl": rem(1280px),
+);
+
+// Mixin : insère des déclarations là où on l'inclut.
+// @content est remplacé par le bloc écrit entre accolades
+// à l'appel : @include from("m") { … }
 @mixin from($name) {
   @if not map.has-key($breakpoints, $name) {
     @error "Point de rupture inconnu : #{$name}";
@@ -143,627 +585,243 @@ $breakpoints: (
   }
 }
 
-// Anneau de focus visible et contrasté (critère WCAG 2.4.7)
-@mixin focus-ring($color: var(--color-focus)) {
-  outline: 3px solid $color;
-  outline-offset: 2px;
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://sass-lang.com/documentation/at-rules/function/" target="_blank"><code>@function</code></a> renvoie une <strong>valeur</strong> : <code>rem(24px)</code> donne <code>1.5rem</code></li>
-            <li><code>math.div</code> remplace le <code>/</code>, réservé aux séparateurs CSS (<code>grid-area: 1 / 3</code>)</li>
-            <li><a href="https://sass-lang.com/documentation/at-rules/mixin/" target="_blank"><code>@mixin</code></a> produit des <strong>déclarations</strong>, insérées par <code>@include</code></li>
-            <li><code>@content</code> reçoit le bloc écrit à l'appel</li>
-            <li><code>@error</code> arrête la compilation sur un nom inconnu</li>
-          </ul>
-          <a class="demo" href="../demos/cours4/framework/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Compiler</h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <pre class="compact" data-titre="Terminal"><code class="language-bash">npm install --save-dev sass
-npx sass scss/main.scss dist/ui.css
-npx sass --watch scss/main.scss dist/ui.css</code></pre>
-          <ul class="dense">
-            <li><code>--watch</code> recompile à chaque enregistrement</li>
-            <li><code>--style=compressed</code> minifie pour la production</li>
-            <li>Une erreur de compilation donne le fichier et la ligne</li>
-          </ul>
-        </div>
-        <div>
-          <div class="carte accent">
-            <h3>Avec Vite</h3>
-            <a href="https://vite.dev/guide/features.html#css-pre-processors" target="_blank">Vite</a> compile le SCSS dès qu'on installe <code>sass</code> : on écrit <code>&lt;link rel="stylesheet" href="/scss/main.scss"&gt;</code> et le serveur de développement recharge la page à chaud.
-          </div>
-          <div class="encadre corail" style="margin-top: 16px;">
-            Ne modifiez jamais <code>dist/</code> à la main : il est écrasé à la compilation suivante.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les scripts du projet</h2>
-    <div class="corps">
-      <div class="colonnes code-large">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/package.json" data-titre="framework/package.json"><code class="language-json" data-line-numbers="">{
-  "name": "contrepoint-ui",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "sass --no-source-map scss/main.scss dist/ui.css",
-    "watch": "sass --watch scss/main.scss dist/ui.css",
-    "lint:css": "stylelint \"scss/**/*.scss\"",
-    "lint:html": "html-validate \"*.html\"",
-    "lint": "npm run lint:css &amp;&amp; npm run lint:html",
-    "test": "playwright test",
-    "serve": "http-server -p 4173 -c-1 ."
-  },
-  "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.1",
-    "html-validate": "^11.22.1",
-    "http-server": "^14.1.1",
-    "sass": "^1.108.2",
-    "stylelint": "^18.1.0",
-    "stylelint-config-standard-scss": "^18.0.0"
+// Anneau de focus commun à tous les éléments interactifs
+@mixin focus-ring {
+  &amp;:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
   }
 }</code></pre>
         <div>
-          <ul class="dense">
-            <li><code>npm run build</code> : une compilation</li>
-            <li><code>npm run watch</code> : compilation continue pendant le développement</li>
-            <li><code>npm run lint</code> : Stylelint puis html-validate</li>
-            <li><code>npm test</code> : tests Playwright</li>
-            <li>Toutes les dépendances sont de <strong>développement</strong> : rien n'est envoyé au navigateur</li>
+          <ul class="serre">
+            <li><code>@function</code> calcule une <strong>valeur</strong> et la renvoie avec <code>@return</code> : <code>rem(44px)</code> donne <code>2.75rem</code>. <code>math.div</code> divise, car <code>/</code> sert déjà de séparateur en CSS</li>
+            <li><code>@mixin</code> insère des <strong>déclarations</strong> là où on écrit <code>@include</code>. Le bloc écrit entre accolades à l'appel prend la place de <code>@content</code></li>
+            <li><code>$breakpoints</code> est une map : le mixin retrouve la largeur par son nom. Les largeurs sont écrites en px, la fonction les convertit en rem</li>
+            <li><code>@error</code> arrête la compilation sur un nom inconnu : <code>from("md")</code> échoue avec un message clair</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">02</div>
-    <h2>Variables et couleurs</h2>
-    <div class="sous-titre">Custom properties, @property, oklch()</div>
-  </section>
-
-
   <!-- ================================================================== -->
   <section>
-    <h2>Un billet et ses réglages</h2>
+    <h2>Le composant bouton <span class="langue scss">SCSS</span></h2>
     <div class="corps">
       <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/colors/index.html" data-titre="colors/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/components/_button.scss" data-titre="framework/scss/components/_button.scss"><code class="language-scss" data-line-numbers="">@use "../abstracts" as *;
+
+@layer components {
+  .button {
+    // Tokens de composant : une variante ne change qu'eux
+    --button-background: var(--color-primary);
+    --button-text: var(--color-primary-contrast);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    inline-size: 100%;
+    min-block-size: rem(44px);
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-m);
+    background: var(--button-background);
+    color: var(--button-text);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    @include focus-ring;
+
+    // Toute la largeur sur mobile, sa largeur dès 480 px
+    @include from("s") {
+      inline-size: auto;
+    }
+
+    // color-mix() : la couleur primaire mélangée à 15 % de
+    // noir, calculée par le navigateur
+    &amp;:hover {
+      --button-background: color-mix(
+        in oklch,
+        var(--color-primary),
+        black 15%
+      );
+    }
+
+    &amp;--ghost {
+      --button-background: transparent;
+      --button-text: var(--color-primary);
+    }
+
+    &amp;--ghost:hover {
+      --button-background: var(--color-surface-alt);
+    }
+  }
+}</code></pre>
+        <div>
+          <ul class="serre">
+            <li>Les tokens de composant <code>--button-*</code> : la variante <code>--ghost</code> ne change que ces deux valeurs</li>
+            <li><code>rem(44px)</code> : une cible tactile de 44 px au moins</li>
+            <li><code>@include from("s") { inline-size: auto; }</code> devient <code>@media (width &gt;= 30rem) { .button { inline-size: auto; } }</code>. Le bloc a pris la place de <code>@content</code></li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/color-mix" target="_blank"><code>color-mix()</code></a> produit une <strong>couleur dérivée</strong> : un mélange de deux couleurs, calculé par le navigateur. Ce n'est pas un dégradé</li>
+            <li><code>@layer components { … }</code> range les règles du partial dans sa couche</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Le bouton dans la page <span class="langue html">HTML</span></h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1.6fr 1fr; gap: 28px;">
+        <pre class="mini" data-fichier="web/demos/cours4/framework/index.html" data-titre="framework/index.html"><code class="language-html" data-line-numbers="">&lt;!doctype html&gt;
 &lt;html lang="fr"&gt;
   &lt;head&gt;
     &lt;meta charset="utf-8"&gt;
     &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Variables et couleurs – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
+    &lt;title&gt;Billetterie – Contrepoint&lt;/title&gt;
+    &lt;meta name="description" content="Démo du cours 4 : le bouton du framework, du token au CSS compilé."&gt;
+    &lt;link rel="stylesheet" href="css/main.css"&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;main class="container"&gt;
-      &lt;fieldset class="settings"&gt;
-        &lt;legend&gt;Apparence&lt;/legend&gt;
-        &lt;label&gt;
-          &lt;input id="dark-mode" type="checkbox"&gt; Thème sombre
-        &lt;/label&gt;
-        &lt;label&gt;
-          &lt;input id="hue-violet" type="checkbox"&gt; Teinte violette
-        &lt;/label&gt;
-      &lt;/fieldset&gt;
+    &lt;main id="content" class="container stack"&gt;
+      &lt;h1&gt;Contrepoint, du 12 au 14 juin&lt;/h1&gt;
+      &lt;p&gt;Trois jours de musiques actuelles au bord du canal.&lt;/p&gt;
+      &lt;p&gt;&lt;a class="button" href="#passes"&gt;Acheter un billet&lt;/a&gt;&lt;/p&gt;
 
-      &lt;article class="ticket"&gt;
-        &lt;h1&gt;Pass 3 jours&lt;/h1&gt;
-        &lt;p&gt;Du 3 au 5 juillet, toutes les scènes.&lt;/p&gt;
-        &lt;p class="ticket__price"&gt;89 €&lt;/p&gt;
-        &lt;a class="ticket__cta" href="#buy"&gt;Acheter&lt;/a&gt;
-      &lt;/article&gt;
+      &lt;section class="stack" aria-labelledby="passes"&gt;
+        &lt;h2 id="passes"&gt;Les pass&lt;/h2&gt;
+        &lt;div class="grid"&gt;
+          &lt;article class="card"&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3 class="card__title"&gt;Pass journée&lt;/h3&gt;
+              &lt;a class="button button--ghost" href="#passes"&gt;Choisir&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+          &lt;article class="card"&gt;
+            &lt;div class="card__body"&gt;
+              &lt;h3 class="card__title"&gt;Pass 3 jours&lt;/h3&gt;
+              &lt;a class="button button--ghost" href="#passes"&gt;Choisir&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
     &lt;/main&gt;
   &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Deux cases à cocher regroupées dans un <code>&lt;fieldset&gt;</code> avec sa <code>&lt;legend&gt;</code></li>
-            <li>Aucun JavaScript : le CSS lit l'état des cases avec <code>:has()</code> et change les variables du thème</li>
-            <li>Chaque case est dans son <code>&lt;label&gt;</code> : cliquer sur le texte coche la case</li>
-          </ul>
-        </div>
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-375.png" alt="La page de démo sur un écran de 375 pixels : le bouton Acheter un billet occupe toute la largeur, les deux cartes Pass journée et Pass 3 jours sont empilées avec un bouton Choisir sur toute la largeur.">
+          <figcaption>Sur 375 px : les boutons prennent toute la largeur. <a href="../demos/cours4/framework/" target="_blank">Ouvrir la démo</a></figcaption>
+        </figure>
       </div>
     </div>
   </section>
-
   <!-- ================================================================== -->
   <section>
-    <h2>Un thème piloté par des variables</h2>
+    <h2>Clair ou sombre, sans une ligne de plus</h2>
     <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/colors/css/style.css" data-titre="colors/css/style.css"><code class="language-css" data-line-numbers="">/* Une teinte de marque, les autres couleurs en découlent */
-:root {
-  color-scheme: light dark;
-
-  --brand-hue: 185deg;
-  --color-brand: oklch(72% 0.13 var(--brand-hue));
-  --color-accent: oklch(70% 0.17 35deg);
-
-  /* light-dark() : 1re valeur en clair, 2de en sombre */
-  --color-bg: light-dark(oklch(99% 0 0deg), oklch(22% 0.03 270deg));
-  --color-text: light-dark(
-    oklch(25% 0.05 270deg),
-    oklch(95% 0.01 270deg)
-  );
-
-  /* 20 % de la marque mélangés au fond */
-  --color-brand-soft: color-mix(
-    in oklch,
-    var(--color-brand) 20%,
-    var(--color-bg)
-  );
-}
-
-/* :has() sur la racine : réglages sans JavaScript */
-:root:has(#dark-mode:checked) {
-  color-scheme: dark;
-}
-
-:root:has(#hue-violet:checked) {
-  --brand-hue: 300deg;
-}
-
-/* Variable typée : le navigateur sait l'animer */
-@property --angle {
-  syntax: "&lt;angle&gt;";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes spin {
-  to {
-    --angle: 360deg;
-  }
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-
-.container {
-  display: grid;
-  gap: 2rem;
-  max-width: 28rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-.ticket {
-  padding: 1.5rem;
-  border: 6px solid transparent;
-  border-radius: 1.5rem;
-  background:
-    linear-gradient(var(--color-brand-soft), var(--color-brand-soft))
-      padding-box,
-    conic-gradient(
-        from var(--angle),
-        var(--color-brand),
-        var(--color-accent),
-        var(--color-brand)
-      )
-      border-box;
-  animation: spin 4s linear infinite;
-}
-
-.ticket__price {
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-.ticket__cta {
-  display: inline-block;
-  padding: 0.6em 1.2em;
-  border-radius: 999px;
-  font-weight: 700;
-  color: oklch(20% 0.03 270deg);
-  text-decoration: none;
-  background: var(--color-brand);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticket {
-    animation: none;
-  }
-}</code></pre>
-        <div>
-          <ul>
-            <li>Changer <code>--brand-hue</code> recalcule toute la palette, sans recompiler</li>
-            <li><code>:root:has(#dark-mode:checked)</code> bascule le thème sans une ligne de JavaScript</li>
-            <li>Sans <code>@property</code>, <code>--angle</code> ne s'animerait pas : elle sauterait d'un coup</li>
-            <li>L'animation s'arrête si l'utilisateur a demandé moins de mouvement</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours4/colors/" target="_blank">Ouvrir la démo</a>
-        </div>
+      <div class="vues" style="grid-template-columns: 1fr 1fr;">
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-light.png" alt="La démo en thème clair sur 1 200 pixels : fond blanc, bouton indigo à texte blanc, deux cartes gris clair avec un bouton Choisir bordé d'indigo.">
+          <figcaption><strong>Thème clair</strong> : <code>--color-primary</code> vaut <code>indigo-600</code>. Dès 480 px, le bouton reprend sa largeur.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img src="../assets/img/cours4/button-dark.png" alt="La même page en thème sombre : fond presque noir, bouton indigo clair à texte foncé, cartes gris foncé.">
+          <figcaption><strong>Thème sombre</strong> : <code>--color-primary</code> vaut <code>indigo-300</code>. Le composant n'a pas changé.</figcaption>
+        </figure>
       </div>
-    </div>
-    <aside class="notes">
-      Cocher les deux cases dans la démo. Montrer dans les DevTools la valeur calculée de --color-brand-soft.
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">03</div>
-    <h2>Design tokens et architecture</h2>
-    <div class="sous-titre">Des décisions de design nommées, partagées et versionnées</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Trois niveaux de tokens</h2>
-    <div class="corps">
-      <p>Un <strong>design token</strong> est une décision de design nommée : une couleur, un espace, un rayon. Designers et développeurs utilisent <strong>le même nom</strong>.</p>
-      <div class="colonnes c3" style="margin-top: 14px;">
-        <div class="carte">
-          <h3>Primitifs</h3>
-          Les valeurs brutes de la charte<br><code>--palette-teal-700</code><br><span class="petit muet">« quelle valeur ? »</span>
-        </div>
-        <div class="carte accent">
-          <h3>Sémantiques</h3>
-          Un rôle dans l'interface<br><code>--color-primary</code><br><span class="petit muet">« à quoi sert-elle ? »</span>
-        </div>
-        <div class="carte corail">
-          <h3>De composant</h3>
-          Un réglage local<br><code>--button-background</code><br><span class="petit muet">« où l'utilise-t-on ? »</span>
-        </div>
-      </div>
-      <ul style="margin-top: 22px;">
-        <li>Un composant n'utilise <strong>jamais un primitif</strong> : passer en thème sombre ne change que les sémantiques</li>
-        <li>Dans Figma, ce sont les <strong>variables</strong> : relevez leurs noms dans la maquette de votre projet</li>
+      <ul class="serre" style="margin-top: 14px;">
+        <li>Le thème suit le réglage du système de l'utilisateur, grâce à <code>color-scheme</code> et <code>light-dark()</code></li>
+        <li>Pour tester sans changer de réglage : DevTools, menu ⋮ → <em>More tools</em> → <em>Rendering</em> → <em>Emulate CSS media feature prefers-color-scheme</em></li>
       </ul>
     </div>
   </section>
-
-
   <!-- ================================================================== -->
   <section>
-    <h2>Les primitifs dans une map</h2>
+    <h2>Les couches et le point d'entrée <span class="langue scss">SCSS</span></h2>
     <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_primitives.scss" data-titre="framework/scss/tokens/_primitives.scss"><code class="language-scss" data-line-numbers="">// Primitifs : les valeurs brutes de la charte, sans intention
-
-// Couleurs
-$colors: (
-  "ink-900": oklch(22% 0.03 280deg),
-  "ink-600": oklch(45% 0.03 280deg),
-  "paper-50": oklch(98% 0.01 90deg),
-  "paper-100": oklch(94% 0.02 90deg),
-  "teal-700": oklch(48% 0.1 185deg),
-  "coral-500": oklch(68% 0.17 40deg),
-  "coral-700": oklch(52% 0.17 40deg),
-);
-
-// Espacements
-$spaces: (
-  "2xs": 0.25rem,
-  "xs": 0.5rem,
-  "s": 0.75rem,
-  "m": 1rem,
-  "l": 1.5rem,
-  "xl": 2.5rem,
-);
-
-// Rayons des angles
-$radii: (
-  "s": 0.25rem,
-  "m": 0.5rem,
-  "l": 1rem,
-  "pill": 999px,
-);</code></pre>
+      <div class="colonnes" style="grid-template-columns: 0.8fr 1.2fr; gap: 30px;">
         <div>
-          <ul class="dense">
-            <li>Une <a href="https://sass-lang.com/documentation/values/maps/" target="_blank">map</a> associe des clés à des valeurs</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/color_value/oklch" target="_blank"><code>oklch()</code></a> : luminosité, chroma, teinte. Même luminosité = même contraste perçu d'une teinte à l'autre</li>
-            <li>Les noms décrivent la valeur (<code>teal-700</code>), pas l'usage</li>
-          </ul>
-          <a class="demo" href="../demos/cours4/framework/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Les tokens sémantiques</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_semantic.scss" data-titre="framework/scss/tokens/_semantic.scss"><code class="language-scss" data-line-numbers="">// Sémantiques : un rôle dans l'interface, relié à un primitif
-$colors: (
-  "text": "ink-900",
-  "text-muted": "ink-600",
-  "surface": "paper-50",
-  "surface-alt": "paper-100",
-  "primary": "teal-700",
-  "on-primary": "paper-50",
-  "accent": "coral-700",
-  "focus": "coral-500",
-);</code></pre>
-        <div>
-          <ul class="dense">
-            <li>Chaque rôle désigne un primitif <strong>par son nom</strong></li>
-            <li>Un thème sombre serait une seconde map avec les mêmes rôles</li>
-            <li><code>on-primary</code> : la couleur du texte posé <strong>sur</strong> la couleur primaire. Vérifiez son contraste (4,5:1 pour du texte, <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum" target="_blank">critère 1.4.3</a>)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Réexporter avec <code>_index.scss</code></h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_index.scss" data-titre="framework/scss/tokens/_index.scss"><code class="language-scss" data-line-numbers="">// Point d'entrée du dossier : @use "tokens" charge ce fichier
-@forward "primitives";
-@forward "semantic" as semantic-*;</code></pre>
-        <div>
-          <ul class="dense">
-            <li><code>@use "tokens"</code> charge <code>tokens/_index.scss</code></li>
-            <li>Les deux fichiers déclarent <code>$colors</code> : <code>as semantic-*</code> préfixe ceux du second pour éviter la collision</li>
-            <li>On écrit ensuite <code>tokens.$colors</code> et <code>tokens.$semantic-colors</code></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Publier les tokens en custom properties</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/tokens/_custom-properties.scss" data-titre="framework/scss/tokens/_custom-properties.scss"><code class="language-scss" data-line-numbers="">// Génère les custom properties à partir des maps de tokens
-@use "index" as tokens;
-
-@layer tokens {
-  :root {
-    @each $name, $value in tokens.$colors {
-      --palette-#{$name}: #{$value};
-    }
-
-    @each $name, $value in tokens.$spaces {
-      --space-#{$name}: #{$value};
-    }
-
-    @each $name, $value in tokens.$radii {
-      --radius-#{$name}: #{$value};
-    }
-
-    // Un token sémantique pointe vers un primitif : var(), pas
-    // de valeur recopiée
-    @each $role, $palette in tokens.$semantic-colors {
-      --color-#{$role}: var(--palette-#{$palette});
-    }
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://sass-lang.com/documentation/at-rules/control/each/" target="_blank"><code>@each</code></a> parcourt une map : quatre boucles produisent toutes les variables de <code>:root</code></li>
-            <li><code>#{$value}</code> est obligatoire : une custom property reçoit son texte tel quel</li>
-            <li>Le sémantique pointe vers le primitif avec <code>var()</code> : changer un primitif dans le navigateur met à jour ses rôles</li>
-            <li>Ouvrez les DevTools sur la démo : onglet <strong>Éléments</strong>, sélectionnez <code>html</code></li>
-          </ul>
-          <a class="demo" href="../demos/cours4/framework/dist/ui.css" target="_blank">Voir le CSS compilé</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>L'architecture en couches</h2>
-    <div class="corps">
-      <div class="colonnes" style="grid-template-columns: 1fr 1.2fr;">
-        <div class="couches">
-          <div><strong>reset</strong> · remise à zéro</div>
-          <div><strong>tokens</strong> · custom properties</div>
-          <div><strong>base</strong> · éléments HTML nus</div>
-          <div><strong>layout</strong> · conteneurs, piles, grilles</div>
-          <div><strong>components</strong> · bouton, carte…</div>
-          <div><strong>utilities</strong> · classes d'appoint, gagnent toujours</div>
-        </div>
-        <div>
-          <ul class="dense">
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@layer" target="_blank"><code>@layer</code></a> range les règles dans des couches ordonnées</li>
-            <li>Entre deux couches, la <strong>dernière déclarée gagne</strong>, quelle que soit la spécificité : <code>.mt-l</code> l'emporte sur <code>.card p</code></li>
-            <li>Fini les <code>!important</code> et les sélecteurs à rallonge pour « gagner »</li>
-            <li>Les styles hors couche l'emportent sur toutes les couches : pratique pour un correctif local</li>
-          </ul>
-          <div class="encadre neutre" style="margin-top: 8px;">Inspirée d'<a href="https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/" target="_blank">ITCSS</a> : du plus générique au plus spécifique.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Déclarer l'ordre des couches</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/base/_reset.scss" data-titre="framework/scss/base/_reset.scss"><code class="language-scss" data-line-numbers="">// Premier fichier chargé : il fixe l'ordre des couches.
-// Une couche déclarée plus loin l'emporte, quelle que soit
-// la spécificité de ses sélecteurs.
-@layer reset, tokens, base, layout, components, utilities;
-
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  body,
-  h1,
-  h2,
-  h3,
-  p,
-  figure,
-  ul {
-    margin: 0;
-  }
-
-  img {
-    display: block;
-    max-inline-size: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li>La première ligne fixe l'ordre une fois pour toutes</li>
-            <li>Le reset est chargé en premier : l'ordre est connu avant toute règle</li>
-            <li><code>prefers-reduced-motion</code> coupe les animations pour les personnes sensibles au mouvement</li>
-          </ul>
-          <div class="encadre corail" style="margin-top: 10px;">
-            Les deux <code>!important</code> sont <strong>voulus</strong> : un réglage d'accessibilité doit l'emporter partout. C'est la seule exception autorisée par notre Stylelint.
+          <p class="rappel">Rappel</p>
+          <div class="couches">
+            <div><strong>reset</strong> · remise à zéro des styles</div>
+            <div><strong>tokens</strong> · custom properties</div>
+            <div><strong>base</strong> · éléments HTML nus</div>
+            <div><strong>layout</strong> · conteneurs, piles, grilles</div>
+            <div><strong>components</strong> · bouton, carte…</div>
+            <div><strong>utilities</strong> · classes d'appoint</div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Le point d'entrée</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/scss/main.scss" data-titre="framework/scss/main.scss"><code class="language-scss" data-line-numbers="">// Point d'entrée du framework, compilé en dist/ui.css
-@use "base/reset";
-@use "tokens/custom-properties";
-@use "base/base";
-@use "layout/layout";
-@use "components/button";
-@use "components/card";
-@use "utilities/utilities";</code></pre>
         <div>
-          <ul class="dense">
-            <li>Un seul fichier compilé : <code>main.scss</code>, sans <code>_</code></li>
-            <li>Un <code>@use</code> par partial, dans l'ordre des couches</li>
-            <li>Chaque partial range ses règles dans <strong>sa</strong> couche : <code>@layer components { … }</code></li>
-            <li>Les mixins et fonctions sont chargés là où on les utilise, pas ici</li>
-          </ul>
-          <a class="demo" href="../demos/cours4/framework/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">04</div>
-    <h2>La chaîne qualité</h2>
-    <div class="sous-titre">Vérifier automatiquement ce qu'un œil fatigué laisse passer</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Six contrôles à chaque push</h2>
-    <div class="corps">
-      <div class="frise" style="grid-template-columns: repeat(6, 1fr);">
-        <div class="etape"><div class="date">Stylelint</div>Erreurs et conventions du CSS et du SCSS</div>
-        <div class="etape"><div class="date">html-validate</div>HTML valide et règles d'accessibilité statiques</div>
-        <div class="etape"><div class="date">Playwright</div>Régression visuelle : la page a-t-elle changé ?</div>
-        <div class="etape"><div class="date">axe</div>Accessibilité de la page rendue</div>
-        <div class="etape"><div class="date">Lighthouse</div>Performance, accessibilité, bonnes pratiques, SEO</div>
-        <div class="etape corail"><div class="date">Pages</div>Déploiement si tout est vert</div>
-      </div>
-      <div class="colonnes" style="margin-top: 30px;">
-        <div class="encadre">Une <strong>intégration continue</strong> (CI) lance ces contrôles sur un serveur à chaque push. Une pull request rouge ne se fusionne pas. Le modèle du projet fournit déjà toute la chaîne : <code>npm run quality</code> la lance sur votre machine.</div>
-        <div class="encadre corail">Les outils ne détectent qu'<strong>une partie</strong> des problèmes d'accessibilité. Le test au clavier et au lecteur d'écran reste indispensable.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Stylelint</h2>
-    <div class="corps">
-      <div class="colonnes code-large">
-        <pre class="mini" data-fichier="web/demos/cours4/framework/.stylelintrc.json" data-titre="framework/.stylelintrc.json"><code class="language-json" data-line-numbers="">{
-  "extends": ["stylelint-config-standard-scss"],
-  "ignoreFiles": ["dist/**"],
-  "rules": {
-    "selector-class-pattern": [
-      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9-]+)?(--[a-z0-9-]+)?$",
-      { "message": "Classes en BEM : bloc__element--modificateur" }
-    ],
-    "declaration-no-important": true
-  },
-  "overrides": [
-    {
-      "files": ["scss/base/_reset.scss"],
-      "rules": { "declaration-no-important": null }
-    }
-  ]
-}</code></pre>
-        <div>
-          <ul class="dense">
-            <li><a href="https://stylelint.io/" target="_blank">Stylelint</a> repère les erreurs (propriété inconnue, doublon) et impose les conventions</li>
-            <li>La config <code>standard-scss</code> : les règles communes, adaptées au SCSS</li>
-            <li>Une expression régulière impose le nommage BEM</li>
-            <li><code>overrides</code> lève une règle pour un seul fichier</li>
-            <li><code>--fix</code> corrige une partie automatiquement</li>
-            <li><a href="https://html-validate.org/" target="_blank">html-validate</a> se règle de même dans <code>.htmlvalidate.json</code></li>
+          <pre class="mini" data-fichier="web/demos/cours4/framework/scss/main.scss" data-titre="framework/scss/main.scss"><code class="language-scss" data-line-numbers="">// Point d'entrée : l'ordre des @use donne l'ordre de sortie.
+// L'ordre de priorité, lui, est fixé par _layer-order.scss.
+@use "layer-order";
+@use "layers/reset";
+@use "layers/tokens";
+@use "layers/base";
+@use "layers/layout";
+@use "components";
+@use "layers/utilities";</code></pre>
+          <ul class="serre">
+            <li><code>@layer</code> range les règles dans des couches, de manière ordonnée. <code>_layer-order.scss</code> fixe cet ordre</li>
+            <li>Entre deux couches, la dernière déclarée l'emporte, quelle que soit la spécificité</li>
+            <li>⚠️ <code>main.scss</code> charge les couches, pas les outils : tokens, fonctions et mixins sont chargés là où on les utilise, avec <code>@use "../abstracts"</code></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
-
-
-
-
-
+  <!-- ================================================================== -->
+  <section>
+    <h2>Avant chaque push : la chaîne qualité</h2>
+    <div class="corps">
+      <div class="chaine qualite">
+        <div><strong>git push</strong><span>sur GitHub</span></div>
+        <div class="fleche-h">→</div>
+        <div class="outil large">
+          <strong>Intégration continue (CI)</strong><span>GitHub Actions lance, sur un serveur :</span>
+          <ol>
+            <li><b>Stylelint</b> : erreurs et conventions du SCSS (nommage BEM)</li>
+            <li><b>html-validate</b> : HTML valide, règles d'accessibilité</li>
+            <li><b>Playwright</b> : un navigateur piloté par du code. Il ouvre vos pages, compare des captures et lance axe, le moteur d'axe DevTools</li>
+            <li><b>Lighthouse</b> : performance, accessibilité, bonnes pratiques, SEO</li>
+          </ol>
+        </div>
+        <div class="fleche-h">→</div>
+        <div><strong>GitHub Pages</strong><span>mise en ligne si tout est vert</span></div>
+      </div>
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px;">
+        <pre class="mini sortie court" data-titre="Terminal : aucune erreur, aucun message"><code class="language-plaintext">$ npm run lint
+&gt; my-framework@0.1.0 lint
+&gt; npm run lint:css &amp;&amp; npm run lint:html
+&gt; my-framework@0.1.0 lint:css
+&gt; stylelint &quot;src/**/*.scss&quot;
+&gt; my-framework@0.1.0 lint:html
+&gt; html-validate &quot;src/**/*.html&quot;</code></pre>
+        <ul class="serre">
+          <li>Le modèle fournit déjà toute la chaîne. Une pull request rouge ne se fusionne pas</li>
+          <li><code>npm run quality</code> lance les mêmes contrôles sur votre machine, dans l'ordre : lint, build, tests Playwright, Lighthouse</li>
+          <li>Les outils ne trouvent qu'une partie des problèmes d'accessibilité : testez aussi au clavier et au lecteur d'écran</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <!-- ================================================================== -->
   <section>
     <h2>À retenir</h2>
     <div class="corps">
       <ul>
-        <li><strong>Dart Sass</strong> et ses modules : <code>@use</code>, <code>@forward</code>, partials. <code>@import</code> est déprécié</li>
-        <li>Sass sert à <strong>écrire</strong> le CSS (maps, boucles, fonctions, mixins). Les custom properties le font <strong>vivre</strong> dans le navigateur</li>
-        <li>Une palette en <code>oklch()</code> et en custom properties se décline par calcul, <code>light-dark()</code> et <code>@property</code> compris</li>
-        <li>Tokens en trois niveaux : <strong>primitifs → sémantiques → composants</strong>. Un composant n'utilise jamais un primitif</li>
-        <li><code>@layer</code> ordonne la cascade : la couche déclarée en dernier gagne, quelle que soit la spécificité</li>
-        <li>Une CI verte à chaque push : Stylelint, html-validate, régression visuelle, axe, Lighthouse, puis déploiement</li>
-        <li>Les outils ne remplacent pas le test au clavier et au lecteur d'écran</li>
+        <li>Sass prépare le code (maps, boucles, fonctions, mixins), le navigateur applique les custom properties</li>
+        <li><code>main.scss</code> est le seul fichier compilé. Les partials (<code>_</code>) sont chargés avec <code>@use</code> et transmis avec <code>@forward</code>. <code>@import</code> est obsolète</li>
+        <li>Tokens en trois niveaux : primitifs → sémantiques → composants. Un composant n'utilise jamais un primitif</li>
+        <li>Une palette en <code>oklch()</code>, publiée en custom properties, passe en thème sombre avec <code>light-dark()</code></li>
+        <li><code>@function</code> renvoie une valeur, <code>@mixin</code> insère des déclarations</li>
+        <li><code>@layer</code> : la couche déclarée en dernier l'emporte, quelle que soit la spécificité</li>
+        <li>Une CI verte à chaque push, et un test au clavier et au lecteur d'écran en plus</li>
       </ul>
     </div>
   </section>
-
   <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>Des questions ?</h1>

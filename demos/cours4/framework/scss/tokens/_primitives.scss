@@ -1,17 +1,18 @@
-// Primitifs : les valeurs brutes de la charte, sans intention
-
-// Couleurs
-$colors: (
-  "ink-900": oklch(22% 0.03 280deg),
-  "ink-600": oklch(45% 0.03 280deg),
-  "paper-50": oklch(98% 0.01 90deg),
-  "paper-100": oklch(94% 0.02 90deg),
-  "teal-700": oklch(48% 0.1 185deg),
-  "coral-500": oklch(68% 0.17 40deg),
-  "coral-700": oklch(52% 0.17 40deg),
+// Primitifs : les valeurs brutes de la charte. Leur nom dit
+// ce qu'elles sont, jamais à quoi elles servent.
+// Couleurs : teinte puis intensité, de 0 (très clair) à 950
+// (très foncé), comme dans la plupart des frameworks.
+$palette: (
+  "indigo-300": oklch(78% 0.1 265deg),
+  "indigo-600": oklch(55% 0.17 265deg),
+  "gray-0": oklch(99% 0 0deg),
+  "gray-100": oklch(96% 0.01 265deg),
+  "gray-300": oklch(88% 0.01 265deg),
+  "gray-600": oklch(45% 0.02 265deg),
+  "gray-800": oklch(25% 0.02 265deg),
+  "gray-950": oklch(16% 0.02 265deg),
 );
 
-// Espacements
 $spaces: (
   "2xs": 0.25rem,
   "xs": 0.5rem,
@@ -19,12 +20,19 @@ $spaces: (
   "m": 1rem,
   "l": 1.5rem,
   "xl": 2.5rem,
+  "2xl": 4rem,
 );
 
-// Rayons des angles
-$radii: (
+// Tailles fluides : minimum, valeur préférée, maximum
+$font-sizes: (
+  "s": clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem),
+  "m": clamp(1rem, 0.95rem + 0.25vw, 1.125rem),
+  "l": clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem),
+  "xl": clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem),
+);
+
+$radius: (
   "s": 0.25rem,
   "m": 0.5rem,
   "l": 1rem,
-  "pill": 999px,
 );

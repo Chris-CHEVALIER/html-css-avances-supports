@@ -1,0 +1,211 @@
+@layer reset, tokens, base, layout, components, utilities;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-inline-size: 100%;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+  /* stylelint-disable declaration-no-important */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  /* stylelint-enable declaration-no-important */
+}
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+    --palette-indigo-300: oklch(78% 0.1 265deg);
+    --palette-indigo-600: oklch(55% 0.17 265deg);
+    --palette-gray-0: oklch(99% 0 0deg);
+    --palette-gray-100: oklch(96% 0.01 265deg);
+    --palette-gray-300: oklch(88% 0.01 265deg);
+    --palette-gray-600: oklch(45% 0.02 265deg);
+    --palette-gray-800: oklch(25% 0.02 265deg);
+    --palette-gray-950: oklch(16% 0.02 265deg);
+    --color-primary: light-dark(
+      var(--palette-indigo-600),
+      var(--palette-indigo-300)
+    );
+    --color-primary-contrast: light-dark(
+      var(--palette-gray-0),
+      var(--palette-gray-950)
+    );
+    --color-text: light-dark(
+      var(--palette-gray-800),
+      var(--palette-gray-100)
+    );
+    --color-text-muted: light-dark(
+      var(--palette-gray-600),
+      var(--palette-gray-300)
+    );
+    --color-surface: light-dark(
+      var(--palette-gray-0),
+      var(--palette-gray-950)
+    );
+    --color-surface-alt: light-dark(
+      var(--palette-gray-100),
+      var(--palette-gray-800)
+    );
+    --color-border: light-dark(
+      var(--palette-gray-300),
+      var(--palette-gray-600)
+    );
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.75rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --font-size-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+    --font-size-m: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+    --font-size-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-l: 1rem;
+    --font-family: "Outfit", system-ui, sans-serif;
+  }
+}
+@layer base {
+  @font-face {
+    font-family: Outfit;
+    src: url("../assets/fonts/outfit-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-m);
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+  h1 {
+    font-size: var(--font-size-xl);
+  }
+  h2 {
+    font-size: var(--font-size-l);
+  }
+  a {
+    color: var(--color-primary);
+  }
+}
+@layer layout {
+  .container {
+    inline-size: min(100% - 2 * var(--space-m), 72rem);
+    margin-inline: auto;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+}
+@layer components {
+  .button {
+    --button-background: var(--color-primary);
+    --button-text: var(--color-primary-contrast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-m);
+    background: var(--button-background);
+    color: var(--button-text);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  @media (width >= 30rem) {
+    .button {
+      inline-size: auto;
+    }
+  }
+  .button:hover {
+    --button-background: color-mix(
+      in oklch,
+      var(--color-primary),
+      black 15%
+    );
+  }
+  .button--ghost {
+    --button-background: transparent;
+    --button-text: var(--color-primary);
+  }
+  .button--ghost:hover {
+    --button-background: var(--color-surface-alt);
+  }
+}
+@layer components {
+  .card {
+    container-type: inline-size;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background: var(--color-surface-alt);
+    overflow: hidden;
+  }
+  .card__body {
+    display: grid;
+    gap: var(--space-s);
+    padding: var(--space-l);
+  }
+  .card__title {
+    font-size: var(--font-size-l);
+  }
+  @container (width > 32rem) {
+    .card__body {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+}
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

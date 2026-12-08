@@ -1,3 +1,4 @@
-// Point d'entrée du dossier : @use "tokens" charge ce fichier
+// Le sommaire du dossier : @use "../tokens" chargera
+// ce fichier, qui transmet les membres des deux partials.
 @forward "primitives";
-@forward "semantic" as semantic-*;
+@forward "semantic";

@@ -1,48 +1,50 @@
-@use "../abstracts/tools";
-
-// Une variante = un fond et une couleur de texte
-@mixin variant($background, $color) {
-  background: $background;
-  color: $color;
-
-  &:hover {
-    background: color-mix(in oklch, $background, black 15%);
-  }
-}
+@use "../abstracts" as *;
 
 @layer components {
-  // Un placeholder ne produit rien tant qu'on ne l'étend pas
-  %button-base {
+  .button {
+    // Tokens de composant : une variante ne change qu'eux
+    --button-background: var(--color-primary);
+    --button-text: var(--color-primary-contrast);
+
     display: inline-flex;
-    gap: var(--space-xs);
     align-items: center;
-    padding: tools.rem(10px) tools.rem(20px);
-    border: 2px solid transparent;
-    border-radius: var(--radius-pill);
-    font: inherit;
-    font-weight: 700;
+    justify-content: center;
+    gap: var(--space-xs);
+    inline-size: 100%;
+    min-block-size: rem(44px);
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-m);
+    background: var(--button-background);
+    color: var(--button-text);
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-  }
 
-  .button {
-    @extend %button-base;
-    @include variant(var(--color-primary), var(--color-on-primary));
+    @include focus-ring;
 
-    // &--accent devient .button--accent : propre à Sass, le
-    // nesting natif ne sait pas coller un suffixe
-    &--accent {
-      @include variant(var(--color-accent), var(--color-on-primary));
+    // Toute la largeur sur mobile, sa largeur dès 480 px
+    @include from("s") {
+      inline-size: auto;
+    }
+
+    // color-mix() : la couleur primaire mélangée à 15 % de
+    // noir, calculée par le navigateur
+    &:hover {
+      --button-background: color-mix(
+        in oklch,
+        var(--color-primary),
+        black 15%
+      );
     }
 
     &--ghost {
-      border-color: currentcolor;
-      background: transparent;
-      color: var(--color-primary);
+      --button-background: transparent;
+      --button-text: var(--color-primary);
     }
 
-    &:focus-visible {
-      @include tools.focus-ring;
+    &--ghost:hover {
+      --button-background: var(--color-surface-alt);
     }
   }
 }

@@ -1,11 +1,22 @@
-// Sémantiques : un rôle dans l'interface, relié à un primitif
+// Sémantiques : le rôle de chaque couleur dans l'interface.
+// La valeur est le nom d'un primitif, une clé de $palette.
 $colors: (
-  "text": "ink-900",
-  "text-muted": "ink-600",
-  "surface": "paper-50",
-  "surface-alt": "paper-100",
-  "primary": "teal-700",
-  "on-primary": "paper-50",
-  "accent": "coral-700",
-  "focus": "coral-500",
+  "primary": "indigo-600",
+  "primary-contrast": "gray-0",
+  "text": "gray-800",
+  "text-muted": "gray-600",
+  "surface": "gray-0",
+  "surface-alt": "gray-100",
+  "border": "gray-300",
+);
+
+// Thème sombre : les mêmes rôles, d'autres primitifs
+$colors-dark: (
+  "primary": "indigo-300",
+  "primary-contrast": "gray-950",
+  "text": "gray-100",
+  "text-muted": "gray-300",
+  "surface": "gray-950",
+  "surface-alt": "gray-800",
+  "border": "gray-600",
 );
