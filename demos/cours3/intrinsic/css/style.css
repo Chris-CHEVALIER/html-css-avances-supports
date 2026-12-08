@@ -35,7 +35,7 @@ body {
   list-style: none;
 }
 
-/* Sidebar : la barre garde 12rem, le contenu prend le reste
+/* Sidebar : la barre vise 12rem, le contenu prend le reste
    et passe dessous s'il descend sous 50 % de la largeur */
 .with-sidebar {
   display: flex;
@@ -46,6 +46,9 @@ body {
 .with-sidebar > .sidebar {
   flex-basis: 12rem;
   flex-grow: 1;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #e2f7f4;
 }
 
 .with-sidebar > :last-child {
@@ -54,8 +57,8 @@ body {
   min-inline-size: 50%;
 }
 
-/* Switcher : tout sur une ligne au-delà de 40rem, tout
-   empilé en dessous, jamais d'état intermédiaire */
+/* Switcher : tout sur une ligne si le switcher mesure plus
+   de 40rem, tout empilé sinon, jamais d'état intermédiaire */
 .switcher {
   display: flex;
   flex-wrap: wrap;

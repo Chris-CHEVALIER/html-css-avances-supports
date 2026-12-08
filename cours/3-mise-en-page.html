@@ -10,27 +10,30 @@
   <style>
     .reveal .lien-demo { display: inline-block; margin-top: 6px; font-size: .78em; font-weight: 700; }
     .reveal .lien-demo::before { content: "↗ "; color: var(--accent-texte); }
-    .reveal .baseline { display: inline-block; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--accent-clair); color: var(--accent-texte); vertical-align: middle; margin-left: 10px; font-family: var(--police); }
+    .reveal .baseline { display: inline-block; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--accent-clair); color: var(--accent-texte); vertical-align: middle; margin-left: 6px; font-family: var(--police); white-space: nowrap; }
     .reveal .corps .colonnes.code-texte ul > li { font-size: .8em; margin-bottom: 10px; }
+    .reveal .corps .colonnes.code-texte .encadre { font-size: .7em; margin-top: 4px; }
     .reveal table.serre td code { white-space: nowrap; }
-    .reveal .exercice { border: 3px dashed var(--corail); border-radius: 14px; padding: 18px 24px; background: var(--corail-clair); }
-    .reveal .exercice h3 { color: var(--corail-texte); margin-bottom: 10px; }
+    .reveal figure.vue { margin: 0; }
+    .reveal figure.vue img { display: block; width: auto; max-width: 100%; height: auto; max-height: 380px; border-radius: 10px; box-shadow: 0 6px 18px rgba(27, 30, 60, .25); margin: 0; }
+    .reveal figure.vue figcaption { font-size: 16px; line-height: 1.35; margin-top: 10px; opacity: .8; }
+    .reveal .vues { display: grid; gap: 28px; align-items: start; }
+    .reveal .note { font-size: 15px; line-height: 1.35; opacity: .75; margin-top: 4px; }
+    .reveal ul.serre > li { font-size: .78em; margin-bottom: 9px; }
+    .reveal .ressources { font-size: .7em; margin-top: 14px; }
   </style>
 </head>
 <body data-pied="HTML & CSS avancés · Cours 3 · Mise en page">
 <div class="reveal">
 <div class="slides">
 
-    <!-- ================================================================== -->
+  <!-- ================================================================== -->
   <section data-layout="titre">
     <h1>Mise en page</h1>
     <div class="sous-titre">
-      <span class="code-module">Cours 3</span> – Flexbox, Grid, container queries et mise en page fluide<br>
+      <span class="code-module">Cours 3</span> – Flexbox, Grid, mise en page fluide et container queries<br>
       Chris CHEVALIER
     </div>
-    <aside class="notes">
-      Mercredi vers 10h10, après le cours 2 (créneau S5, la journée commence à 9h45). Environ 1h de théorie et un mini-exercice dans les DevTools.
-    </aside>
   </section>
 
   <!-- ================================================================== -->
@@ -44,24 +47,28 @@
   <section>
     <h2>Le raccourci <code>flex</code></h2>
     <div class="corps">
-      <div class="colonnes" style="grid-template-columns: 1.35fr 1fr;">
-        <div>
-          <p><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex" target="_blank"><code>flex</code></a> regroupe trois propriétés : <code>flex-grow</code> (prendre la place libre), <code>flex-shrink</code> (rétrécir) et <code>flex-basis</code> (taille de départ).</p>
-          <table class="serre">
-            <tr><th>Valeur</th><th>Équivaut à</th><th>Usage</th></tr>
-            <tr><td><code>flex: 1</code></td><td><code>1 1 0%</code></td><td>parts égales</td></tr>
-            <tr><td><code>flex: auto</code></td><td><code>1 1 auto</code></td><td>selon le contenu</td></tr>
-            <tr><td><code>flex: none</code></td><td><code>0 0 auto</code></td><td>taille figée</td></tr>
-            <tr><td><code>flex: 0 0 10rem</code></td><td></td><td>colonne fixe</td></tr>
-            <tr><td><code>flex: 1 1 15rem</code></td><td></td><td>au moins 15rem, sinon à la ligne</td></tr>
+      <div class="colonnes" style="grid-template-columns: 1.45fr 1fr; gap: 28px;">
+        <div style="font-size: .9em;">
+          <p class="dense"><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex" target="_blank"><code>flex</code></a> regroupe trois propriétés, toujours dans cet ordre :</p>
+          <ol class="dense" style="margin-bottom: 10px; font-size: .72em;">
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex-grow" target="_blank"><code>flex-grow</code></a> : la part de place libre que l'élément récupère (0 : aucune)</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex-shrink" target="_blank"><code>flex-shrink</code></a> : peut-il rétrécir quand la place manque ? (1 : oui, 0 : non)</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex-basis" target="_blank"><code>flex-basis</code></a> : sa taille de départ, avant le partage (<code>auto</code> : celle de son contenu)</li>
+          </ol>
+          <table class="serre" style="font-size: 15px;">
+            <tr><th>Valeur</th><th>grow</th><th>shrink</th><th>basis</th><th>Résultat</th></tr>
+            <tr><td><code>flex: 1</code></td><td>1</td><td>1</td><td>0%</td><td>parts égales</td></tr>
+            <tr><td><code>flex: auto</code></td><td>1</td><td>1</td><td>auto</td><td>part de son texte, puis grandit</td></tr>
+            <tr><td><code>flex: none</code></td><td>0</td><td>0</td><td>auto</td><td>taille du texte, figée</td></tr>
+            <tr><td><code>flex: 0 0 10rem</code></td><td>0</td><td>0</td><td>10rem</td><td>10rem, ni plus ni moins</td></tr>
+            <tr><td><code>flex: 1 1 15rem</code></td><td>1</td><td>1</td><td>15rem</td><td>15rem au moins, sinon à la ligne</td></tr>
           </table>
+          <p class="ressources" style="font-size: .62em;">Pour approfondir : le <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">guide complet de Flexbox</a> (CSS-Tricks, en anglais). Pour vous entraîner : <a href="https://flexboxfroggy.com/#fr" target="_blank">Flexbox Froggy</a>, un jeu en français.</p>
         </div>
-        <ul>
-          <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/gap" target="_blank"><code>gap</code></a> espace les éléments sans marge sur les bords <span class="baseline">2021</span></li>
-          <li><code>flex-wrap: wrap</code> combiné à une <code>flex-basis</code> crée du responsive sans media query</li>
-          <li><code>margin-inline-start: auto</code> pousse un élément au bout de la ligne</li>
-          <li><code>justify-content</code> aligne sur l'axe principal, <code>align-items</code> sur l'axe secondaire</li>
-        </ul>
+        <figure class="vue">
+          <img src="../assets/img/cours3/flex-values.png" alt="Cinq rangées des mêmes trois liens FAQ, Le programme et Billetterie. flex: 1 donne trois cases de même largeur. flex: auto élargit davantage Le programme. flex: none laisse les cases à la taille du texte. flex: 0 0 10rem donne trois cases identiques qui ne remplissent pas la rangée. flex: 1 1 15rem place deux cases sur la première ligne et Billetterie, seule et étirée, sur la seconde.">
+          <figcaption>Les cinq valeurs appliquées aux mêmes trois liens. <a href="../demos/cours3/flex-values/" target="_blank">Ouvrir la démo</a></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -122,11 +129,134 @@
             <li>Un bloc « média » : une image et son texte</li>
             <li>Les trois sont des cas typiques de Flexbox : des éléments alignés sur <strong>une</strong> ligne, qui passent à la suivante si besoin</li>
           </ul>
+          <a class="lien-demo" href="../demos/cours3/flex/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ================================================================== -->
+  <section>
+    <h2>La fiche artiste en Flexbox</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours3/flex/css/style.css" data-titre="flex/css/style.css"><code class="language-css" data-line-numbers="">body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1b1e3c;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: 1rem 2rem;
+  color: #fff;
+  background: #1b1e3c;
+}
+
+.logo {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* La marge automatique pousse le bouton tout à droite */
+.button {
+  margin-inline-start: auto;
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #1b1e3c;
+  text-decoration: none;
+  background: #2ec4b6;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+/* Des étiquettes qui passent à la ligne, espacées par gap */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.2em 0.8em;
+  border-radius: 999px;
+  background: #e2f7f4;
+}
+
+/* L'image garde 15rem (240 px), le texte prend la place
+   restante et passe dessous s'il dispose de moins de 15rem */
+.media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.media img {
+  flex: 0 0 15rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.media p {
+  flex: 1 1 15rem;
+  margin: 0;
+}</code></pre>
+        <div>
+          <ul>
+            <li><code>display: flex</code> sur l'en-tête, le menu, les étiquettes et le bloc média : chacun aligne ses enfants sur une ligne</li>
+            <li><code>flex-wrap: wrap</code> fait passer à la ligne ce qui ne tient pas. <a href="https://developer.mozilla.org/fr/docs/Web/CSS/gap" target="_blank"><code>gap</code></a> espace les éléments entre eux, sans marge sur les bords</li>
+            <li><code>margin-inline-start: auto</code> : la marge du bouton absorbe toute la place libre et le pousse au bout de la ligne</li>
+            <li><code>align-items</code> aligne sur l'axe secondaire (ici vertical), <code>justify-content</code> sur l'axe principal</li>
+            <li>L'image garde <code>flex: 0 0 15rem</code>, le texte prend le reste avec <code>flex: 1 1 15rem</code></li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours3/flex/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>La fiche artiste à l'écran</h2>
+    <div class="corps">
+      <div class="vues" style="grid-template-columns: auto auto; justify-content: start;">
+        <figure class="vue">
+          <img src="../assets/img/cours3/flex-wide.png" alt="La fiche sur un écran de 1000 pixels : logo, menu et bouton Billetterie sur une ligne, le bouton tout à droite. Les cinq étiquettes tiennent sur une ligne. Le texte est à droite de l'image.">
+          <figcaption>Sur 1 000 px : tout tient sur une ligne. La marge automatique pousse le bouton à droite et le texte se place à côté de l'image.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img src="../assets/img/cours3/flex-narrow.png" alt="La même fiche sur un écran de 375 pixels : le menu passe sous le logo, le bouton sur une troisième ligne, deux étiquettes passent à la ligne et le texte passe sous l'image.">
+          <figcaption>Sur 375 px : le menu, le bouton, deux étiquettes et le texte passent à la ligne.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <!-- ================================================================== -->
   <section data-layout="section">
@@ -139,29 +269,38 @@
   <section>
     <h2>Le vocabulaire de Grid</h2>
     <div class="corps">
-      <div class="colonnes">
-        <ul class="dense">
-          <li><strong>Ligne</strong> : la séparation numérotée entre deux pistes (de 1 à n + 1, ou de -1 en partant de la fin)</li>
+      <div class="colonnes" style="grid-template-columns: 1.15fr 1fr; gap: 30px;">
+        <ul class="serre">
           <li><strong>Piste</strong> : une colonne ou une rangée</li>
+          <li><strong>Ligne</strong> : le trait qui sépare deux pistes. Les lignes sont numérotées à partir de 1 depuis le début et à partir de -1 depuis la fin : -1 est toujours la dernière. <code>grid-column: 1 / -1</code> couvre donc toute la largeur</li>
           <li><strong>Zone</strong> : un rectangle de cellules, nommé avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-template-areas" target="_blank"><code>grid-template-areas</code></a></li>
-          <li><strong><code>fr</code></strong> : une fraction de la place restante</li>
-          <li><strong>Grille explicite</strong> : les pistes que vous déclarez. <strong>Implicite</strong> : celles que le navigateur ajoute quand des éléments débordent (taille réglée par <code>grid-auto-rows</code>)</li>
+          <li><strong><a href="https://developer.mozilla.org/fr/docs/Web/CSS/flex_value" target="_blank"><code>fr</code></a></strong> (fraction) : une part de la place restante. Avec <code>1fr 2fr</code>, la deuxième colonne est deux fois plus large que la première</li>
+          <li><strong>Grille explicite</strong> : les pistes que vous déclarez. <strong>Implicite</strong> : les rangées que le navigateur ajoute quand les éléments ne tiennent plus. Leur hauteur se règle avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-auto-rows" target="_blank"><code>grid-auto-rows</code></a></li>
         </ul>
-        <div>
-          <table class="serre">
-            <tr><th></th><th>Flexbox</th><th>Grid</th></tr>
-            <tr><td>Dimensions</td><td>une (ligne ou colonne)</td><td>deux à la fois</td></tr>
-            <tr><td>Logique</td><td>le contenu impose la taille</td><td>la grille impose la place</td></tr>
-            <tr><td>Cas typique</td><td>menu, étiquettes, boutons</td><td>page, galerie, programme</td></tr>
-          </table>
-          <p class="petit muet" style="margin-top: 12px;">Les deux se combinent : une grille de cartes dont chaque carte est en Flexbox.</p>
-        </div>
+        <figure class="vue">
+          <img src="../assets/img/cours3/grid-lines.png" alt="Une grille de deux colonnes vue avec l'inspecteur Grid des DevTools. Les trois lignes verticales portent les numéros 1, 2 et 3 en haut, et -3, -2 et -1 en bas.">
+          <figcaption>Une grille de deux colonnes dans l'inspecteur Grid des DevTools : trois lignes verticales, numérotées 1, 2, 3 depuis la gauche et -3, -2, -1 depuis la droite.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-
-
+  <!-- ================================================================== -->
+  <section>
+    <h2>Flexbox ou Grid ?</h2>
+    <div class="corps">
+      <table class="serre">
+        <tr><th></th><th>Flexbox</th><th>Grid</th></tr>
+        <tr><td>Dimensions</td><td>une (ligne ou colonne)</td><td>deux à la fois</td></tr>
+        <tr><td>Logique</td><td>le contenu impose la taille</td><td>la grille impose la place</td></tr>
+        <tr><td>Cas typique</td><td>menu, étiquettes, boutons</td><td>page, galerie, programme</td></tr>
+      </table>
+      <p style="margin-top: 20px;">Les deux se combinent : une grille de cartes dont chaque carte est en Flexbox.</p>
+      <div class="encadre" style="margin-top: 20px;">
+        Pour approfondir : le <a href="https://css-tricks.com/complete-guide-css-grid-layout/" target="_blank">guide complet de Grid</a> (CSS-Tricks, en anglais). Pour vous entraîner : <a href="https://cssgridgarden.com/#fr" target="_blank">Grid Garden</a>, un jeu en français.
+      </div>
+    </div>
+  </section>
 
   <!-- ================================================================== -->
   <section>
@@ -220,6 +359,15 @@
             <li>Des textes de longueurs différentes : sans précaution, les dates ne s'alignent pas d'une carte à l'autre</li>
             <li>Deux têtes d'affiche, plus larges</li>
           </ul>
+          <div class="encadre">
+            <strong>Des classes nommées avec <a href="https://en.bem.info/methodology/naming-convention/" target="_blank">BEM</a></strong> (bloc, élément, modificateur) :
+            <ul style="margin: 8px 0 0;">
+              <li><code>concert</code> : le bloc, un composant autonome</li>
+              <li><code>concert__meta</code> : un élément du bloc (deux soulignés)</li>
+              <li><code>concert--featured</code> : une variante du bloc (deux tirets)</li>
+            </ul>
+          </div>
+          <a class="lien-demo" href="../demos/cours3/program/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -227,7 +375,7 @@
 
   <!-- ================================================================== -->
   <section>
-    <h2><code>auto-fill</code>, <code>dense</code> et <code>subgrid</code></h2>
+    <h2><code>auto-fill</code>, <code>span</code> et <code>subgrid</code></h2>
     <div class="corps">
       <div class="colonnes code-texte">
         <pre class="mini" data-fichier="web/demos/cours3/program/css/style.css" data-titre="program/css/style.css"><code class="language-css" data-line-numbers="">body {
@@ -243,8 +391,8 @@
   padding: 2rem;
 }
 
-/* Autant de colonnes de 15rem minimum que la place le permet,
-   sans media query. dense comble les trous laissés. */
+/* Autant de colonnes de 15rem (240 px) minimum que la place
+   le permet, sans media query. dense comble les trous. */
 .program {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -255,8 +403,8 @@
   list-style: none;
 }
 
-/* Chaque carte occupe 3 lignes de la grille parente et
-   reprend ses pistes : titres, textes et méta s'alignent
+/* Chaque carte s'étend sur 3 rangées de la grille parente
+   et reprend ses pistes : titres, textes et méta s'alignent
    d'une carte à l'autre */
 .concert {
   display: grid;
@@ -286,18 +434,21 @@
   background: #e2f7f4;
 }
 
-/* Sur une seule colonne, span 2 créerait une colonne
-   implicite : on l'annule */
-@media (width &lt; 34rem) {
+/* Sous 36rem (576 px), il ne reste qu'une colonne : span 2
+   créerait une colonne implicite, on l'annule */
+@media (width &lt; 36rem) {
   .concert--featured {
     grid-column: auto;
   }
 }</code></pre>
         <div>
           <ul>
-            <li><code>repeat(auto-fill, minmax(15rem, 1fr))</code> : autant de colonnes que la place le permet</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/grid-auto-flow" target="_blank"><code>grid-auto-flow: dense</code></a> remonte les petites cartes dans les trous. L'ordre visuel s'écarte alors du HTML : à réserver aux contenus sans ordre de lecture</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Grid_layout/Subgrid" target="_blank"><code>subgrid</code></a> : la carte reprend les rangées de la grille parente, ses trois blocs s'alignent avec ceux des voisines <span class="baseline">2023</span></li>
+            <li><code>repeat(auto-fill, minmax(15rem, 1fr))</code> : autant de colonnes d'au moins 15rem que la place le permet
+              <div class="note">1rem = la taille de police de la page (16 px par défaut), donc 15rem = 240 px. Elle suit le réglage de police du navigateur.</div></li>
+            <li><code>span</code> signifie « s'étendre sur » : <code>grid-row: span 3</code> occupe 3 rangées, <code>grid-column: span 2</code> deux colonnes</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Grid_layout/Subgrid" target="_blank"><code>subgrid</code></a> : la carte reprend les 3 rangées de la grille parente, ses blocs s'alignent sur les voisines <span class="baseline">depuis 2023</span>
+              <div class="note">Depuis 2023 : année où tous les navigateurs principaux (Chrome, Edge, Firefox, Safari) l'ont prise en charge.</div></li>
+            <li><code>@media (width &lt; 36rem)</code> : sous 576 px, une seule colonne, sans <code>span 2</code></li>
           </ul>
           <a class="lien-demo" href="../demos/cours3/program/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -309,8 +460,285 @@
   </section>
 
   <!-- ================================================================== -->
+  <section>
+    <h2><code>grid-auto-flow: dense</code> à l'écran</h2>
+    <div class="corps">
+      <div class="vues" style="grid-template-columns: 1fr 1fr;">
+        <figure class="vue">
+          <img style="max-height: 300px;" src="../assets/img/cours3/program-no-dense.png" alt="Programme sur trois colonnes sans dense : Nova Lune, qui occupe deux colonnes, ne tient pas à côté de DJ Pollen. Elle passe à la rangée suivante et laisse une case vide à droite de DJ Pollen.">
+          <figcaption><strong>Sans <code>dense</code></strong> : Nova Lune, sur deux colonnes, ne tient pas à côté de DJ Pollen. Elle passe à la rangée suivante et laisse un trou.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img style="max-height: 300px;" src="../assets/img/cours3/program-dense.png" alt="Le même programme avec dense : Duo Brume, dernier concert du HTML, remonte dans la case vide à droite de DJ Pollen, avant Nova Lune.">
+          <figcaption><strong>Avec <code>dense</code></strong> : Duo Brume, dernier du HTML, remonte dans le trou. Il s'affiche donc avant Nova Lune.</figcaption>
+        </figure>
+      </div>
+      <ul class="serre" style="margin-top: 14px;">
+        <li>L'ordre visuel ne suit plus celui du HTML. Le clavier et le lecteur d'écran, eux, suivent toujours le HTML</li>
+        <li>À réserver aux contenus sans ordre de lecture : ici, les concerts ne sont pas triés par horaire</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
   <section data-layout="section">
     <div class="numero">03</div>
+    <h2>Fluide et intrinsèque</h2>
+    <div class="sous-titre">Moins de points de rupture, plus de règles qui s'adaptent</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Une typographie fluide avec <code>clamp()</code></h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+          <p class="dense"><a href="https://developer.mozilla.org/fr/docs/Web/CSS/clamp" target="_blank"><code>clamp(min, préférée, max)</code></a> : la valeur préférée suit la fenêtre, sans jamais sortir des bornes.</p>
+          <p class="dense">Exemple : <code>clamp(2rem, 1.2rem + 4vw, 4.5rem)</code></p>
+          <ul class="serre">
+            <li><strong>2rem</strong> (32 px) : la taille minimale</li>
+            <li><strong>1.2rem + 4vw</strong> : la valeur préférée, qui grandit avec la fenêtre (<code>1vw</code> = 1 % de sa largeur)</li>
+            <li><strong>4.5rem</strong> (72 px) : la taille maximale</li>
+            <li>Une taille en <code>vw</code> seul ne grossit pas avec le zoom du navigateur : c'est un défaut d'accessibilité (<a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text" target="_blank">WCAG 1.4.4</a>). La part en <code>rem</code> reste sensible au zoom</li>
+            <li><code>clamp()</code> ne sert pas qu'aux polices : on l'utilise aussi pour les marges et les espacements (<code>padding</code>, <code>gap</code>), qui grandissent alors avec l'écran</li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours3/fluid/" target="_blank">Ouvrir la démo</a>
+        </div>
+        <div class="vues">
+          <figure class="vue">
+            <img style="max-height: 215px;" src="../assets/img/cours3/fluid-1440.jpg" alt="Le bandeau du festival sur un écran de 1440 pixels : le titre est très grand, sur trois lignes.">
+            <figcaption>Sur 1 440 px : 1.2rem + 4vw donnerait 77 px, le titre est plafonné à 72 px.</figcaption>
+          </figure>
+          <figure class="vue">
+            <img style="max-height: 130px;" src="../assets/img/cours3/fluid-375.jpg" alt="Le même bandeau sur un écran de 375 pixels : le titre est plus petit, les marges intérieures aussi.">
+            <figcaption>Sur 375 px : 1.2rem + 4vw = 34 px.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>La page d'accès</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/index.html" data-titre="intrinsic/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Mise en page intrinsèque – Contrepoint&lt;/title&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main class="stack container"&gt;
+      &lt;h1&gt;Infos pratiques&lt;/h1&gt;
+
+      &lt;ul class="cluster" aria-label="Accès rapides"&gt;
+        &lt;li&gt;&lt;a href="#hours"&gt;Horaires&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#access"&gt;Accès&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#accessibility"&gt;Accessibilité&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#faq"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;div class="with-sidebar"&gt;
+        &lt;nav class="sidebar stack" aria-label="Rubriques"&gt;
+          &lt;a href="#shuttles"&gt;Navettes&lt;/a&gt;
+          &lt;a href="#bike"&gt;Vélo&lt;/a&gt;
+          &lt;a href="#parking"&gt;Parking&lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;div class="stack"&gt;
+          &lt;h2 id="shuttles"&gt;Navettes&lt;/h2&gt;
+          &lt;p&gt;
+            Départ de la gare toutes les vingt minutes de 15h à
+            2h du matin, gratuit sur présentation du billet.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="switcher"&gt;
+        &lt;p class="box"&gt;Vendredi · 16h – 2h&lt;/p&gt;
+        &lt;p class="box"&gt;Samedi · 14h – 3h&lt;/p&gt;
+        &lt;p class="box"&gt;Dimanche · 12h – 22h&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <div>
+          <ul>
+            <li>Quatre classes de mise en page : <code>stack</code>, <code>cluster</code>, <code>with-sidebar</code> et <code>switcher</code></li>
+            <li>Leurs noms viennent du site <a href="https://every-layout.dev/" target="_blank">Every Layout</a>. Rien n'oblige à les reprendre : l'important est qu'une classe corresponde à un motif de mise en page, réutilisable sur n'importe quel contenu</li>
+            <li>Les deux navigations ont chacune un <code>aria-label</code> distinct : le lecteur d'écran les différencie</li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>La mise en page intrinsèque</h2>
+    <div class="corps">
+      <div class="colonnes code-texte">
+        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/css/style.css" data-titre="intrinsic/css/style.css"><code class="language-css" data-line-numbers="">/* Des mises en page qui s'adaptent à leur contenu et à la
+   place disponible, sans aucune media query */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1b1e3c;
+}
+
+.container {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+/* Stack : un espacement régulier entre enfants */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack &gt; * {
+  margin-block: 0;
+}
+
+/* Cluster : des éléments de largeur variable qui passent
+   à la ligne */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sidebar : la barre vise 12rem, le contenu prend le reste
+   et passe dessous s'il descend sous 50 % de la largeur */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.with-sidebar &gt; .sidebar {
+  flex-basis: 12rem;
+  flex-grow: 1;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #e2f7f4;
+}
+
+.with-sidebar &gt; :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: 50%;
+}
+
+/* Switcher : tout sur une ligne si le switcher mesure plus
+   de 40rem, tout empilé sinon, jamais d'état intermédiaire */
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.switcher &gt; * {
+  flex-basis: calc((40rem - 100%) * 999);
+  flex-grow: 1;
+}
+
+.box {
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid #d9dcea;
+  border-radius: 0.75rem;
+}</code></pre>
+        <div>
+          <ul>
+            <li><strong>Intrinsèque</strong> : c'est le contenu et la place disponible qui décident, pas la largeur de l'écran. Aucune media query</li>
+            <li><strong>Stack</strong> : un empilement vertical régulier. <code>.stack &gt; *</code> cible tous les enfants directs (<code>&gt;</code> : enfant direct, <code>*</code> : n'importe quel élément) pour retirer leurs marges : seul <code>gap</code> espace. Le modèle du projet fournit déjà une classe <code>.stack</code></li>
+            <li><strong>Cluster</strong> : les étiquettes de la fiche artiste, sous un nom réutilisable</li>
+            <li><strong>Sidebar</strong> et <strong>Switcher</strong> font basculer une mise en page sans media query : ce sont eux qui méritent qu'on s'y arrête</li>
+          </ul>
+          <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Sidebar : une barre qui passe au-dessus</h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+        <ul class="serre">
+          <li><strong>Le besoin</strong> : une barre de navigation à côté du contenu, qui passe au-dessus quand la place manque</li>
+          <li><code>flex-basis: 12rem</code> : la barre vise 12rem (192 px), assez pour ses liens. C'est un choix, à adapter au contenu</li>
+          <li><code>flex-grow: 999</code> sur le contenu : la place libre se partage au prorata, 999 parts pour le contenu et 1 pour la barre. Le contenu prend donc presque tout</li>
+          <li><code>min-inline-size: 50%</code> : le contenu refuse de descendre sous la moitié de la largeur. Dès que ça arriverait, <code>flex-wrap</code> le fait passer dessous</li>
+          <li><strong>L'intérêt</strong> : la bascule dépend de la place du composant, pas de l'écran. Dans une colonne étroite d'un grand écran, il s'empile aussi</li>
+        </ul>
+        <div class="vues">
+          <figure class="vue">
+            <img src="../assets/img/cours3/sidebar-960.png" alt="Sur un écran de 960 pixels : la barre de liens Navettes, Vélo et Parking à gauche, le texte sur les navettes à droite.">
+            <figcaption>Sur 960 px : la barre à gauche, le contenu prend le reste.</figcaption>
+          </figure>
+          <figure class="vue">
+            <img style="max-height: 260px;" src="../assets/img/cours3/sidebar-375.png" alt="Sur un écran de 375 pixels : la barre de liens occupe toute la largeur, le texte passe dessous.">
+            <figcaption>Sur 375 px : le contenu passerait sous 50 %, il passe dessous.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Switcher : tout sur une ligne ou tout empilé</h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1.05fr 1fr; gap: 30px;">
+        <div>
+          <ul class="serre">
+            <li><strong>Le besoin</strong> : des blocs côte à côte qui s'empilent quand la place manque, sans état bancal (deux en haut, un seul étiré en bas)</li>
+            <li>Dans <code>calc((40rem - 100%) * 999)</code>, <code>100%</code> est la largeur du switcher :
+              <ul>
+                <li>switcher de 56rem : 40 − 56 = −16rem, puis × 999, très négatif. La base retombe à 0 et les trois blocs se partagent la ligne (<code>flex-grow: 1</code>)</li>
+                <li>switcher de 31rem : 40 − 31 = 9rem, puis × 999 ≈ 9 000rem. Chaque bloc veut une ligne entière : ils s'empilent</li>
+              </ul>
+            </li>
+            <li>40rem (640 px) est le seuil, mesuré sur le switcher lui-même. Le × 999 rend juste le résultat énorme dans un sens ou dans l'autre</li>
+          </ul>
+        </div>
+        <div class="vues" style="gap: 18px;">
+          <figure class="vue">
+            <img src="../assets/img/cours3/switcher-960.png" alt="Trois blocs horaires côte à côte : vendredi, samedi et dimanche.">
+            <figcaption>Switcher de 56rem (896 px) : une seule ligne.</figcaption>
+          </figure>
+          <div class="vues" style="grid-template-columns: 1fr 1fr; gap: 18px;">
+            <figure class="vue">
+              <img src="../assets/img/cours3/switcher-560.png" alt="Les trois blocs horaires empilés les uns sous les autres.">
+              <figcaption>Switcher de 31rem (496 px) : tout empilé.</figcaption>
+            </figure>
+            <figure class="vue">
+              <img src="../assets/img/cours3/switcher-560-wrap.png" alt="Vendredi et samedi côte à côte, dimanche seul en dessous sur toute la largeur.">
+              <figcaption>Même largeur avec <code>flex: 1 1 12rem</code> : deux blocs, puis un seul étiré.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section data-layout="section">
+    <div class="numero">04</div>
     <h2>Les container queries</h2>
     <div class="sous-titre">Un composant qui s'adapte à sa place, pas à l'écran</div>
   </section>
@@ -326,13 +754,13 @@
         </div>
         <div class="carte accent">
           <h3><code>@container (width &gt; 30rem)</code></h3>
-          Interroge la taille de son <strong>conteneur</strong>. La même carte s'adapte à la colonne qui l'accueille : un vrai composant réutilisable. <span class="baseline">Baseline 2023</span>
+          Interroge la taille de son <strong>conteneur</strong>. La même carte s'adapte à la colonne qui l'accueille : un vrai composant réutilisable. <span class="baseline">depuis 2023</span>
         </div>
       </div>
-      <ul style="margin-top: 24px;">
-        <li>Le parent se déclare conteneur : <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/container-type" target="_blank"><code>container-type: inline-size</code></a> (ou le raccourci <code>container: nom / inline-size</code>)</li>
-        <li>Unités relatives au conteneur : <code>cqi</code> (1 % de sa largeur), <code>cqb</code> (de sa hauteur)</li>
-        <li>Un élément ne peut pas interroger sa propre taille, seulement celle d'un ancêtre</li>
+      <ul class="serre" style="margin-top: 24px;">
+        <li>Le parent se déclare conteneur avec <a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/container-type" target="_blank"><code>container-type: inline-size</code></a> : ses descendants pourront interroger sa largeur</li>
+        <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Guides/Containment/Container_queries#unités_de_longueur_des_requêtes_de_conteneur" target="_blank">Unités relatives au conteneur</a> : <code>cqi</code> (<em>container query inline</em>), un pourcentage de sa largeur, et <code>cqb</code> (<em>container query block</em>), un pourcentage de sa hauteur. <code>5cqi</code> = 5 % de la largeur</li>
+        <li>Un élément ne peut pas interroger sa propre taille, seulement celle d'un ancêtre : son parent ou un élément plus haut dans la page</li>
       </ul>
     </div>
   </section>
@@ -387,9 +815,10 @@
 &lt;/html&gt;</code></pre>
         <div>
           <ul>
-            <li>La même carte <code>.artist-card</code> dans la zone principale et dans l'encart</li>
+            <li>La même carte <code>.artist-card</code> dans la zone principale (<code>&lt;main&gt;</code>) et dans l'encart (<code>&lt;aside&gt;</code>)</li>
             <li>Le HTML des deux cartes est identique : seule leur place change</li>
           </ul>
+          <a class="lien-demo" href="../demos/cours3/artist-card/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
     </div>
@@ -419,10 +848,10 @@
   }
 }
 
-/* Chaque zone devient un conteneur interrogeable
-   sur sa largeur (axe inline) */
+/* Chaque zone devient un conteneur : ses enfants pourront
+   interroger sa largeur (inline-size) */
 .card-zone {
-  container: card-zone / inline-size;
+  container-type: inline-size;
 }
 
 /* La même carte, empilée par défaut */
@@ -447,13 +876,13 @@
 .artist-card h2 {
   margin: 0;
 
-  /* 1cqi = 1 % de la largeur du conteneur */
+  /* 5 % de la largeur de la zone, entre 20 et 40 px */
   font-size: clamp(1.25rem, 5cqi, 2.5rem);
 }
 
-/* Quand SA zone dépasse 30rem, la carte passe à l'horizontale,
-   quelle que soit la taille de l'écran */
-@container card-zone (width &gt; 30rem) {
+/* Quand SA zone est plus large que 30rem (480 px), la carte
+   passe à l'horizontale, quelle que soit la taille de l'écran */
+@container (width &gt; 30rem) {
   .artist-card {
     grid-template-columns: 2fr 3fr;
     align-items: center;
@@ -466,9 +895,9 @@
 }</code></pre>
         <div>
           <ul>
-            <li><code>container: card-zone / inline-size</code> nomme le conteneur et l'interroge sur sa largeur</li>
-            <li>Dans la grande zone, la carte passe à l'horizontale. Dans l'encart, elle reste empilée, sur le même écran</li>
-            <li>Le titre suit la largeur de la carte grâce à <code>5cqi</code>, borné par <code>clamp()</code></li>
+            <li><code>container-type: inline-size</code> fait de chaque zone un conteneur, interrogeable sur sa largeur</li>
+            <li><code>@container (width &gt; 30rem) { … }</code> : les règles à l'intérieur ne s'appliquent que si le conteneur le plus proche est plus large que 30rem (480 px). Même syntaxe qu'une media query, mais c'est la zone qui est mesurée, pas l'écran</li>
+            <li><code>font-size: clamp(1.25rem, 5cqi, 2.5rem)</code> : 5 % de la largeur de la zone, jamais moins de 1.25rem (20 px) ni plus de 2.5rem (40 px)</li>
           </ul>
           <a class="lien-demo" href="../demos/cours3/artist-card/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -478,206 +907,19 @@
 
   <!-- ================================================================== -->
   <section>
-    <h2>Mini-exercice : la bonne requête</h2>
+    <h2>La carte à l'écran</h2>
     <div class="corps">
-      <div class="exercice">
-        <h3>Media query ou container query ?</h3>
-        <p class="dense">Pour chaque besoin, choisissez avec votre voisin et justifiez :</p>
-        <ol class="dense">
-          <li>Le menu passe en bouton « burger » sur téléphone</li>
-          <li>Une carte produit s'affiche dans une grille, un carrousel et une barre latérale</li>
-          <li>La page passe de une à deux colonnes</li>
-          <li>Un tableau de prix réduit ses colonnes quand il est placé dans une modale</li>
-          <li>Les animations sont coupées pour l'utilisateur qui le demande</li>
-        </ol>
+      <div class="vues" style="grid-template-columns: 1.7fr 1fr;">
+        <figure class="vue">
+          <img style="max-height: 320px;" src="../assets/img/cours3/artist-card-1280.png" alt="Sur un écran de 1280 pixels : la carte Nova Lune, dans la zone principale, est horizontale avec la photo à gauche. La carte Malo Rive, dans l'encart à droite, reste empilée avec la photo au-dessus.">
+          <figcaption><strong>1 280 px</strong> : la zone principale mesure 789 px, la carte passe à l'horizontale. L'encart ne mesure que 395 px, sa carte reste empilée.</figcaption>
+        </figure>
+        <figure class="vue">
+          <img style="max-height: 320px;" src="../assets/img/cours3/artist-card-700.png" alt="Sur un écran de 700 pixels : les deux zones sont l'une sous l'autre et les deux cartes sont horizontales.">
+          <figcaption><strong>700 px</strong> : une seule colonne, chaque zone mesure 636 px. Les deux cartes passent à l'horizontale, sur un écran plus petit.</figcaption>
+        </figure>
       </div>
-    </div>
-    <aside class="notes">
-      Réponses : 1 media (la page entière), 2 container, 3 media, 4 container, 5 media (prefers-reduced-motion n'est pas une question de taille).
-    </aside>
-  </section>
-
-  <!-- ================================================================== -->
-  <section data-layout="section">
-    <div class="numero">04</div>
-    <h2>Fluide et intrinsèque</h2>
-    <div class="sous-titre">Moins de points de rupture, plus de règles qui s'adaptent</div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>Une typographie fluide avec <code>clamp()</code></h2>
-    <div class="corps">
-      <div class="colonnes">
-        <div>
-          <p><a href="https://developer.mozilla.org/fr/docs/Web/CSS/clamp" target="_blank"><code>clamp(min, préférée, max)</code></a> : la valeur préférée suit la fenêtre, sans jamais sortir des bornes.</p>
-          <p>Exemple : <code>clamp(2rem, 1.2rem + 4vw, 4.5rem)</code></p>
-          <ul class="dense">
-            <li><strong>2rem</strong> : la taille minimale, sur un petit écran</li>
-            <li><strong>1.2rem + 4vw</strong> : la valeur préférée, qui grandit avec la fenêtre</li>
-            <li><strong>4.5rem</strong> : la taille maximale, sur un grand écran</li>
-          </ul>
-          <p class="petit muet">Générateur d'échelles : <a href="https://utopia.fyi/type/calculator/" target="_blank">Utopia</a>.</p>
-        </div>
-        <ul>
-          <li>Une taille en <code>vw</code> seul ne grossit pas avec le zoom du navigateur : c'est un défaut d'accessibilité (<a href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text" target="_blank">WCAG 1.4.4</a>)</li>
-          <li><code>rem + vw</code> garde une part sensible au zoom</li>
-          <li>Les mêmes échelles servent aux espacements : marges et gouttières respirent sur grand écran</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>La page d'accès</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/index.html" data-titre="intrinsic/index.html"><code class="language-html" data-line-numbers="">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;Mise en page intrinsèque – Contrepoint&lt;/title&gt;
-    &lt;link rel="stylesheet" href="css/style.css"&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;main class="stack container"&gt;
-      &lt;h1&gt;Infos pratiques&lt;/h1&gt;
-
-      &lt;ul class="cluster" aria-label="Accès rapides"&gt;
-        &lt;li&gt;&lt;a href="#hours"&gt;Horaires&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#access"&gt;Accès&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#accessibility"&gt;Accessibilité&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#faq"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-
-      &lt;div class="with-sidebar"&gt;
-        &lt;nav class="sidebar stack" aria-label="Rubriques"&gt;
-          &lt;a href="#shuttles"&gt;Navettes&lt;/a&gt;
-          &lt;a href="#bike"&gt;Vélo&lt;/a&gt;
-          &lt;a href="#parking"&gt;Parking&lt;/a&gt;
-        &lt;/nav&gt;
-        &lt;div class="stack"&gt;
-          &lt;h2 id="shuttles"&gt;Navettes&lt;/h2&gt;
-          &lt;p&gt;
-            Départ de la gare toutes les vingt minutes de 15h à
-            2h du matin, gratuit sur présentation du billet.
-          &lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;div class="switcher"&gt;
-        &lt;p class="box"&gt;Vendredi · 16h – 2h&lt;/p&gt;
-        &lt;p class="box"&gt;Samedi · 14h – 3h&lt;/p&gt;
-        &lt;p class="box"&gt;Dimanche · 12h – 22h&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/main&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <div>
-          <ul>
-            <li>Quatre motifs réutilisables, un par classe : <code>stack</code>, <code>cluster</code>, <code>with-sidebar</code> et <code>switcher</code></li>
-            <li>Les deux navigations ont chacune un <code>aria-label</code> distinct : le lecteur d'écran les différencie</li>
-            <li>Aucune media query ne sera nécessaire : chaque motif s'adapte à la place dont il dispose</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================== -->
-  <section>
-    <h2>La mise en page intrinsèque</h2>
-    <div class="corps">
-      <div class="colonnes code-texte">
-        <pre class="mini" data-fichier="web/demos/cours3/intrinsic/css/style.css" data-titre="intrinsic/css/style.css"><code class="language-css" data-line-numbers="">/* Des mises en page qui s'adaptent à leur contenu et à la
-   place disponible, sans aucune media query */
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1b1e3c;
-}
-
-.container {
-  max-width: 60rem;
-  margin-inline: auto;
-  padding: 2rem;
-}
-
-/* Stack : un espacement régulier entre enfants */
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.stack &gt; * {
-  margin-block: 0;
-}
-
-/* Cluster : des éléments de largeur variable qui passent
-   à la ligne */
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Sidebar : la barre garde 12rem, le contenu prend le reste
-   et passe dessous s'il descend sous 50 % de la largeur */
-.with-sidebar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-.with-sidebar &gt; .sidebar {
-  flex-basis: 12rem;
-  flex-grow: 1;
-}
-
-.with-sidebar &gt; :last-child {
-  flex-basis: 0;
-  flex-grow: 999;
-  min-inline-size: 50%;
-}
-
-/* Switcher : tout sur une ligne au-delà de 40rem, tout
-   empilé en dessous, jamais d'état intermédiaire */
-.switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.switcher &gt; * {
-  flex-basis: calc((40rem - 100%) * 999);
-  flex-grow: 1;
-}
-
-.box {
-  margin: 0;
-  padding: 1rem;
-  border: 2px solid #d9dcea;
-  border-radius: 0.75rem;
-}</code></pre>
-        <div>
-          <ul>
-            <li>Des motifs réutilisables, inspirés d'<a href="https://every-layout.dev/" target="_blank">Every Layout</a> : Stack, Cluster, Sidebar, Switcher</li>
-            <li>Chacun s'adapte à son contenu et à sa place, sans media query</li>
-            <li>Le Switcher bascule d'un coup : <code>(40rem - 100%) * 999</code> donne une base énorme ou négative</li>
-            <li>Ce sont de bons candidats pour la couche <code>layout</code> de votre framework</li>
-          </ul>
-          <a class="lien-demo" href="../demos/cours3/intrinsic/" target="_blank">Ouvrir la démo</a>
-        </div>
-      </div>
+      <p class="dense" style="margin-top: 18px;">Une media query ne saurait pas faire ça : elle traiterait les deux cartes de la même façon, selon la largeur de l'écran.</p>
     </div>
   </section>
 
@@ -691,10 +933,10 @@ body {
         <tr><td>Découper une page en zones</td><td>Grid et <code>grid-template-columns</code></td></tr>
         <tr><td>Une galerie qui remplit la largeur</td><td>Grid, <code>repeat(auto-fill, minmax())</code></td></tr>
         <tr><td>Aligner l'intérieur de cartes voisines</td><td><code>subgrid</code></td></tr>
+        <tr><td>Des tailles qui suivent la fenêtre</td><td><code>clamp()</code> avec <code>rem + vw</code></td></tr>
+        <tr><td>Une barre latérale ou des blocs qui s'empilent</td><td>Sidebar, Switcher</td></tr>
         <tr><td>Un composant qui dépend de sa place</td><td>container query, unités <code>cqi</code></td></tr>
         <tr><td>Changer la structure de la page</td><td>media query, en <code>rem</code></td></tr>
-        <tr><td>Des tailles qui suivent la fenêtre</td><td><code>clamp()</code> avec <code>rem + vw</code></td></tr>
-        <tr><td>Un support multilingue (arabe, japonais)</td><td>propriétés logiques</td></tr>
       </table>
     </div>
   </section>
@@ -710,8 +952,8 @@ body {
           <li><code>subgrid</code> aligne le contenu de cartes voisines</li>
         </ul>
         <ul>
+          <li><code>clamp()</code>, Sidebar et Switcher remplacent la plupart des points de rupture</li>
           <li>Les container queries font des composants vraiment réutilisables</li>
-          <li><code>clamp()</code> et les motifs intrinsèques remplacent la plupart des points de rupture</li>
           <li>L'ordre visuel doit rester celui du HTML</li>
         </ul>
       </div>

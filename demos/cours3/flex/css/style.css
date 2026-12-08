@@ -65,8 +65,8 @@ a {
   background: #e2f7f4;
 }
 
-/* L'image garde sa taille, le texte prend la place restante
-   et passe dessous quand il dispose de moins de 15rem */
+/* L'image garde 15rem (240 px), le texte prend la place
+   restante et passe dessous s'il dispose de moins de 15rem */
 .media {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +75,7 @@ a {
 }
 
 .media img {
-  flex: 0 0 10rem;
+  flex: 0 0 15rem;
   max-width: 100%;
   height: auto;
   border-radius: 0.5rem;

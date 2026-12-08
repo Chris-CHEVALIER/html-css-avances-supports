@@ -11,8 +11,8 @@ body {
   padding: 2rem;
 }
 
-/* Autant de colonnes de 15rem minimum que la place le permet,
-   sans media query. dense comble les trous laissés. */
+/* Autant de colonnes de 15rem (240 px) minimum que la place
+   le permet, sans media query. dense comble les trous. */
 .program {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -23,8 +23,8 @@ body {
   list-style: none;
 }
 
-/* Chaque carte occupe 3 lignes de la grille parente et
-   reprend ses pistes : titres, textes et méta s'alignent
+/* Chaque carte s'étend sur 3 rangées de la grille parente
+   et reprend ses pistes : titres, textes et méta s'alignent
    d'une carte à l'autre */
 .concert {
   display: grid;
@@ -54,9 +54,9 @@ body {
   background: #e2f7f4;
 }
 
-/* Sur une seule colonne, span 2 créerait une colonne
-   implicite : on l'annule */
-@media (width < 34rem) {
+/* Sous 36rem (576 px), il ne reste qu'une colonne : span 2
+   créerait une colonne implicite, on l'annule */
+@media (width < 36rem) {
   .concert--featured {
     grid-column: auto;
   }

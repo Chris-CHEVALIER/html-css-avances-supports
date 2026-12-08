@@ -17,10 +17,10 @@ body {
   }
 }
 
-/* Chaque zone devient un conteneur interrogeable
-   sur sa largeur (axe inline) */
+/* Chaque zone devient un conteneur : ses enfants pourront
+   interroger sa largeur (inline-size) */
 .card-zone {
-  container: card-zone / inline-size;
+  container-type: inline-size;
 }
 
 /* La même carte, empilée par défaut */
@@ -45,13 +45,13 @@ body {
 .artist-card h2 {
   margin: 0;
 
-  /* 1cqi = 1 % de la largeur du conteneur */
+  /* 5 % de la largeur de la zone, entre 20 et 40 px */
   font-size: clamp(1.25rem, 5cqi, 2.5rem);
 }
 
-/* Quand SA zone dépasse 30rem, la carte passe à l'horizontale,
-   quelle que soit la taille de l'écran */
-@container card-zone (width > 30rem) {
+/* Quand SA zone est plus large que 30rem (480 px), la carte
+   passe à l'horizontale, quelle que soit la taille de l'écran */
+@container (width > 30rem) {
   .artist-card {
     grid-template-columns: 2fr 3fr;
     align-items: center;

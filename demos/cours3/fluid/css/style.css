@@ -13,14 +13,13 @@ body {
   line-height: 1.5;
 }
 
-/* Un bandeau au ratio fixe, image en fond qui ne se
-   déforme jamais */
+/* Un bandeau en 16/9 (56.25vw de haut), limité à 90 % de
+   la hauteur de l'écran. L'image ne se déforme jamais. */
 .hero {
   position: relative;
   display: grid;
   align-items: end;
-  aspect-ratio: 16 / 9;
-  max-block-size: 90vh;
+  min-block-size: min(56.25vw, 90vh);
   color: #fff;
 }
 
