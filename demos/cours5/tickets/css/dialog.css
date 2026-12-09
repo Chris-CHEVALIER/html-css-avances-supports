@@ -35,6 +35,7 @@ dialog[open]::backdrop {
   background-color: rgb(20 18 40 / 60%);
 }
 
+/* Point de départ du fond, à l'ouverture : transparent */
 @starting-style {
   dialog[open]::backdrop {
     background-color: rgb(20 18 40 / 0%);

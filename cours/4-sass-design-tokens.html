@@ -14,6 +14,8 @@
     .reveal .langue.scss { background: #FCE7F3; color: #9D174D; }
     .reveal .langue.css { background: #DBEAFE; color: #1E40AF; }
     .reveal .langue.html { background: #FFEDD5; color: #9A3412; }
+    .reveal ol.etapes-modele { margin: 0 0 0 22px; }
+    .reveal ol.etapes-modele > li { font-size: .66em; line-height: 1.35; margin-bottom: 8px; }
     .reveal .note { font-size: 15px; line-height: 1.35; opacity: .75; margin: 4px 0 0; }
     .reveal ul.serre > li { font-size: .74em; margin-bottom: 8px; }
     .reveal .chaine { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; }
@@ -74,6 +76,36 @@
     <div class="sous-titre">
       <span class="code-module">HTML &amp; CSS avancés</span> – Cours 4<br>
       Chris CHEVALIER · chevalier@chris-freelance.com
+    </div>
+  </section>
+  <!-- ================================================================== -->
+  <section>
+    <h2>Votre projet : où mettre quoi ?</h2>
+    <div class="corps">
+      <div class="colonnes" style="grid-template-columns: 1fr 1.1fr; gap: 30px;">
+        <pre class="mini sortie" data-titre="Le modèle du projet"><code class="language-plaintext">src/
+├── index.html           ← ✏️ 4. vos pages
+├── style-guide.html     ← ✏️ 3. la vitrine
+└── scss/
+    ├── main.scss        ← ne pas toucher
+    ├── abstracts/
+    │   ├── _tokens.scss ← ✏️ 2. vos valeurs
+    │   └── _mixins.scss
+    ├── layers/          ← déjà prêt
+    └── components/
+        ├── _index.scss  ← ✏️ 3. un @forward
+        ├── _button.scss
+        └── _card.scss   ← votre modèle</code></pre>
+        <div>
+          <ol class="etapes-modele">
+            <li><strong>Lancer</strong> : <code>npm install</code> puis <code>npm run dev</code>, le site se recharge sur <code>localhost:4173</code>. Commitez le <code>package-lock.json</code> : sans lui, la CI reste rouge</li>
+            <li><strong>Vos valeurs</strong> : remplacez celles de <code>_tokens.scss</code> par les couleurs, espacements et tailles relevés dans la maquette. Gardez les noms, la page change déjà</li>
+            <li><strong>Un composant</strong> : copiez <code>_card.scss</code> sous un nouveau nom, ajoutez-le à <code>components/_index.scss</code> avec <code>@forward</code>, montrez-le dans <code>style-guide.html</code></li>
+            <li><strong>Vos pages</strong> : du HTML sémantique, une mise en page en Flexbox ou en Grid, les classes de vos composants</li>
+          </ol>
+          <p class="encadre" style="margin-top: 14px; font-size: .74em; padding-top: 10px; padding-bottom: 10px;">Dans vos composants, jamais de valeur en dur : <code style="white-space: nowrap">var(--color-primary)</code>, <code style="white-space: nowrap">var(--space-m)</code>, <code style="white-space: nowrap">var(--font-size-l)</code>. Ces custom properties naissent de <code>_tokens.scss</code></p>
+        </div>
+      </div>
     </div>
   </section>
   <!-- ================================================================== -->

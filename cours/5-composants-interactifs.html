@@ -129,7 +129,8 @@
             <li><code>&lt;dialog&gt;</code> est fermé par défaut. Son contenu est un vrai <code>&lt;form&gt;</code></li>
             <li><code>method="dialog"</code> : envoyer le formulaire <strong>ferme la modale</strong> sans requête au serveur</li>
             <li><code>aria-labelledby</code> donne son nom à la modale, lu à l'ouverture</li>
-            <li>Les <code>&lt;details&gt;</code> qui partagent le même <code>name</code> forment un <strong>accordéon exclusif</strong>. Aucune ligne de JavaScript</li>
+            <li><code>formnovalidate</code> sur « Annuler » : ce bouton ferme la modale sans vérifier les champs. Sans lui, une quantité de 9 empêcherait d'annuler</li>
+            <li>Les <code>&lt;details&gt;</code> qui partagent le même <code>name</code> forment un <strong>accordéon exclusif</strong> : en ouvrir un ferme les autres. Aucune ligne de JavaScript</li>
           </ul>
           <a class="ouvrir" href="../demos/cours5/tickets/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -166,7 +167,7 @@ dialog.addEventListener("click", (event) =&gt; {
         <div>
           <p class="dense"><strong>Ce que <a href="https://developer.mozilla.org/fr/docs/Web/API/HTMLDialogElement/showModal" target="_blank"><code>showModal()</code></a> fait pour vous</strong></p>
           <ul class="dense">
-            <li>Affiche la modale dans la <em>top layer</em>, au-dessus de tout, sans <code>z-index</code></li>
+            <li>Affiche la modale dans la <strong>couche supérieure</strong> (<em>top layer</em>), au-dessus de tout, sans <code>z-index</code></li>
             <li>Rend le reste de la page <strong>inerte</strong> : ni clic ni tabulation derrière</li>
             <li>Place le focus dans la modale. <kbd>Échap</kbd> la ferme et le focus revient au bouton</li>
             <li><code>returnValue</code> dit quel bouton l'a fermée</li>
@@ -219,6 +220,7 @@ dialog[open]::backdrop {
   background-color: rgb(20 18 40 / 60%);
 }
 
+/* Point de départ du fond, à l'ouverture : transparent */
 @starting-style {
   dialog[open]::backdrop {
     background-color: rgb(20 18 40 / 0%);
@@ -234,8 +236,9 @@ dialog[open]::backdrop {
         <div>
           <ul class="dense">
             <li>Une modale fermée est en <code>display: none</code>. Jusqu'ici, impossible de l'animer</li>
-            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/transition-behavior" target="_blank"><code>allow-discrete</code></a> retarde le passage à <code>display: none</code> jusqu'à la fin de la transition. <code>overlay</code> garde la modale dans la top layer pendant ce temps</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/transition-behavior" target="_blank"><code>allow-discrete</code></a> retarde le passage à <code>display: none</code> jusqu'à la fin de la transition. <code>overlay</code> garde la modale dans la couche supérieure pendant ce temps</li>
             <li><code>@starting-style</code> décrit l'état de départ, juste à l'ouverture</li>
+            <li>Le fond (<code>::backdrop</code>) suit le même schéma : transparent au départ, il s'assombrit jusqu'à 60&nbsp;% une fois la modale ouverte</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> : on coupe l'animation pour les personnes que le mouvement gêne</li>
           </ul>
           <span class="baseline">Baseline 2024</span>
@@ -285,11 +288,11 @@ dialog[open]::backdrop {
 &lt;/html&gt;</code></pre>
         <div>
           <ul class="dense">
-            <li><code>popover</code> : l'élément est caché puis affiché dans la top layer</li>
+            <li><code>popover</code> : l'élément est caché puis affiché dans la couche supérieure</li>
             <li><code>popovertarget</code> relie le bouton à son popover. Le clic l'ouvre et le referme, sans JavaScript</li>
             <li>Le navigateur gère <code>aria-expanded</code> sur le bouton, <kbd>Échap</kbd> et le clic à l'extérieur (<em>light dismiss</em>)</li>
-            <li><code>popover="manual"</code> : seule une action explicite le ferme (une notification, par exemple)</li>
           </ul>
+          <p><span class="baseline">Baseline 2025</span></p>
           <a class="ouvrir" href="../demos/cours5/tooltip/" target="_blank">Ouvrir la démo</a>
         </div>
       </div>
@@ -321,8 +324,8 @@ $(function () {
 });</code></pre>
         <div>
           <ul class="dense">
-            <li><a href="https://jquery.com/" target="_blank">jQuery</a> (2006) a gommé les différences entre navigateurs et rendu le DOM agréable : <code>$(".menu")</code>, <code>.on()</code>, <code>.toggleClass()</code></li>
-            <li>Ses idées sont devenues des standards : <a href="https://developer.mozilla.org/fr/docs/Web/API/Document/querySelector" target="_blank"><code>querySelector</code></a>, <a href="https://developer.mozilla.org/fr/docs/Web/API/Element/classList" target="_blank"><code>classList</code></a>, <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener" target="_blank"><code>addEventListener</code></a>, <code>fetch</code></li>
+            <li><a href="https://jquery.com/" target="_blank">jQuery</a> (2006) a gommé les différences entre navigateurs et rendu le parcours du DOM agréable : <code>$(".menu")</code>, <code>.on()</code>, <code>.toggleClass()</code></li>
+            <li>Ses idées sont devenues des standards JavaScript : <a href="https://developer.mozilla.org/fr/docs/Web/API/Document/querySelector" target="_blank"><code>querySelector</code></a>, <a href="https://developer.mozilla.org/fr/docs/Web/API/Element/classList" target="_blank"><code>classList</code></a>, <a href="https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener" target="_blank"><code>addEventListener</code></a>, <code>fetch</code></li>
             <li>Aujourd'hui, c'est 30 Ko à télécharger pour ce que le navigateur fait déjà. Vous le croiserez encore dans des sites existants</li>
           </ul>
           <div class="encadre corail">Ce code ne dit pas au lecteur d'écran que le menu est ouvert.</div>
@@ -351,10 +354,10 @@ document.addEventListener("click", (event) =&gt; {
 });</code></pre>
         <div>
           <ul class="dense">
-            <li><strong>Délégation d'événements</strong> : un seul écouteur sur le document. <a href="https://developer.mozilla.org/fr/docs/Web/API/Element/closest" target="_blank"><code>closest()</code></a> retrouve le bouton cliqué, même ajouté plus tard</li>
+            <li><strong>Délégation d'événements</strong> : un seul écouteur sur le document. <a href="https://developer.mozilla.org/fr/docs/Web/API/Element/closest" target="_blank"><code>closest()</code></a> («&nbsp;le plus proche&nbsp;») remonte de l'élément cliqué vers ses parents et renvoie le premier bouton qui correspond</li>
             <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded" target="_blank"><code>aria-expanded</code></a> porte l'état. Il est lu par le lecteur d'écran et sert de sélecteur au CSS</li>
             <li><code>aria-controls</code> désigne l'élément piloté : le même script sert à tous les boutons de ce type</li>
-            <li>L'attribut <code>hidden</code> cache le menu, pour tout le monde</li>
+            <li>L'attribut <code>hidden</code> cache le menu</li>
           </ul>
           <a class="ouvrir" href="../demos/cours5/menu/" target="_blank">Ouvrir la démo</a>
         </div>
@@ -388,7 +391,7 @@ document.addEventListener("click", (event) =&gt; {
         </div>
         <div class="carte accent">
           <h3>CLS ≤ 0,1</h3>
-          <a href="https://web.dev/articles/cls?hl=fr" target="_blank">Cumulative Layout Shift</a> : les sauts de mise en page. Causes : images sans dimensions, polices qui changent de taille, contenu injecté
+          <a href="https://web.dev/articles/cls?hl=fr" target="_blank">Cumulative Layout Shift</a> : les sauts de mise en page, quand le contenu se décale pendant le chargement (le texte descend sous une image qui arrive). Causes : images sans dimensions, polices qui changent de taille, contenu injecté
         </div>
         <div class="carte accent">
           <h3>INP ≤ 200 ms</h3>
@@ -397,6 +400,30 @@ document.addEventListener("click", (event) =&gt; {
       </div>
       <div class="encadre" style="margin-top: 26px;">
         Ces trois mesures, relevées chez de vrais visiteurs, comptent dans le référencement de Google. Le seuil doit être tenu pour 75 % des visites.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section>
+    <h2>Mesurer ces indicateurs sur votre site</h2>
+    <div class="corps">
+      <div class="colonnes c3">
+        <div class="carte">
+          <h3>1. En direct</h3>
+          Ouvrez les DevTools de Chrome, onglet <a href="https://developer.chrome.com/docs/devtools/performance/overview?hl=fr" target="_blank"><strong>Performances</strong></a>. Le LCP, le CLS et l'INP de la page s'affichent tout de suite. Rechargez puis cliquez : les valeurs se mettent à jour et l'élément qui a sauté est désigné.
+        </div>
+        <div class="carte">
+          <h3>2. Avec Lighthouse</h3>
+          Onglet <a href="https://developer.chrome.com/docs/lighthouse/overview?hl=fr" target="_blank"><strong>Lighthouse</strong></a>, catégorie <strong>Performances</strong>, mode mobile, puis <strong>Analyser le chargement de la page</strong>. Le rapport donne le LCP, le CLS et les éléments en cause. Sans clic, il remplace l'INP par le temps de blocage (TBT).
+        </div>
+        <div class="carte">
+          <h3>3. Sur le site en ligne</h3>
+          Collez l'adresse de votre site GitHub Pages dans <a href="https://pagespeed.web.dev/" target="_blank"><strong>PageSpeed Insights</strong></a>. Il lance Lighthouse depuis les serveurs de Google et affiche les mesures de vrais visiteurs quand le site en a assez.
+        </div>
+      </div>
+      <div class="encadre" style="margin-top: 22px;">
+        Dans votre projet, <code>npm run build</code> puis <code>npm run lighthouse</code> lancent la même analyse. La CI échoue sous un score de performance de 90.
       </div>
     </div>
   </section>
